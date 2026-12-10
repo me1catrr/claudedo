@@ -20,6 +20,24 @@ verificado de comandos están en `_curso/` (no se publica). Léelo antes de segu
 trabajando en las unidades. Las notas anteriores a la separación citan rutas con el
 prefijo `claude/`: son históricas.
 
+## Trabajo en varios equipos
+El responsable trabaja en varios Mac (despacho, portátil, casa). GitHub es la fuente de verdad
+del repositorio; cada equipo tiene su clon en `~/Proyectos/claudedo`.
+- **Al empezar.** El hook `SessionStart` (`.claude/hooks/comprobar-sincronizacion.sh`) hace
+  `git fetch` e informa. Si la copia va por detrás, tiene commits sin subir o cambios sin
+  commit, díselo al usuario antes de editar nada y propón cómo resolverlo.
+- **Memoria.** Lo que haya que recordar del proyecto se escribe en `_curso/` (`ESTADO.md`,
+  `DECISIONES.md`), no en la memoria automática de Claude, que es local de cada equipo.
+- **Al cerrar.** Actualiza `_curso/ESTADO.md`, propón el commit y recuerda que, antes de
+  cambiar de equipo, hace falta el push (que sigue requiriendo petición explícita).
+- **Satélite en iCloud.** Lo que Git no lleva pero debe estar en todos los equipos vive en
+  `iCloud Drive/Claude/claudedo/` y se enlaza desde aquí: `docs/` (apuntes de consulta) y
+  `_bandeja.md` (ideas apuntadas desde el iPhone o el iPad). Al empezar una sesión, si
+  `_bandeja.md` tiene entradas, resúmelas y propón dónde llevarlas (`_curso/PLAN.md`,
+  `_curso/NOVEDADES.md`…); vacía solo las que el usuario dé por tramitadas.
+  `datos/privados/` y `_capturas/` no van a iCloud: los primeros no salen de este equipo y las
+  segundas se regeneran con las pruebas.
+
 ## Fuente de verdad
 `temario.yml` define identificadores, títulos, carpetas, prerrequisitos, perfiles, temas y
 áreas. No inventes unidades ni identificadores. Si algo falta o cambia, propón primero el
