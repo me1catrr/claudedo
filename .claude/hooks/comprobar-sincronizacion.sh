@@ -8,6 +8,13 @@ git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
 equipo=$(scutil --get ComputerName 2>/dev/null || hostname -s)
 rama=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 
+# Rama sin remoto (p. ej. una rama solo local): no hay nada con lo que comparar.
+if ! git rev-parse --abbrev-ref '@{u}' >/dev/null 2>&1; then
+  cambios=$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+  echo "Sincronización [$equipo, $rama]: esta rama no tiene remoto; existe solo en este equipo y no se sincroniza con GitHub ni con los otros Mac ($cambios fichero(s) sin commit)."
+  exit 0
+fi
+
 if ! GIT_TERMINAL_PROMPT=0 git fetch --quiet origin 2>/dev/null; then
   echo "Sincronización [$equipo]: no se pudo contactar con GitHub (¿sin red?). La copia local puede estar desactualizada: avisa al usuario antes de editar."
   exit 0
