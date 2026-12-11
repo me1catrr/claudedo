@@ -492,3 +492,58 @@ body.quarto-dark pre:not(.sourceCode) { background: color-mix(in srgb, var(--tex
 #quarto-sidebar .sidebar-item-section > .sidebar-item-text:hover { background: transparent; }
 /* Cajas sobrias, como los avisos de ToolsDo: sin sombra y con filete fino. */
 .caja { box-shadow: none !important; border-left-width: 4px !important; }
+
+/* ---------- Información en la sesión ---------- */
+/* Posición en la semana, bajo el antetítulo */
+.sesion-semana { margin: -.2rem 0 .6rem; font-size: .8rem; }
+.sesion-semana:empty { display: none; }
+.sesion-semana a { display: inline-flex; align-items: center; gap: .35rem; color: var(--texto-suave); text-decoration: none; }
+.sesion-semana a:hover { color: var(--marca); }
+/* Qué tener abierto */
+.sesion-necesitas { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .6rem; margin: .8rem 0 0; font-size: .84rem; }
+.sesion-necesitas > span { color: var(--texto-suave); font-weight: 600; display: inline-flex; gap: .35rem; align-items: center; }
+.sesion-necesitas ul { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+.sesion-necesitas li { padding: .1rem .55rem; border-radius: .4rem; background: var(--superficie-3); color: var(--tinta); font-weight: 550; }
+
+/* Petición para Claude: como el cuadro de entrada de una conversación */
+.prompt { margin: 1rem 0 1.2rem; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-m); background: var(--superficie); overflow: hidden; }
+.prompt-cab { display: flex; align-items: center; gap: .45rem; padding: .5rem .9rem; font-size: .78rem; font-weight: 650; color: var(--marca); border-bottom: 1px solid var(--borde); background: var(--superficie-2); }
+.prompt-cab small { margin-left: auto; font-weight: 500; color: var(--texto-tenue); }
+.prompt-texto { padding: .8rem 1rem .2rem; font-size: 1rem; color: var(--tinta); }
+.prompt-texto p { margin-bottom: .6rem; }
+.prompt .academia-copiar { margin: 0 1rem .8rem; }
+
+/* Lo que te llevas */
+.caja-claves { --c: var(--paso-consolidar); }
+.caja-claves ul { margin-bottom: 0; }
+
+/* ---------- Plan de la semana ---------- */
+h2.semana-cab { margin-top: 2.4rem; }
+.plan-progreso { display: flex; align-items: center; gap: 1rem; margin: .4rem 0 1rem; font-size: .86rem; color: var(--texto-suave); }
+.plan-barra { flex: 1; height: 6px; border-radius: 6px; background: var(--superficie-3); overflow: hidden; }
+.plan-barra span { display: block; height: 100%; width: var(--hecho, 0%); background: var(--marca); border-radius: 6px; transition: width .4s; }
+.plan-semana { list-style: none; margin: 0 0 1.5rem; padding: 0; position: relative; }
+.plan-semana::before { content: ""; position: absolute; left: 1.15rem; top: 1.5rem; bottom: 1.5rem; width: 2px; background: var(--borde); }
+.plan-dia { position: relative; display: grid; grid-template-columns: 2.3rem 1fr auto; gap: 1rem; align-items: start; padding: .9rem 1rem .9rem 0; }
+.plan-num {
+  position: relative; z-index: 1; width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--superficie); border: 1.5px solid var(--borde-fuerte); font-weight: 700; font-size: .9rem; color: var(--texto-suave);
+}
+.plan-dia.hecha .plan-num { background: var(--ev-ejecutado); border-color: var(--ev-ejecutado); color: #fff; }
+body.quarto-dark .plan-dia.hecha .plan-num { color: #0f1412; }
+.plan-dia.siguiente .plan-num { background: var(--marca); border-color: var(--marca); color: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--marca) 20%, transparent); }
+body.quarto-dark .plan-dia.siguiente .plan-num { color: #121118; }
+.plan-dia.siguiente .plan-cuerpo { padding: .8rem 1rem; margin: -.8rem 0 0 -1rem; border-radius: var(--radio-m); background: var(--superficie); border: 1px solid color-mix(in srgb, var(--marca) 35%, transparent); box-shadow: var(--sombra); }
+.plan-meta { margin: 0 0 .15rem; font-size: .72rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--texto-tenue); }
+h3.plan-titulo { margin: 0 0 .25rem; font-size: 1.05rem !important; font-weight: 650; }
+h3.plan-titulo a { color: var(--tinta); text-decoration: none; }
+h3.plan-titulo a:hover { color: var(--marca); }
+.plan-resumen { margin: 0; font-size: .92rem; color: var(--texto-suave); }
+.plan-accion { padding-top: .2rem; }
+.plan-dia.hecha .plan-titulo a { color: var(--texto-suave); }
+@media (max-width: 640px) { .plan-dia { grid-template-columns: 2.3rem 1fr; } .plan-accion { grid-column: 2; } }
+
+/* Cierre: siguiente sesión */
+.sesion-siguiente { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: space-between; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+.prompt .academia-copiar { background: transparent !important; color: var(--marca) !important; border: 1px solid var(--borde-fuerte) !important; font-size: .8rem; padding: .3rem .75rem; box-shadow: none; }
+.prompt .academia-copiar:hover { border-color: var(--marca) !important; background: var(--marca-suave) !important; }

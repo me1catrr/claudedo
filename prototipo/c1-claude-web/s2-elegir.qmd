@@ -8,6 +8,10 @@ competencia: "Elegir, para una tarea concreta, entre la aplicación, Claude Code
 competencia-id: c1-2
 requiere: "Aplicación, Claude Code, Proyectos y Claude Design (C1·1)"
 evidencia: "Documentado"
+necesitas:
+  - "Warp"
+  - "Cursor"
+  - "Tus notas"
 toc: false
 ---
 
@@ -74,6 +78,12 @@ personales) y, para cada una, la herramienta que usarías y por qué, como en la
 :::
 
 ## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Warp es **dónde** ejecutas; Claude Code, **quién** trabaja; Cursor, dónde **lees**.
+- **Un solo agente por tarea**: nunca dos cambiando los mismos ficheros.
+- Si solo necesitas entender algo, empieza por la aplicación.
+:::
 
 ::: {.autoevaluacion}
 ::: {.test data-correcta="2"}

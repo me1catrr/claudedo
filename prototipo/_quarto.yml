@@ -18,7 +18,7 @@ website:
     left:
       - href: index.qmd
         text: Inicio
-      - href: aprender/trabajar-con-claude.qmd
+      - href: aprender/semana-1.qmd
         text: Aprender
       - href: laboratorio.qmd
         text: Laboratorio
@@ -30,9 +30,11 @@ website:
     - id: aprender
       title: "Aprender"
       style: docked
-      collapse-level: 1
+      collapse-level: 2
       contents:
-        - section: "I · Comprender la IA"
+        - href: aprender/semana-1.qmd
+          text: "Plan de la semana"
+        - section: "Semana 1 · Empezar con Claude"
           contents:
             - href: c0-fluidez/s2-datos.qmd
               text: "Tus datos"
@@ -42,22 +44,16 @@ website:
               text: "Elegir herramienta"
             - href: c1-claude-web/s4-ficha.qmd
               text: "La ficha de consulta"
-            - href: c1-claude-web/s5-contrastar.qmd
-              text: "Contrastar un plan"
-        - section: "II · Trabajar con Claude"
-          contents:
-            - href: aprender/trabajar-con-claude.qmd
-              text: "Itinerario del bloque"
             - href: c4-claude-code/s1-explorar.qmd
               text: "Explorar un proyecto"
             - href: c4-claude-code/s2-plan.qmd
               text: "Planificar antes de ejecutar"
-        - section: "III · Programar e investigar"
-          contents: []
-        - section: "IV · Personalización y agentes"
-          contents: []
-        - section: "V · Consulta profesional"
-          contents: []
+            - href: c1-claude-web/s5-contrastar.qmd
+              text: "Contrastar un plan"
+        - section: "Catálogo por bloques"
+          contents:
+            - href: aprender/trabajar-con-claude.qmd
+              text: "II · Trabajar con Claude"
   page-footer:
     left: "ClaudeDo · prototipo del rediseño 0.4.0 · contenido CC BY-SA 4.0, código MIT"
     right:

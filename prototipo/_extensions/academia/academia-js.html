@@ -80,6 +80,79 @@
   const raiz = () => (document.querySelector('meta[name="quarto:offset"]') || {}).content || "./";
   const enlace = (s) => (s.href ? raiz() + s.href : null);
 
+  // ---------- semanas del itinerario (A.semanas) ----------
+  const porIdSesion = () => Object.fromEntries(sesiones().map((s) => [s.id, s]));
+  function semanaDe(id) {
+    for (const w of A.semanas || []) {
+      const i = w.sesiones.indexOf(id);
+      if (i >= 0) return { semana: w, i, total: w.sesiones.length };
+    }
+    return null;
+  }
+  const textoPosicion = (id) => {
+    const w = semanaDe(id);
+    return w ? `Semana ${w.semana.numero} · sesión ${w.i + 1} de ${w.total}` : null;
+  };
+  function pintarPosicion(el) {
+    const w = semanaDe(el.dataset.semanaPos);
+    if (!w) { el.remove(); return; }
+    const a = document.createElement("a");
+    a.href = raiz() + w.semana.href;
+    a.innerHTML = '<i class="bi bi-calendar-week" aria-hidden="true"></i> ';
+    a.append(textoPosicion(el.dataset.semanaPos));
+    el.appendChild(a);
+  }
+  function pintarPlanSemana(ol) {
+    const w = (A.semanas || []).find((x) => String(x.numero) === ol.dataset.planSemana);
+    if (!w) return;
+    const p = leer(); const ids = porIdSesion();
+    const sig = siguiente(p);
+    ol.innerHTML = "";
+    w.sesiones.forEach((id, i) => {
+      const s = ids[id]; if (!s) return;
+      const hecha = completada(p, s);
+      const li = document.createElement("li");
+      li.className = "plan-dia" + (hecha ? " hecha" : "") + (sig && sig.id === id ? " siguiente" : "");
+      li.innerHTML = `<span class="plan-num" aria-hidden="true"></span>
+        <div class="plan-cuerpo"><p class="plan-meta"></p><h3 class="plan-titulo"></h3><p class="plan-resumen"></p></div>
+        <div class="plan-accion"></div>`;
+      li.querySelector(".plan-num").textContent = hecha ? "✓" : i + 1;
+      li.querySelector(".plan-meta").textContent = `Sesión ${i + 1} · ${s.id} · ${s.minutos || MIN_SESION} min`;
+      li.querySelector(".plan-resumen").textContent = s.resumen || "";
+      const t = li.querySelector(".plan-titulo");
+      const url = enlace(s);
+      if (url) { const a = document.createElement("a"); a.href = url; a.textContent = s.titulo; t.appendChild(a); } else t.textContent = s.titulo;
+      const acc = li.querySelector(".plan-accion");
+      const est = estadoDe(p, s.competencia);
+      const chip = document.createElement("span"); chip.className = "estado-chip"; chip.dataset.estado = est;
+      chip.textContent = est ? NOMBRE[est] : (sig && sig.id === id ? "Te toca" : "Pendiente");
+      acc.appendChild(chip);
+      ol.appendChild(li);
+    });
+    const hechas = w.sesiones.filter((id) => ids[id] && completada(p, ids[id])).length;
+    const cuenta = document.querySelector(`[data-plan-cuenta="${w.numero}"]`);
+    if (cuenta) cuenta.textContent = `${hechas} de ${w.sesiones.length} completadas`;
+    const barra = document.querySelector(`[data-plan-barra="${w.numero}"]`);
+    if (barra) barra.style.setProperty("--hecho", `${Math.round(100 * hechas / w.sesiones.length)}%`);
+  }
+  function pintarSiguienteSesion(sec) {
+    const w = semanaDe(sec.dataset.sesion);
+    if (!w) return;
+    const ids = porIdSesion();
+    const sigId = w.semana.sesiones[w.i + 1];
+    const div = document.createElement("div"); div.className = "sesion-siguiente";
+    const volver = document.createElement("a"); volver.href = raiz() + w.semana.href; volver.className = "boton boton-secundario";
+    volver.innerHTML = '<i class="bi bi-calendar-week" aria-hidden="true"></i> '; volver.append(`Semana ${w.semana.numero}`);
+    div.appendChild(volver);
+    const s = sigId && ids[sigId];
+    if (s && enlace(s)) {
+      const a = document.createElement("a"); a.href = enlace(s); a.className = "boton";
+      a.append(`Siguiente: ${s.titulo} `); a.insertAdjacentHTML("beforeend", '<i class="bi bi-arrow-right" aria-hidden="true"></i>');
+      div.appendChild(a);
+    }
+    sec.appendChild(div);
+  }
+
   // ---------- semana ----------
   function lunes(d = new Date()) {
     const x = new Date(d); const dow = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dow); x.setHours(0, 0, 0, 0); return x;
@@ -121,7 +194,7 @@
   function pintarHoy(caja) {
     const s = siguiente(leer());
     if (!s) return;
-    caja.querySelector("[data-hoy-bloque]").textContent = `${s.bloque.titulo} · ${s.unidad.titulo}`;
+    caja.querySelector("[data-hoy-bloque]").textContent = textoPosicion(s.id) || `${s.bloque.titulo} · ${s.unidad.titulo}`;
     caja.querySelector("[data-hoy-titulo]").textContent = s.titulo;
     caja.querySelector("[data-hoy-resumen]").textContent = s.resumen || "";
     caja.querySelector("[data-hoy-meta]").textContent = `${s.minutos || MIN_SESION} minutos · Sesión ${s.id}`;
@@ -412,6 +485,9 @@
     if (document.fonts) document.fonts.ready.then(ajustarPortada);
     pintarListas();
     document.querySelectorAll(".sesion-cierre").forEach(iniciarCierre);
+    document.querySelectorAll(".sesion-cierre").forEach(pintarSiguienteSesion);
+    document.querySelectorAll("[data-semana-pos]").forEach(pintarPosicion);
+    document.querySelectorAll("[data-plan-semana]").forEach(pintarPlanSemana);
     document.querySelectorAll("nav.etapas").forEach(iniciarEtapas);
     document.querySelectorAll(".academia-copiar").forEach(iniciarCopiar);
     document.querySelectorAll(".orden").forEach(iniciarOrden);

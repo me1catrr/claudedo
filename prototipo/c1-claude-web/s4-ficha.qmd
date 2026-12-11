@@ -8,6 +8,10 @@ competencia: "Preparar una ficha de consulta, llevarla a ChatGPT y volver con un
 competencia-id: c1-4
 requiere: "Cuándo usar cada herramienta (C1·2)"
 evidencia: "Documentado"
+necesitas:
+  - "Aplicación de Claude"
+  - "ChatGPT (chat temporal)"
+  - "Tus notas"
 toc: false
 ---
 
@@ -97,6 +101,12 @@ Segunda opinión externa: valórala, dime con qué estás de acuerdo y con qué 
 :::
 
 ## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- La ficha tiene cinco partes: objetivo, contexto, propuesta, qué me preocupa y **qué no sale**.
+- ChatGPT opina; Claude hace; **tú decides**.
+- Donde discrepan los dos está lo que más aprendes.
+:::
 
 ::: {.autoevaluacion}
 ::: {.test data-correcta="3"}

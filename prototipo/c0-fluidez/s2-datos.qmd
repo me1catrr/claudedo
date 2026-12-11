@@ -8,6 +8,10 @@ competencia: "Clasificar un dato antes de compartirlo y saber qué ajustes de pr
 competencia-id: c0-2
 requiere: "Ninguno: es la sesión 0"
 evidencia: "Documentado"
+necesitas:
+  - "Aplicación de Claude"
+  - "ChatGPT"
+  - "Warp"
 toc: false
 ---
 
@@ -103,6 +107,12 @@ hace el proveedor con lo que envías; **qué envías** lo decides tú.
 :::
 
 ## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Antes de pegar nada, pregúntate **qué clase de dato** es: público, interno, confidencial, personal o secreto.
+- Seudonimizar **no** es anonimizar: con códigos, los datos siguen siendo personales.
+- Los ajustes de privacidad deciden qué hace el proveedor; **qué envías** lo decides tú.
+:::
 
 ::: {.autoevaluacion}
 ::: {.test data-correcta="2"}

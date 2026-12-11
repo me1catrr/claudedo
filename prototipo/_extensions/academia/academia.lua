@@ -19,6 +19,7 @@ local CAJAS = {
   precaucion     = { "Precaución",      "bi-exclamation-triangle" },
   novedad        = { "Novedad",         "bi-stars" },
   autoevaluacion = { "Autoevaluación",  "bi-ui-checks" },
+  claves         = { "Lo que te llevas", "bi-bookmark-star" },
 }
 
 local function esc(s)
@@ -123,9 +124,25 @@ function CodeBlock(el)
     pandoc.Attr("", { "salida" }))
 end
 
+-- Petición para Claude: ::: {.prompt destino="Claude Code"} … ::: con botón Copiar.
+local function prompt(el)
+  local destino = el.attributes["destino"] or "Claude Code"
+  local salida = pandoc.Blocks({ pandoc.RawBlock("html",
+    '<div class="prompt" role="group" aria-label="Petición para ' .. esc(destino) .. '">'
+    .. '<div class="prompt-cab"><i class="bi bi-chat-left-text" aria-hidden="true"></i>'
+    .. '<span>Pide a ' .. esc(destino) .. '</span><small>o dilo con tus palabras</small></div>'
+    .. '<div class="prompt-texto">') })
+  salida:extend(el.content)
+  salida:insert(pandoc.RawBlock("html", '</div>'))
+  salida:insert(boton_copiar("Copiar"))
+  salida:insert(pandoc.RawBlock("html", '</div>'))
+  return salida
+end
+
 function Div(el)
   if tiene_callout(el) then return nil end
   if el.classes:includes("orden") then return orden(el) end
+  if el.classes:includes("prompt") then return prompt(el) end
   for _, c in ipairs(el.classes) do
     if CAJAS[c] then return caja(el, c) end
   end
@@ -204,6 +221,7 @@ function Pandoc(doc)
     table.insert(h, '<p class="sesion-ruta">' .. table.concat(miga, '<i class="bi bi-chevron-right" aria-hidden="true"></i>') .. '</p>')
   end
   table.insert(h, '<p class="sesion-id">Sesión ' .. esc(sesion) .. (partes[2] and (' · ' .. esc(partes[2])) or '') .. '</p>')
+  table.insert(h, '<p class="sesion-semana" data-semana-pos="' .. esc(sesion) .. '"></p>')
   table.insert(h, '<h1 class="sesion-titulo">' .. esc(texto(m.title)) .. '</h1>')
   if m.subtitle then
     table.insert(h, '<p class="sesion-entradilla">' .. esc(texto(m.subtitle)) .. '</p>')
@@ -220,6 +238,12 @@ function Pandoc(doc)
   if m.competencia then
     table.insert(h, '<p class="sesion-competencia"><i class="bi bi-bullseye" aria-hidden="true"></i><span><strong>Competencia.</strong> '
       .. esc(texto(m.competencia)) .. '</span></p>')
+  end
+  if m.necesitas then
+    local items = {}
+    for _, x in ipairs(m.necesitas) do table.insert(items, '<li>' .. esc(texto(x)) .. '</li>') end
+    table.insert(h, '<div class="sesion-necesitas"><span><i class="bi bi-box-seam" aria-hidden="true"></i> Ten abierto</span><ul>'
+      .. table.concat(items) .. '</ul></div>')
   end
   table.insert(h, '</header>')
   if #etapas > 0 then

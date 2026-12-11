@@ -8,6 +8,10 @@ competencia: "Explorar un repositorio con Claude Code en modo plan y contrastar 
 competencia-id: c4-1
 requiere: "Claude y ChatGPT (1): la ficha de consulta (C1·4)"
 evidencia: "Documentado"
+necesitas:
+  - "Warp"
+  - "Cursor"
+  - "Julia"
 toc: false
 ---
 
@@ -71,12 +75,18 @@ pone `plan mode on`.
 
 **3. Pregunta (9 min).** Con tus palabras, en este orden:
 
-> Describe la estructura de este proyecto: qué hace cada fichero y cómo se relacionan. Cita el
-> fichero de cada afirmación. No modifiques nada.
+::: {.prompt}
+Describe la estructura de este proyecto: qué hace cada fichero y cómo se relacionan. Cita el
+fichero de cada afirmación. No modifiques nada.
+:::
 
-> ¿Qué hace exactamente `media_movil` en los bordes de la señal? Indica las líneas.
+::: {.prompt}
+¿Qué hace exactamente `media_movil` en los bordes de la señal? Indica las líneas.
+:::
 
-> ¿Qué pruebas hay y qué no se está comprobando?
+::: {.prompt}
+¿Qué pruebas hay y qué no se está comprobando?
+:::
 
 ## Verificar {.etapa minutos="4"}
 
@@ -107,6 +117,12 @@ git status --short
 ```
 
 ## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Para explorar, arranca en **modo plan**: en la terminal, el modo inicial es auto.
+- Pide respuestas con **fichero y línea**, y comprueba al menos dos.
+- `git status --short` vacío al salir: no ha cambiado nada en el árbol de trabajo.
+:::
 
 ::: {.autoevaluacion}
 ::: {.test data-correcta="4"}

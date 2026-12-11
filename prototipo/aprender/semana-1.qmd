@@ -1,0 +1,43 @@
+---
+title: "Semana 1 · Empezar con Claude"
+subtitle: "Siete sesiones de 30 minutos, una al día y a tu ritmo"
+toc: false
+---
+
+[Semana 1 · 7 sesiones · 3 h 30 min]{.eyebrow}
+
+Esta semana pasas de **conversar** con Claude a **dirigir** a Claude Code sin que toque nada que no
+hayas autorizado, y aprendes a pedir una segunda opinión a ChatGPT sin perder el control.
+
+::: {.rejilla-2}
+::: {.tarjeta}
+**Al terminar la semana sabrás**
+
+- Decidir qué datos pueden salir de tu equipo y cuáles no.
+- Elegir entre la aplicación, Claude Code, Cursor y Warp para cada tarea.
+- Explorar un repositorio en modo plan y comprobar lo que dice Claude.
+- Revisar un plan, contrastarlo con ChatGPT y decidir tú.
+:::
+
+::: {.tarjeta}
+**Antes de empezar**
+
+- **Warp** con Claude Code instalado (`claude --version`).
+- La **aplicación de Claude** y **ChatGPT**, con los ajustes de privacidad que revisarás en la sesión 1.
+- **Julia** para el repositorio de ensayo (a partir de la sesión 5).
+
+**Si un día no puedes,** sigue al siguiente por donde lo dejaste: «Mi sesión de hoy» te lleva
+siempre a la primera sesión sin completar.
+:::
+:::
+
+## Tu semana {.semana-cab}
+
+```{=html}
+<div class="plan-progreso"><span data-plan-cuenta="1"></span><div class="plan-barra" data-plan-barra="1"><span></span></div></div>
+<ol class="plan-semana" data-plan-semana="1"></ol>
+```
+
+Una sesión cuenta como **completada** cuando, al cerrarla, marcas al menos «Práctica realizada». Tu
+progreso se guarda solo en este navegador: expórtalo una vez por semana desde
+[Mi aprendizaje](../mi-aprendizaje.qmd).

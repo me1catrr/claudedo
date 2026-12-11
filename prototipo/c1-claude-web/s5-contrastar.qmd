@@ -8,6 +8,10 @@ competencia: "Contrastar un plan de Claude Code con una revisión externa y toma
 competencia-id: c1-5
 requiere: "Planificar antes de ejecutar (C4·2)"
 evidencia: "Documentado"
+necesitas:
+  - "Warp con ~/Proyectos/ensayo-eeg"
+  - "ChatGPT"
+  - "Tus notas"
 toc: false
 ---
 
@@ -57,8 +61,10 @@ arranca con `claude --permission-mode plan` y pide de nuevo el plan del filtro.
 
 **2. Pide la ficha (2 min).**
 
-> Prepárame una ficha de consulta de tu plan para una revisión externa: objetivo, contexto mínimo,
-> el plan, qué me preocupa (las pruebas) y qué no debe salir. Un solo bloque, sin rutas absolutas.
+::: {.prompt}
+Prepárame una ficha de consulta de tu plan para una revisión externa: objetivo, contexto mínimo,
+el plan, qué me preocupa (las pruebas) y qué no debe salir. Un solo bloque, sin rutas absolutas.
+:::
 
 **3. Llévala a ChatGPT y repregunta (7 min).**
 
@@ -106,6 +112,12 @@ git status --short
 ```
 
 ## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- La etiqueta «Revisión externa… no ejecutes nada» convierte la respuesta en **opinión**, no en orden.
+- Repregunta al menos una vez sobre el riesgo que menos entiendas.
+- Cada riesgo termina en una decisión tuya: incorporar, descartar o probar antes.
+:::
 
 ::: {.autoevaluacion}
 ::: {.test data-correcta="2"}

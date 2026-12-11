@@ -8,6 +8,11 @@ competencia: "Distinguir las cuatro piezas del ecosistema y saber cuál abrir pa
 competencia-id: c1-1
 requiere: "Tus datos (C0·2)"
 evidencia: "Documentado"
+necesitas:
+  - "Warp"
+  - "Aplicación de Claude (escritorio)"
+  - "claude.ai/code en Safari"
+  - "iPhone"
 toc: false
 ---
 
@@ -79,6 +84,12 @@ claude --version
 :::
 
 ## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- La **aplicación** conversa con lo que le das; **Claude Code** actúa sobre tus ficheros.
+- Los **Proyectos (beta)** coordinan varias tareas en paralelo; los proyectos clásicos solo agrupan.
+- Cuanta más autonomía tenga Claude, más supervisión necesitas.
+:::
 
 ::: {.autoevaluacion}
 ::: {.test data-correcta="1"}

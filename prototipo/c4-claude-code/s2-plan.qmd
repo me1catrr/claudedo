@@ -8,6 +8,9 @@ competencia: "Ser capaz de revisar, corregir y aprobar un plan de trabajo de Cla
 competencia-id: c4-plan
 requiere: "Explorar un proyecto (C4·1)"
 evidencia: "Documentado"
+necesitas:
+  - "Warp con ~/Proyectos/ensayo-eeg"
+  - "ChatGPT"
 toc: false
 ---
 
@@ -95,8 +98,10 @@ claude --permission-mode plan
 
 Pide, con tus palabras:
 
-> Propón cómo añadir un filtro paso banda de 1 a 40 Hz, con una prueba frente a un oráculo
-> analítico. No modifiques nada.
+::: {.prompt}
+Propón cómo añadir un filtro paso banda de 1 a 40 Hz, con una prueba frente a un oráculo
+analítico. No modifiques nada.
+:::
 
 Revisa el plan con la lista de la sesión (ficheros, orden, prueba, tolerancia y qué queda fuera) y
 pide **una sola** corrección concreta.
@@ -153,6 +158,12 @@ Repasa en la sesión las herramientas que ha usado Claude. En modo plan solo deb
 :::
 
 ## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Un plan aprobable dice **qué ficheros**, **en qué orden**, **cómo se comprueba** y **qué queda fuera**.
+- Pide **una** corrección concreta cada vez.
+- Compara el commit inicial y final: `git status` solo no basta.
+:::
 
 ::: {.autoevaluacion}
 ::: {.test data-correcta="3"}
