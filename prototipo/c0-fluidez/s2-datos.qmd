@@ -1,0 +1,136 @@
+---
+title: "Tus datos: qué se guarda y qué no subir nunca"
+subtitle: "Antes de la primera práctica, decide qué puede salir de tu equipo y revisa los ajustes de tus cuentas."
+sesion: "C0·2"
+duracion: 30
+ruta: "Comprender la IA / IA con criterio / Privacidad"
+competencia: "Clasificar un dato antes de compartirlo y saber qué ajustes de privacidad tiene cada cuenta."
+competencia-id: c0-2
+requiere: "Ninguno: es la sesión 0"
+evidencia: "Documentado"
+toc: false
+---
+
+## Comprender {.etapa minutos="8"}
+
+Todo lo que escribes en un asistente, o le dejas leer, **sale de tu equipo**. La pregunta no es si el
+servicio es fiable, sino **qué clase de dato** vas a compartir.
+
+| Clase | Ejemplos | ¿Se comparte con un asistente? |
+|---|---|---|
+| Público | Datos sintéticos, normas, artículos de acceso abierto | Sí |
+| Interno | Borradores, apuntes, código en desarrollo | Normalmente sí, con las condiciones leídas |
+| Confidencial | Datos cedidos bajo acuerdo, resultados sin publicar | No, salvo permiso expreso |
+| Datos personales | Nombres, correos, registros clínicos, listas de alumnado | No, salvo base legal y servicio adecuado |
+| Secretos | Claves de API, contraseñas, tokens, claves SSH | **Nunca** |
+
+::: {.concepto titulo="Seudonimizar no es anonimizar"}
+Cambiar los nombres por códigos («P017») es **seudonimizar**: con la tabla de correspondencia, o
+cruzando edad, turno y fechas, se puede volver a identificar a la persona. Los datos **siguen siendo
+personales** y el RGPD se les aplica. Solo son anónimos si nadie puede identificar a nadie por
+ningún medio razonable, y eso es mucho más difícil de lo que parece.
+:::
+
+**Qué hace Anthropic con lo que escribes** (anuncio del 28/08/2025,
+[Updates to our consumer terms](https://www.anthropic.com/news/updates-to-our-consumer-terms),
+consultado el 11/12/2026):
+
+- En las cuentas **Free, Pro y Max**, los chats y las sesiones de Claude Code pueden usarse para
+  entrenar modelos **solo si lo permites**. Con la opción activada, la retención es de **cinco años**;
+  sin ella, de **30 días**.
+- Los servicios con **condiciones comerciales** (Team, Enterprise, API, Education) quedan fuera de ese
+  cambio. Aun así, para datos de terceros hace falta su permiso.
+
+ChatGPT, que usarás como segunda opinión desde C1·4, es **otro proveedor con otras condiciones**:
+allí el ajuste se llama *Improve the model for everyone* (*Settings › Data Controls*), y los
+*Temporary Chats* se borran a los 30 días y no se usan para entrenar
+([Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq), consultado el
+11/12/2026).
+
+## Observar {.etapa minutos="5"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo: un fichero «sin nombres»"}
+Cabecera de un CSV de actigrafía **inventado** para esta sesión:
+
+```text
+id,edad,sexo,turno,fecha_inicio,pasos_dia,minutos_sueno
+P017,47,M,noche,2026-03-02,6120,341
+```
+
+- No hay nombres, pero `edad + turno + fecha_inicio` puede bastar para reconocer a alguien en un
+  servicio pequeño: es un dato **seudonimizado**, y por tanto **personal**.
+- Lo que sí puedes llevar a Claude sin problema: la **cabecera sola** y una fila **sintética** con
+  valores inventados, para que te ayude con el código que la procesa.
+:::
+
+## Practicar {.etapa minutos="10"}
+
+**1. Revisa tus ajustes (5 min).** Abre la aplicación de Claude, entra en *Ajustes › Privacidad* y
+anota si tienes activada la opción de ayudar a mejorar los modelos. Haz lo mismo en ChatGPT
+(*Settings › Data Controls*). Decide tú si las mantienes: no hay una respuesta única.
+
+**2. Tu lista «nunca sale» (5 min).** Escribe, en tus notas, cinco cosas concretas de tu trabajo que no
+vas a pegar nunca en un asistente. Por ejemplo: registros de EEG o de actigrafía de personas reales,
+la tabla de correspondencia de códigos, ficheros `.env`, claves SSH y correos de terceros.
+
+Para comprobar si un proyecto tuyo guarda secretos a la vista antes de abrirlo con Claude Code:
+
+::: {.orden data-titulo="Revisar · buscar ficheros sensibles" carpeta="~/Proyectos/claudedo"}
+```zsh
+# Ficheros con nombres típicos de secretos (no muestra su contenido)
+find . -maxdepth 3 \( -name ".env*" -o -name "*.pem" -o -name "id_*" \) -not -path "./.git/*"
+```
+
+**Qué hace.** Lista, sin abrirlos, los ficheros cuyo nombre suele indicar un secreto, hasta tres
+niveles de profundidad. Si aparece alguno, comprueba que esté en `.gitignore` y no lo pegues nunca.
+:::
+
+```{.salida}
+(nada, o solo ficheros que ya sabías que existen y están en .gitignore)
+```
+
+## Verificar {.etapa minutos="4"}
+
+::: {.verificacion titulo="Comprueba tu lista"}
+Repasa los cinco elementos de tu lista con la tabla de **Comprender**. Cada uno debe ser
+**confidencial**, **personal** o **secreto**. Si alguno es solo «interno», no hace falta que esté:
+cámbialo por otro que de verdad no deba salir.
+:::
+
+::: {.precaucion}
+Ningún ajuste de privacidad convierte en compartible un dato que no lo es. Los ajustes deciden qué
+hace el proveedor con lo que envías; **qué envías** lo decides tú.
+:::
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.autoevaluacion}
+::: {.test data-correcta="2"}
+Cambias los nombres de un fichero de actigrafía por códigos y guardas aparte la tabla de
+correspondencia. ¿Qué tienes?
+
+1. Datos anónimos que ya no entran en el RGPD.
+2. Datos seudonimizados que siguen siendo personales.
+3. Datos públicos que se pueden compartir sin pedir ningún permiso.
+4. Datos internos, como cualquier borrador.
+
+::: {.retro}
+Con la tabla, o cruzando edad, turno y fechas, se puede reidentificar a la persona: siguen siendo
+datos personales.
+:::
+:::
+
+::: {.test data-correcta="3"}
+Tienes una cuenta Pro con la opción de mejorar los modelos desactivada. ¿Qué puedes pegar en Claude?
+
+1. Registros clínicos, porque ya no se usarán para entrenar ningún modelo.
+2. La clave de API, porque se borra a los 30 días.
+3. La cabecera del CSV y una fila con valores inventados.
+4. Todo, porque una cuenta de pago lo cubre.
+
+::: {.retro}
+El ajuste cambia el uso y la retención, no la clase del dato. Los secretos nunca salen y los datos
+personales necesitan base legal.
+:::
+:::
+:::

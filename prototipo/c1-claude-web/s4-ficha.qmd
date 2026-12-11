@@ -1,0 +1,127 @@
+---
+title: "Claude y ChatGPT (1): la ficha de consulta"
+subtitle: "Lleva una duda a una segunda opinión sin perder el control ni sacar lo que no debe salir."
+sesion: "C1·4"
+duracion: 30
+ruta: "Comprender la IA / Ecosistema Claude / Segunda opinión"
+competencia: "Preparar una ficha de consulta, llevarla a ChatGPT y volver con una respuesta que tú valoras."
+competencia-id: c1-4
+requiere: "Cuándo usar cada herramienta (C1·2)"
+evidencia: "Documentado"
+toc: false
+---
+
+## Comprender {.etapa minutos="7"}
+
+Claude **hace** el trabajo; ChatGPT es una **segunda opinión** independiente que no toca nada. Entre los
+dos estás **tú**: nada pasa de uno a otro sin que lo leas, y ninguno actúa por indicación del otro.
+
+::: {.concepto titulo="La ficha de consulta"}
+Un bloque corto que se entiende sin el resto de la conversación. Tiene cinco partes:
+
+1. **Objetivo**: qué quieres conseguir.
+2. **Contexto mínimo**: solo lo necesario para entender la duda.
+3. **Propuesta**: lo que Claude ha sugerido, o lo que piensas hacer.
+4. **Qué me preocupa**: la pregunta concreta.
+5. **Qué no sale**: lo que has dejado fuera a propósito (datos, rutas, secretos).
+:::
+
+Usarás ChatGPT de cuatro maneras: **consulta** (entender un concepto), **revisión** (criticar un plan
+o un resultado), **formación** (aprender por preguntas sucesivas) y **contraste** (verificar
+argumentos o referencias). Hoy practicas la primera.
+
+::: {.precaucion}
+Lo que pegas en ChatGPT va a **otro proveedor**, con sus condiciones. Usa un *Temporary Chat* o
+desactiva *Improve the model for everyone* (lo revisaste en C0·2), y aplica tu lista «nunca sale».
+:::
+
+## Observar {.etapa minutos="5"}
+
+::: {.laboratorio titulo="Una ficha bien hecha"}
+```text
+Objetivo: decidir si puedo trabajar con Claude sobre un fichero de actigrafía.
+Contexto: CSV con id (códigos tipo P017), edad, turno, fecha y medidas diarias.
+          Los nombres están en otra tabla que no comparto.
+Propuesta: Claude sugiere que, al no haber nombres, puedo subir el fichero.
+Qué me preocupa: ¿es esto anonimizar o seudonimizar? ¿Qué podría hacer en su lugar?
+Qué no sale: ni el fichero, ni la tabla de códigos, ni el nombre del estudio.
+```
+
+Fíjate en que la ficha **no incluye ningún dato**: describe la cabecera y nada más.
+:::
+
+## Practicar {.etapa minutos="11"}
+
+**1. Pide la ficha a Claude (4 min).** En la aplicación de Claude, plantea una duda real de tu
+trabajo (sin datos) y, al final, pide:
+
+::: {.consulta modalidad="Consulta" titulo="Prepara la ficha en Claude"}
+Pega esto en Claude cuando tengas su respuesta a tu duda:
+
+::: {.consulta-texto}
+Prepárame una ficha de consulta para pedir una segunda opinión a otro asistente. Un solo bloque de
+texto con cinco apartados: objetivo, contexto mínimo, tu propuesta, qué me preocupa y qué no debe
+salir. No incluyas datos, rutas ni nombres propios.
+:::
+
+[Solo se copia al portapapeles: no se envía nada.]{.consulta-privacidad}
+:::
+
+**2. Llévala a ChatGPT (4 min).** Copia la ficha, revísala tú (¿falta algo?, ¿sobra algo?) y pégala en
+ChatGPT con esta petición delante:
+
+::: {.consulta modalidad="Consulta" titulo="Pregunta a ChatGPT"}
+::: {.consulta-texto}
+Lee esta ficha. Dime si estás de acuerdo con la propuesta, qué matizarías y qué no está claro.
+Explícamelo primero; no me des todavía instrucciones para el otro asistente.
+:::
+
+Si quieres llevar lo que te diga de vuelta a Claude, usa esta etiqueta:
+
+::: {.devolver-texto}
+Segunda opinión externa: valórala, dime con qué estás de acuerdo y con qué no, y no cambies nada todavía.
+:::
+
+[Solo se copia al portapapeles: no se envía nada. Revisa la ficha antes de pegarla.]{.consulta-privacidad}
+:::
+
+**3. Vuelve (3 min).** Pega la respuesta en Claude con la etiqueta y lee lo que contesta.
+
+## Verificar {.etapa minutos="4"}
+
+::: {.verificacion titulo="Antes de dar la consulta por buena"}
+- Relee la ficha que has pegado: ¿había **algún dato**, ruta o nombre de tu lista «nunca sale»?
+- ¿Las dos respuestas coinciden? Si no, apunta **en qué** discrepan: esa diferencia es lo que más
+  te enseña.
+- La decisión final la escribes **tú**, en una línea, en tus notas.
+:::
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.autoevaluacion}
+::: {.test data-correcta="3"}
+¿Qué apartado de la ficha evita que salga algo que no debe?
+
+1. El objetivo de la consulta.
+2. La propuesta de Claude.
+3. Qué no sale.
+4. Qué me preocupa.
+
+::: {.retro}
+Escribir lo que dejas fuera te obliga a revisarlo antes de pegar.
+:::
+:::
+
+::: {.test data-correcta="1"}
+ChatGPT y Claude no están de acuerdo. ¿Qué haces?
+
+1. Anotas en qué discrepan y decides tú.
+2. Haces caso al que contestó más largo.
+3. Pides a Claude que obedezca a ChatGPT.
+4. Repites la pregunta hasta que coincidan.
+
+::: {.retro}
+La segunda opinión sirve para pensar mejor, no para delegar la decisión en ninguno de los dos.
+:::
+:::
+:::

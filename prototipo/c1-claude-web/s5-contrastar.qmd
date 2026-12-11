@@ -1,0 +1,137 @@
+---
+title: "Claude y ChatGPT (2): contrastar un plan y devolverlo"
+subtitle: "Lleva el plan de C4·2 a una revisión externa y vuelve con instrucciones que decides tú."
+sesion: "C1·5"
+duracion: 30
+ruta: "Comprender la IA / Ecosistema Claude / Segunda opinión"
+competencia: "Contrastar un plan de Claude Code con una revisión externa y tomar tú la decisión final."
+competencia-id: c1-5
+requiere: "Planificar antes de ejecutar (C4·2)"
+evidencia: "Documentado"
+toc: false
+---
+
+## Comprender {.etapa minutos="5"}
+
+En C1·4 llevaste una duda. Hoy llevas un **plan de trabajo**: el del filtro paso banda que preparaste
+en C4·2. El viaje tiene cinco pasos y en todos decides tú:
+
+1. **Pausa.** Pides a Claude Code una ficha de consulta del plan.
+2. **Llevar.** La revisas y la pegas en ChatGPT.
+3. **Repreguntar.** Profundizas hasta entender los riesgos y le pides instrucciones concretas.
+4. **Devolver.** Las pegas en Claude Code como **opinión**, no como orden.
+5. **Decidir.** Comparas las dos posturas y autorizas tú.
+
+::: {.concepto titulo="Opinión, no orden"}
+La etiqueta «Revisión externa: valórala… y no ejecutes nada todavía» es lo que convierte el texto de
+ChatGPT en una opinión que Claude Code debe discutir contigo, en lugar de unas instrucciones que
+cumplir sin más.
+:::
+
+## Observar {.etapa minutos="5"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo: tres riesgos que el plan no veía"}
+Una revisión externa del plan del filtro podría señalar:
+
+1. **Fase.** Un filtro aplicado en un solo sentido desplaza la señal en el tiempo; en EEG eso
+   importa si luego se miden latencias.
+2. **Bordes.** Las primeras y últimas muestras quedan distorsionadas; hay que decidir qué hacer con ellas.
+3. **Prueba débil.** Comprobar solo que «la salida tiene la misma longitud» no demuestra que el filtro
+   atenúe los 50 Hz. Una prueba mejor mide la amplitud a 10 Hz y a 50 Hz con la señal sintética.
+
+No todo lo que diga ChatGPT será acertado: tu trabajo es **separar** lo útil de lo que no aplica.
+:::
+
+## Practicar {.etapa minutos="13"}
+
+**1. Recupera la sesión de C4·2 (1 min).**
+
+::: {.orden data-titulo="Ejecutar · continuar la última sesión" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+claude -c --permission-mode plan
+```
+
+**Qué hace.** Continúa la última conversación de esta carpeta, en modo plan. Si ya no la tienes,
+arranca con `claude --permission-mode plan` y pide de nuevo el plan del filtro.
+:::
+
+**2. Pide la ficha (2 min).**
+
+> Prepárame una ficha de consulta de tu plan para una revisión externa: objetivo, contexto mínimo,
+> el plan, qué me preocupa (las pruebas) y qué no debe salir. Un solo bloque, sin rutas absolutas.
+
+**3. Llévala a ChatGPT y repregunta (7 min).**
+
+::: {.consulta modalidad="Revisión" titulo="Revisión externa del plan"}
+Pega en ChatGPT la ficha debajo de esta consulta:
+
+::: {.consulta-texto}
+Revisa críticamente este plan de modificación de código científico. Identifica tres riesgos que no
+contemple, en especial en las pruebas. Explícamelos antes de proponer nada. Cuando te lo pida, dame
+instrucciones concretas para el otro asistente en un solo bloque.
+:::
+
+Haz al menos **una repregunta** sobre el riesgo que menos entiendas. Después, de vuelta en Claude
+Code, pega esta etiqueta con las instrucciones de ChatGPT debajo:
+
+::: {.devolver-texto}
+Revisión externa: valórala, dime con qué estás de acuerdo y con qué no, y no ejecutes nada todavía.
+:::
+
+[Solo se copia al portapapeles: no se envía nada. Revisa la ficha antes de pegarla.]{.consulta-privacidad}
+:::
+
+**4. Decide (3 min).** Lee la respuesta de Claude Code y, para cada riesgo, decide: **se incorpora**,
+**se descarta** (y por qué) o **lo pruebo antes**. Pide a Claude Code el plan corregido. No lo
+ejecutes hoy.
+
+## Verificar {.etapa minutos="4"}
+
+::: {.verificacion titulo="Tu tabla de decisión"}
+Escribe en tus notas una tabla de tres filas (una por riesgo) con tres columnas: **qué decía
+ChatGPT**, **qué respondió Claude Code** y **qué decides tú**. Si las tres columnas dicen lo mismo en
+todas las filas, sospecha: o el plan era muy bueno, o no has repreguntado lo suficiente.
+:::
+
+::: {.orden data-titulo="Revisar · el plan no se ha ejecutado" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+git status --short
+```
+
+**Qué hace.** Comprueba que, tras todo el intercambio, no hay ficheros modificados ni nuevos.
+:::
+
+```{.salida}
+(nada)
+```
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.autoevaluacion}
+::: {.test data-correcta="2"}
+¿Para qué sirve la etiqueta «Revisión externa… no ejecutes nada todavía»?
+
+1. Para que Claude Code aplique antes las instrucciones.
+2. Para que las trate como opinión y las discuta.
+3. Para que ChatGPT pueda ver la sesión de Claude.
+4. Para que la sesión cambie a modo auto sola.
+
+::: {.retro}
+Sin la etiqueta, Claude Code podría tomar el texto como un encargo. Con ella, lo valora y te deja
+la decisión.
+:::
+:::
+
+::: {.test data-correcta="1"}
+ChatGPT propone un cambio que Claude Code considera innecesario. ¿Qué haces?
+
+1. Pides a cada uno su razón y decides tú.
+2. Aplicas el cambio: dos opiniones son mejor que una.
+3. Descartas a ChatGPT: Claude conoce el proyecto.
+4. Abres otra sesión para que desempate un tercero.
+
+::: {.retro}
+Ninguno de los dos decide por ti. Sus razones son lo que te permite decidir con criterio.
+:::
+:::
+:::

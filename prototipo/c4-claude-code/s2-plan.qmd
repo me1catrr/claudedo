@@ -83,7 +83,7 @@ respuesta conocida. No modifiques nada todavía».
 
 ## Practicar {.etapa minutos="12"}
 
-Trabajas sobre un repositorio de ensayo con una función Julia de filtrado de EEG **sintético**.
+Trabajas sobre el repositorio de ensayo que preparaste en C4·1: una función Julia de filtrado y una señal de EEG **sintética**.
 
 ::: {.orden data-titulo="Ejecutar · abrir en modo plan" carpeta="~/Proyectos/ensayo-eeg"}
 ```zsh
@@ -174,7 +174,7 @@ Terminas en modo plan y `git status --short` no muestra nada. ¿Qué puedes afir
 
 1. Que Claude no ha hecho ningún cambio de ningún tipo.
 2. Que no hay ficheros modificados ni nuevos sin commit.
-3. Que el commit actual es el mismo que al empezar.
+3. Que el commit actual es exactamente el mismo que al empezar.
 4. Que ninguna orden ha usado la red durante la sesión.
 
 ::: {.retro}

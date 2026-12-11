@@ -1,0 +1,105 @@
+---
+title: "Cuándo usar la aplicación, Claude Code, Cursor o Warp"
+subtitle: "Casos comparativos para elegir la herramienta antes de empezar, no a mitad del trabajo."
+sesion: "C1·2"
+duracion: 30
+ruta: "Comprender la IA / Ecosistema Claude / Elegir herramienta"
+competencia: "Elegir, para una tarea concreta, entre la aplicación, Claude Code, Cursor y Warp, y justificarlo."
+competencia-id: c1-2
+requiere: "Aplicación, Claude Code, Proyectos y Claude Design (C1·1)"
+evidencia: "Documentado"
+toc: false
+---
+
+## Comprender {.etapa minutos="7"}
+
+Las cuatro herramientas no compiten entre sí: están en **capas distintas**.
+
+| Herramienta | Qué es | Papel en tu trabajo |
+|---|---|---|
+| **Warp** | Tu terminal | **Dónde** escribes las órdenes y dónde se ejecuta Claude Code |
+| **Claude Code** | El agente | **Quién** lee, propone y cambia ficheros, con tu permiso |
+| **Cursor** | Un editor de código con su propio asistente | **Dónde** lees y retocas el código a mano |
+| **Aplicación Claude** | Conversación | **Con quién** piensas antes de tocar nada |
+
+::: {.concepto titulo="Una regla que evita muchos líos"}
+**Un solo agente por tarea.** Si Claude Code está cambiando unos ficheros, no pidas al asistente de
+Cursor ni al de Warp que toquen los mismos a la vez: no saben lo que hace el otro y sus cambios se
+pisan. Usa Cursor para **leer** lo que ha hecho Claude Code y Warp para **ejecutar** las comprobaciones.
+:::
+
+Lo que se aprende de Warp, Cursor y la terminal como herramientas está en **ToolsDo**. Aquí solo
+importa su relación con Claude.
+
+## Observar {.etapa minutos="6"}
+
+::: {.laboratorio titulo="El mismo día, cinco decisiones"}
+| Tarea | Elección | Por qué |
+|---|---|---|
+| Entender qué es un filtro paso banda antes de pedirlo | Aplicación | Es una duda conceptual: no hacen falta ficheros |
+| Saber cómo se organiza el repositorio de actigrafía | Claude Code (modo plan) | Tiene que leer el proyecto sin cambiarlo |
+| Revisar línea a línea el cambio que ha hecho Claude Code | Cursor | Leer con calma, con resaltado y diferencias |
+| Ejecutar las pruebas al terminar | Warp | Una orden que lanzas y lees tú |
+| Cambiar el nombre de una función en seis ficheros | Claude Code | Varios ficheros y una prueba al final |
+:::
+
+## Practicar {.etapa minutos="10"}
+
+**1. Comprueba dónde estás.** Abre Warp y ejecuta:
+
+::: {.orden data-titulo="Revisar · qué terminal usas"}
+```zsh
+echo $TERM_PROGRAM && echo $SHELL
+```
+
+**Qué hace.** Muestra el programa de terminal y la shell en uso. Claude Code hereda ese entorno
+cuando lo arrancas desde ahí.
+:::
+
+```{.salida}
+WarpTerminal
+/bin/zsh
+```
+
+**2. Tus tareas de la semana.** Escribe cinco tareas reales que tengas pendientes (sin datos
+personales) y, para cada una, la herramienta que usarías y por qué, como en la tabla de **Observar**.
+
+## Verificar {.etapa minutos="4"}
+
+::: {.verificacion titulo="Repasa tus elecciones"}
+- Si una tarea pide **leer o cambiar ficheros**, ¿la has asignado a Claude Code y no a la aplicación?
+- Si has elegido el asistente de Cursor o el de Warp para algo, ¿hay a la vez una sesión de Claude Code
+  trabajando en los mismos ficheros? Si es así, elige uno.
+- Si una tarea es solo **entender** algo, ¿la has llevado a la aplicación antes de abrir Claude Code?
+:::
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.autoevaluacion}
+::: {.test data-correcta="2"}
+Claude Code acaba de modificar tres ficheros. ¿Qué haces para revisarlos?
+
+1. Pides al asistente de Cursor que los mejore a la vez.
+2. Los abres en Cursor y lees las diferencias tú.
+3. Lanzas otra sesión de Claude Code en paralelo.
+4. Los pegas en la aplicación sin mirar nada más.
+
+::: {.retro}
+Revisar es leer y decidir tú. Poner otro agente a cambiar los mismos ficheros mezcla dos trabajos
+que no se conocen.
+:::
+:::
+
+::: {.test data-correcta="3"}
+¿Qué relación hay entre Warp y Claude Code?
+
+1. Son dos agentes que compiten por la misma tarea.
+2. Warp sustituye a Claude Code en macOS cuando lo tienes instalado.
+3. Warp es la terminal donde se ejecuta Claude Code.
+4. Claude Code solo funciona fuera de Warp.
+
+::: {.retro}
+Warp es dónde escribes y ejecutas; Claude Code es el agente que trabaja dentro de esa terminal.
+:::
+:::
+:::

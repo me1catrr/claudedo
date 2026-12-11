@@ -1,0 +1,139 @@
+---
+title: "Explorar un proyecto sin modificarlo"
+subtitle: "Prepara tu repositorio de ensayo y pide a Claude Code que te lo explique sin tocar nada."
+sesion: "C4·1"
+duracion: 30
+ruta: "Trabajar con Claude / Claude Code / Exploración"
+competencia: "Explorar un repositorio con Claude Code en modo plan y contrastar lo que dice con los ficheros."
+competencia-id: c4-1
+requiere: "Claude y ChatGPT (1): la ficha de consulta (C1·4)"
+evidencia: "Documentado"
+toc: false
+---
+
+## Comprender {.etapa minutos="6"}
+
+Claude Code trabaja en un **bucle**: lee, decide qué herramienta usar, la usa, mira el resultado y
+repite. Al explorar quieres que **solo lea**.
+
+::: {.concepto titulo="Por qué el modo plan para explorar"}
+Desde la versión 2.1.283, una sesión interactiva de terminal arranca en modo **auto**: Claude puede
+editar y ejecutar sin preguntarte cuando un clasificador lo considera seguro. Para explorar, arranca
+en modo **plan**: lee, busca y propone, pero no edita ficheros
+([Permission modes](https://code.claude.com/docs/en/permission-modes.md), consultado el 11/12/2026).
+En plena sesión, `Mayús+Tab` cambia de modo y la barra inferior muestra el activo
+(`⏸ plan mode on`).
+:::
+
+Explorar sirve para dos cosas: **entender** el proyecto y **comprobar** que Claude lo entiende bien.
+La segunda es la importante: cada afirmación que haga debe poder **localizarse en un fichero**.
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo (no es una sesión real)"}
+**Pregunta:** «¿Cómo se ejecutan las pruebas?»
+
+**Respuesta A:** «Con el gestor de paquetes, como en cualquier proyecto Julia.» Es genérica: no cita
+ningún fichero y podría ser falsa.
+
+**Respuesta B:** «Con `julia test/runtests.jl`; el fichero incluye `src/Filtrado.jl` y `src/senal.jl` y
+no usa paquetes externos.» Es comprobable: abres `test/runtests.jl` y lo ves.
+
+Pide siempre respuestas del tipo B: **fichero y, si hace falta, línea**.
+:::
+
+## Practicar {.etapa minutos="13"}
+
+**1. Prepara el repositorio de ensayo (3 min).** Es un proyecto mínimo con datos sintéticos que viene
+en ClaudeDo y que usarás también en C4·2 y C1·5:
+
+::: {.orden data-titulo="Ejecutar · copiar y versionar el ensayo" carpeta="~/Proyectos"}
+```zsh
+cp -R ~/Proyectos/claudedo/prototipo/laboratorio/ensayo-eeg ~/Proyectos/ensayo-eeg
+cd ~/Proyectos/ensayo-eeg
+git init -q && git add . && git commit -q -m "Estado inicial del ensayo"
+```
+
+**Qué hace.** Copia el ensayo fuera de ClaudeDo, entra en él y guarda su estado inicial en Git, para
+poder comprobar después que nada ha cambiado.
+:::
+
+**2. Abre Claude Code en modo plan (1 min).**
+
+::: {.orden data-titulo="Ejecutar · explorar sin modificar" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+claude --permission-mode plan
+```
+
+**Qué hace.** Arranca Claude Code en esta carpeta en modo plan. Comprueba en la barra inferior que
+pone `plan mode on`.
+:::
+
+**3. Pregunta (9 min).** Con tus palabras, en este orden:
+
+> Describe la estructura de este proyecto: qué hace cada fichero y cómo se relacionan. Cita el
+> fichero de cada afirmación. No modifiques nada.
+
+> ¿Qué hace exactamente `media_movil` en los bordes de la señal? Indica las líneas.
+
+> ¿Qué pruebas hay y qué no se está comprobando?
+
+## Verificar {.etapa minutos="4"}
+
+**Comprueba dos afirmaciones.** Elige dos cosas concretas que haya dicho Claude y búscalas tú en los
+ficheros (en Cursor o con la orden de abajo). Si alguna no está donde dijo, anótalo: es el error más
+frecuente al explorar.
+
+::: {.orden data-titulo="Revisar · leer el fichero citado" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+cat -n src/Filtrado.jl
+```
+
+**Qué hace.** Muestra el fichero con números de línea para contrastar las líneas que citó Claude.
+:::
+
+Al salir de Claude Code (`/exit`), confirma que no ha cambiado nada:
+
+::: {.orden data-titulo="Revisar · nada modificado" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+git status --short
+```
+
+**Qué hace.** Lista los ficheros modificados o nuevos desde el commit inicial.
+:::
+
+```{.salida}
+(nada)
+```
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.autoevaluacion}
+::: {.test data-correcta="4"}
+¿Por qué conviene arrancar en modo plan para explorar?
+
+1. Porque responde más deprisa que en modo auto.
+2. Porque es el modo con el que arranca siempre.
+3. Porque solo así puede leer ficheros del proyecto.
+4. Porque lee y propone, pero no edita.
+
+::: {.retro}
+En modo auto, que es el inicial en la terminal, Claude puede editar sin preguntarte. Leer ficheros lo
+puede hacer en cualquier modo.
+:::
+:::
+
+::: {.test data-correcta="2"}
+Claude dice que las pruebas cubren los bordes de la señal. ¿Qué haces?
+
+1. Lo das por bueno, porque ya ha leído el proyecto entero.
+2. Le pides la línea y la buscas en `test/runtests.jl`.
+3. Le preguntas si está seguro y aceptas lo que diga.
+4. Ejecutas las pruebas en modo auto para ver qué pasa.
+
+::: {.retro}
+Una afirmación sobre el código se comprueba en el código. Preguntar «¿estás seguro?» no aporta
+pruebas nuevas.
+:::
+:::
+:::

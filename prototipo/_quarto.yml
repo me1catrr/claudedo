@@ -33,11 +33,23 @@ website:
       collapse-level: 1
       contents:
         - section: "I · Comprender la IA"
-          contents: []
+          contents:
+            - href: c0-fluidez/s2-datos.qmd
+              text: "Tus datos"
+            - href: c1-claude-web/s1-ecosistema.qmd
+              text: "Las piezas de Claude"
+            - href: c1-claude-web/s2-elegir.qmd
+              text: "Elegir herramienta"
+            - href: c1-claude-web/s4-ficha.qmd
+              text: "La ficha de consulta"
+            - href: c1-claude-web/s5-contrastar.qmd
+              text: "Contrastar un plan"
         - section: "II · Trabajar con Claude"
           contents:
             - href: aprender/trabajar-con-claude.qmd
               text: "Itinerario del bloque"
+            - href: c4-claude-code/s1-explorar.qmd
+              text: "Explorar un proyecto"
             - href: c4-claude-code/s2-plan.qmd
               text: "Planificar antes de ejecutar"
         - section: "III · Programar e investigar"

@@ -1,0 +1,111 @@
+---
+title: "Aplicación, Claude Code, Proyectos y Claude Design"
+subtitle: "Qué es cada pieza del ecosistema Claude y dónde la abres en tus equipos."
+sesion: "C1·1"
+duracion: 30
+ruta: "Comprender la IA / Ecosistema Claude / Piezas"
+competencia: "Distinguir las cuatro piezas del ecosistema y saber cuál abrir para cada tipo de trabajo."
+competencia-id: c1-1
+requiere: "Tus datos (C0·2)"
+evidencia: "Documentado"
+toc: false
+---
+
+## Comprender {.etapa minutos="8"}
+
+El mismo modelo llega a ti por varias puertas. Lo que cambia entre ellas es **qué puede hacer Claude
+por su cuenta** y **sobre qué trabaja**.
+
+| Pieza | Qué es | Sobre qué trabaja | Dónde la abres |
+|---|---|---|---|
+| **Aplicación Claude** | Conversación con ficheros, artefactos y proyectos clásicos | Lo que pegas o adjuntas | claude.ai, aplicación de escritorio, iPhone y iPad |
+| **Claude Code** | Un agente: lee, edita y ejecuta, con tu permiso | Los ficheros y órdenes de un proyecto | Terminal (Warp), VS Code o Cursor, pestaña *Code* del escritorio, claude.ai/code |
+| **Proyectos (beta)** | Una conversación que coordina varias tareas y lanza un hilo para cada una | Repositorios de GitHub y ficheros subidos, en la nube | *Projects* en claude.ai/code o en la pestaña *Code* del escritorio |
+| **Claude Design** | Diseño visual asistido (*research preview* desde el 17/04/2026) | Maquetas y piezas visuales | Lo activarás en C1·3 |
+
+::: {.concepto titulo="Conversación frente a agente"}
+En una **conversación** tú aportas el contexto y decides qué hacer con la respuesta: un error es un
+texto equivocado. En un **agente** el modelo usa herramientas por su cuenta: un error puede ser un
+fichero modificado o una orden ejecutada. Por eso, cuanta más autonomía, más supervisión.
+:::
+
+::: {.precaucion}
+«Proyecto» significa dos cosas. Los **proyectos clásicos** de la aplicación agrupan conversaciones y
+ficheros de referencia, sin hilos. Los **Proyectos (beta)** de Claude Code coordinan tareas en
+paralelo: están disponibles de forma gradual en Pro, Max y Ultra
+([documentación](https://code.claude.com/docs/en/claude-projects.md), consultada el 11/12/2026).
+:::
+
+## Observar {.etapa minutos="5"}
+
+::: {.laboratorio titulo="Cuatro encargos, cuatro puertas"}
+1. «Resume este artículo en PDF y dime qué método usa» → **aplicación**: basta con adjuntarlo.
+2. «Explica cómo está organizado este repositorio de EEG» → **Claude Code**: tiene que leer los ficheros.
+3. «Revisa las pruebas de tres repositorios y abre una corrección en cada uno» → **Proyectos (beta)**:
+   son tareas independientes que pueden ir en paralelo.
+4. «Propón una portada para el informe de actigrafía» → **Claude Design**, cuando lo actives.
+:::
+
+## Practicar {.etapa minutos="10"}
+
+**1. Comprueba qué tienes instalado.** En Warp:
+
+::: {.orden data-titulo="Ejecutar · versión de Claude Code"}
+```zsh
+claude --version
+```
+
+**Qué hace.** Muestra la versión de Claude Code instalada en este equipo. Si falla con
+`command not found`, Claude Code no está instalado en este Mac.
+:::
+
+```{.salida}
+2.1.3xx (Claude Code)
+```
+
+**2. Recorre las puertas.** Abre, una por una, la aplicación de escritorio (pestaña de chat y pestaña
+*Code*), claude.ai/code en Safari y la aplicación del iPhone. Anota en una tabla de tres columnas
+**qué pieza es**, **en qué equipo la tienes** y **para qué la usarías esta semana**.
+
+*Pendiente: capturas reales anotadas de cada puerta, hechas en tu Mac.*
+
+## Verificar {.etapa minutos="4"}
+
+::: {.verificacion titulo="Tu tabla, contra la de Comprender"}
+- ¿Has puesto alguna tarea que necesite **tus ficheros** en la aplicación de chat? Muévela a Claude Code.
+- ¿Has puesto en Proyectos (beta) una tarea que **cabe en una sesión**? Una sola tarea no necesita
+  proyecto: basta con una sesión de Claude Code.
+- La versión que has visto con `claude --version` es la que anotarás en tus sesiones.
+:::
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.autoevaluacion}
+::: {.test data-correcta="1"}
+Quieres que Claude lea tu repositorio, ejecute las pruebas y proponga un cambio. ¿Qué pieza usas?
+
+1. Claude Code, con tu permiso en cada paso.
+2. La aplicación, pegando el código a trozos.
+3. Claude Design, porque trabaja con maquetas.
+4. Un proyecto clásico con los ficheros subidos.
+
+::: {.retro}
+Leer ficheros y ejecutar pruebas es trabajo de agente. En el chat tendrías que llevar y traer tú
+cada fragmento.
+:::
+:::
+
+::: {.test data-correcta="4"}
+¿Qué distingue a los Proyectos (beta) de los proyectos clásicos?
+
+1. Que guardan ficheros de referencia.
+2. Que solo funcionan en el iPhone.
+3. Que usan otro modelo distinto.
+4. Que lanzan un hilo por tarea.
+
+::: {.retro}
+Los proyectos clásicos agrupan conversaciones y ficheros; los de Claude Code coordinan hilos que
+trabajan en paralelo.
+:::
+:::
+:::

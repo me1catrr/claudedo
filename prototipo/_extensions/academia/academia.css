@@ -428,3 +428,7 @@ body.quarto-dark .estado-selector button[aria-checked="true"] { color: #15161a; 
 /* Dos tarjetas lado a lado que se apilan en pantallas estrechas */
 .rejilla-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
 .salida pre code, .salida pre code span { color: var(--texto) !important; }
+
+/* Bloques de texto sin resaltado (```text): legibles también en modo oscuro. */
+pre:not(.sourceCode) > code { color: var(--texto); }
+body.quarto-dark pre:not(.sourceCode) { background: color-mix(in srgb, var(--texto) 6%, transparent); border-color: color-mix(in srgb, var(--texto) 14%, transparent); }

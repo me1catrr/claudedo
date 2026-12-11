@@ -22,7 +22,10 @@ Quarto aparte, excluido del sitio, con la capa común `academia` (extensión de 
 ToolsDo y JuliaDo), portada «Mi sesión de hoy», itinerario del bloque II, sesión C4·2 en cinco etapas,
 consulta externa a ChatGPT y «Mi aprendizaje» (`claudedo:v1:progreso`, exportar e importar que combina).
 Vista previa: `cd prototipo && quarto preview`. Comprobado en Chromium (claro, oscuro, 390 px) y
-`node --test prototipo/pruebas/combinar.test.mjs` (3/3). **Siguiente:** revisión de Rafael en Safari;
+`node --test prototipo/pruebas/combinar.test.mjs` (3/3). Semana 1 lista para usar (11/12, tarde): C0·2, C1·1, C1·2, C1·4, C4·1, C4·2 y C1·5, con el
+repositorio de ensayo sintético `prototipo/laboratorio/ensayo-eeg/` (C4·1 lo copia a
+`~/Proyectos/ensayo-eeg`). Faltan las capturas reales anotadas de Claude Code, que se hacen en el Mac.
+**Siguiente:** revisión de Rafael en Safari;
 con su visto bueno, estructura 0.4.0 en `temario.yml` y extensión del diseño al resto. Detalle y
 decisiones pendientes (rótulos comunes, nombres de las etapas) en §13 del documento maestro.
 
