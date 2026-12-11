@@ -6,7 +6,7 @@ import vm from "node:vm";
 
 const html = readFileSync(new URL("../_extensions/academia/academia-js.html", import.meta.url), "utf8");
 const codigo = html.replace(/^<script>/, "").replace(/<\/script>\s*$/, "");
-const ventana = { ACADEMIA: { sitio: "prueba", catalogo: { bloques: [] } } };
+const ventana = { ACADEMIA: { sitio: "prueba", catalogo: { bloques: [] } }, addEventListener() {} };
 vm.runInNewContext(codigo, { window: ventana, document: { addEventListener() {} }, localStorage: { getItem: () => null, setItem() {} } });
 const combinar = ventana.academiaCombinar;
 
