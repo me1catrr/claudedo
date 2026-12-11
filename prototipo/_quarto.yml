@@ -29,7 +29,7 @@ website:
   sidebar:
     - id: aprender
       title: "Aprender"
-      style: floating
+      style: docked
       collapse-level: 1
       contents:
         - section: "I · Comprender la IA"
