@@ -110,6 +110,11 @@ falta de autenticación) se escribe como resultado en la salida estándar [@anth
 | 2.1.317 | Un disco o una cuota llenos impiden guardar la sesión o `~/.claude.json` | — | Código **1** (en salida `text` y `json`) |
 | 2.1.319 | El modo `auto` rechaza acciones porque no tiene disponible su comprobación | — | Código **1** |
 | 2.1.330 | La salida se escribe en un disco lleno | — | Código **1** |
+| 2.1.337 | El modo `auto` no pudo comprobar una acción | — | `is_error: true` y código **1** (`CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` lo desactiva) |
+| 2.1.341 | La sesión que continúas es de **otra cuenta** o clave de API | Seguía | Se detiene (despliegue gradual); `--allow-account-switch` o `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` permiten seguir |
+
+Otro cambio de la 2.1.340 que afecta a las tareas desatendidas: en modo `acceptEdits`, `mv` vuelve a preguntar, así que una
+ejecución sin nadie delante que renombre ficheros necesita una regla `allow` como `Bash(mv *)` (C4.3) [@anthropic-changelog].
 
 Comprobado con la 2.1.330: una opción inexistente da `unknown option` y código 1. La lección para el script es no dar significado a un valor concreto distinto de
 0 (el 1 cubre causas muy distintas) y **guardar la salida de errores** para diagnosticar. El ejecutor de abajo ya lo hace: trata cualquier código distinto de 0 como
@@ -427,7 +432,7 @@ Los *secrets* de GitHub se guardan cifrados y no aparecen en el código. La docu
 
 La automatización multiplica el efecto de un error: se ejecuta sin nadie delante. Capas, de más a menos fiables:
 
-1. **Aislamiento del sistema.** El **sandbox** de Claude Code aplica el aislamiento del sistema operativo a las órdenes de shell: en macOS usa Seatbelt, en Linux y WSL2 `bubblewrap`; **no está disponible en Windows nativo** (hay que usar WSL 2). Por defecto está **desactivado** (`/sandbox` o `sandbox.enabled: true`). Limita las escrituras al directorio de trabajo y fuerza el tráfico de red por un proxy con **lista de dominios permitidos** que empieza vacía; las lecturas, en cambio, abarcan casi toda la máquina (incluidos `~/.ssh`), por lo que se **combina con reglas `deny` de lectura** [@anthropic-sandbox]. Limitaciones documentadas: no es una frontera de aislamiento completa (dominios amplios como `github.com` permiten exfiltración), y solo cubre las **órdenes de shell**, no las herramientas de ficheros, los servidores MCP ni los hooks. Según el registro de cambios, hasta la 2.1.313 las
+1. **Aislamiento del sistema.** El **sandbox** de Claude Code aplica el aislamiento del sistema operativo a las órdenes de shell: en macOS usa Seatbelt, en Linux y WSL2 `bubblewrap`; **no está disponible en Windows nativo** (hay que usar WSL 2). Por defecto está **desactivado** (`/sandbox` o `sandbox.enabled: true`). Limita las escrituras al directorio de trabajo y fuerza el tráfico de red por un proxy con **lista de dominios permitidos** que empieza vacía; las lecturas, en cambio, abarcan casi toda la máquina, por lo que se **combina con reglas `deny` de lectura** [@anthropic-sandbox]. Desde la 2.1.341, en macOS, Linux y WSL2 el sandbox **oculta por defecto las credenciales guardadas** (`~/.ssh` salvo `known_hosts` y las claves públicas, y otros inicios de sesión de nube); si una orden necesita una, se permite con `sandbox.filesystem.allowRead` o, todas, con `sandbox.credentials.preset: "none"` [@anthropic-sandbox; @anthropic-changelog]. Limitaciones documentadas: no es una frontera de aislamiento completa (dominios amplios como `github.com` permiten exfiltración), y solo cubre las **órdenes de shell**, no las herramientas de ficheros, los servidores MCP ni los hooks. Según el registro de cambios, hasta la 2.1.313 las
    protecciones del sandbox no se aplicaban a un worktree en el que se entraba con `claude -p --resume` o `--continue`; si reanudas tareas desatendidas en
    worktrees, usa la 2.1.314 o posterior [@anthropic-changelog].
 2. **Contenedor o máquina virtual** para lo que necesite más libertad (C8.6).
@@ -454,6 +459,11 @@ escribir y **a qué** dominios puede conectarse una orden, no **qué** hace dent
 configuración, ejecuta `/sandbox` y `/permissions` en una sesión y prueba una orden inofensiva que no esté en `allow` ni sea de solo lectura (por ejemplo, `touch prueba-sandbox.txt`, en modo Manual): en la 2.1.325 o
 posterior y sin el ajuste, debe preguntar; con él, ejecutarse sin preguntar. No se ha ejecutado en la revisión, y la documentación consultada no indica el valor
 por omisión del ajuste: decláralo siempre de forma explícita.
+
+**En modo `auto` ya no basta (2.1.345).** Según el registro de cambios, desde la 2.1.345 el modo `auto` comprueba las órdenes
+Bash del sandbox como cualquier otra: `autoAllowBashIfSandboxed` **deja de aprobarlas** en ese modo, y una regla `ask` sobre todo
+`Bash` también las pregunta [@anthropic-changelog]. El ajuste sigue teniendo efecto en los demás modos. Es una versión `next` del
+11-12-2026 (aún no es `latest`): compruébalo con la tuya antes de contar con ello.
 
 **Pon a prueba lo anterior.**
 
@@ -586,7 +596,7 @@ vigente de la versión instalada y qué fallos silenciosos seguirían siendo pos
 - Elijo entre `/loop` (con la sesión abierta, caduca a los 30 días) y un planificador del sistema para lo que debe ocurrir sin sesión.
 - Distingo subagentes, worktrees, sesiones en paralelo y equipos de agentes (experimentales).
 - Integro Claude Code en un flujo de Actions con permisos mínimos y secretos en `secrets`.
-- Conozco las capas de aislamiento (sandbox, contenedor, permisos, hooks) y sus límites, y sé que una orden en el sandbox no queda aprobada salvo con `autoAllowBashIfSandboxed`.
+- Conozco las capas de aislamiento (sandbox, contenedor, permisos, hooks) y sus límites, y sé que una orden en el sandbox no queda aprobada salvo con `autoAllowBashIfSandboxed` (y, desde la 2.1.345, ni siquiera así en modo `auto`).
 - Evalúo una metodología de terceros antes de instalarla.
 - No presento la autonomía de un agente como ausencia de supervisión.
 

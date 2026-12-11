@@ -90,9 +90,9 @@ aunque salga otro modelo; por eso un programa que funcionaba sigue usando el mis
 alguien cambia el identificador.
 
 **Los modelos no son eternos.** Anthropic publica, para cada modelo, una fecha mínima de retirada y
-avisa antes de retirarlo [@anthropic-retiradas]. A fecha de consulta, Fable 5.1 sigue activa (retirada
-no antes del 1-9-2027), Sonnet 4.5 se retira el 30-11-2026 y Opus 4.5 está declarada obsoleta, con
-retirada el 22-1-2027. Hay además modelos de acceso limitado (la línea *Mythos*) que no están
+avisa con al menos 60 días antes de retirarlo [@anthropic-retiradas]. A fecha de consulta (11-12-2026),
+Fable 5.1 sigue activa (retirada no antes del 1-9-2027), **Sonnet 4.5 se retiró el 30-11-2026** (las
+peticiones a ese identificador fallan) y Opus 4.5 está declarada obsoleta, con retirada el 22-1-2027. Hay además modelos de acceso limitado (la línea *Mythos*) que no están
 disponibles para cualquier cuenta y que el curso no usa.
 
 ::: {.callout-warning title="Errores frecuentes"}

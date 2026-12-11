@@ -167,13 +167,19 @@ y el comportamiento concreto de cada modo sí cambian; esta tabla sigue la docum
 | Modo (valor que se escribe) | Se ejecuta sin preguntar | Para qué |
 |---|---|---|
 | `default` (la interfaz lo llama *Manual*) | Lecturas dentro de las carpetas de trabajo | Revisar cada acción |
-| `acceptEdits` | Lo anterior, más ediciones y órdenes comunes de ficheros (`mkdir`, `touch`, `cp`, `mv`…) dentro de las carpetas de trabajo | Iterar sobre código que vas a revisar |
+| `acceptEdits` | Lo anterior, más ediciones y órdenes comunes de ficheros (`mkdir`, `touch`, `cp`…) dentro de las carpetas de trabajo; **`mv` vuelve a preguntar** desde la 2.1.340 (ver abajo) | Iterar sobre código que vas a revisar |
 | `plan` | Lecturas y órdenes de solo lectura (y, si `auto` está disponible, las que aprueba su clasificador); propone, no edita tu código hasta que apruebes el plan | Explorar antes de tocar nada |
 | `auto` | Casi todo; un clasificador revisa en segundo plano cada acción antes de ejecutarla | Tareas largas, menos interrupciones |
 | `dontAsk` | Solo lo que ya permiten tus reglas; todo lo que preguntaría **se deniega** | Automatización cerrada |
 | `bypassPermissions` | Todo, sin preguntar | **Solo contenedores o máquinas virtuales aisladas** |
 
 Las reglas `deny` (más abajo) bloquean en **todos** los modos, incluido `bypassPermissions` [@anthropic-permisos].
+
+**`acceptEdits` y `mv`: las fuentes no coinciden.** Según el changelog, desde Claude Code 2.1.340 el modo
+`acceptEdits` **pregunta antes de cada `mv`**, y las ejecuciones desatendidas en ese modo necesitan una regla
+como `Bash(mv *)` [@anthropic-changelog]. La página de modos de permiso, consultada el 11-12-2026, todavía
+incluye `mv` entre las órdenes que se aprueban solas [@anthropic-modos]. Si te importa, compruébalo en tu
+versión: pide a Claude que renombre un fichero de prueba en modo `acceptEdits` y mira si te pregunta.
 
 **Con qué modo empieza una sesión.** Según la documentación, desde Claude Code 2.1.283:
 
@@ -444,6 +450,11 @@ Pauta: **una tarea, una sesión**. Limpia (`/clear`) al cambiar de tema, y compa
 es larga. Lo que debe sobrevivir a *todas* las sesiones va en `CLAUDE.md`, no en el chat: tras compactar, solo se
 conservan los `CLAUDE.md` de la raíz, no las instrucciones dadas en la conversación.
 
+**Cuándo compacta solo.** Desde la 2.1.334, en la mayoría de los modelos actuales de 1M de contexto, la
+compactación automática salta hacia los **400 000 tokens**, no al llenarse la ventana (se está desplegando
+poco a poco). `/autocompact` y la fila *Auto-compact window* de `/config` muestran y cambian ese umbral, y
+desde la 2.1.336 un aviso dice cuándo la compactación automática se rinde [@anthropic-changelog].
+
 ### C4.6 `CLAUDE.md`: instrucciones persistentes {#c4-6}
 
 **`CLAUDE.md`** es un fichero de texto en Markdown que Claude lee **al empezar cada sesión**. Sirve para escribir una
@@ -593,6 +604,8 @@ de la versión:
   o no llegar [@anthropic-modelconfig]. Fable 5.1 sigue disponible por su identificador completo.
 - En esa misma versión, el selector de `/model` agrupa los modelos antiguos bajo *More models* («más modelos»); esto
   solo consta en el changelog [@anthropic-changelog].
+- Desde la 2.1.336, `/model` **ya no muestra los modelos retirados**, salvo el que estés usando; y desde la 2.1.334,
+  si la lista pasa de 25 modelos, tiene un buscador por nombre e identificador [@anthropic-changelog].
 
 *Cómo comprobarlo:* `/model` marca el modelo activo, y `/status` también lo muestra.
 
@@ -619,10 +632,11 @@ resultado en problemas difíciles [@anthropic-costes]. Los niveles son `low`, `m
 
 **Modo rápido.** `/fast` activa un modo con el mismo modelo y respuestas más rápidas, a un precio por token mayor; en
 las suscripciones se paga con créditos de uso aparte ([documentación del modo rápido](https://code.claude.com/docs/en/fast-mode),
-consultada el 25-11-2026). El modo rápido de **Opus 4.8** está obsoleto desde el 30-10-2026 y se retira el
-**30-11-2026**: después, esas peticiones darán error, sin pasar solas a Opus 4.8 a velocidad normal
-[@anthropic-changelog]. Si lo usas, cambia a Opus 5.5 con `/model` (el modo rápido sigue activo) o apágalo con
-`/fast off` para seguir en Opus 4.8 a velocidad normal: el modelo Opus 4.8 en sí sigue disponible.
+consultada el 11-12-2026). El modo rápido de **Opus 4.8 se retiró el 30-11-2026**: desde entonces, esas
+peticiones dan error, sin pasar solas a Opus 4.8 a velocidad normal [@anthropic-changelog]. Si te ocurre, cambia a
+Opus 5.5 con `/model` (el modo rápido sigue activo) o apágalo con `/fast off` para seguir en Opus 4.8 a velocidad
+normal: el modelo Opus 4.8 en sí sigue disponible. Hoy el modo rápido funciona con Fable 5.2 y Opus 5.5 (y con
+Opus 5, en vista previa).
 
 **Pon a prueba lo anterior.**
 
@@ -683,7 +697,7 @@ modelos y `--max-turns`, el 25-11-2026. Si encuentras una guía antigua, desconf
 | `--max-turns` | No aparece en `claude --help` de la 2.1.330, pero se acepta; la referencia de la CLI lo documenta como **solo modo no interactivo** | `claude -p --max-turns 3 "…"` (C8) |
 | Aviso de *session limit* | Desde la 2.1.312 se llama *5-hour limit* (ventana de cinco horas) | `/usage` para ver cuándo se reinicia |
 | Fable 5.1 guardado como modelo | Desde la 2.1.321 pasa al alias `fable` (Fable 5.2) en los planes individuales | `/model` para comprobar el modelo activo |
-| Modo rápido con Opus 4.8 | Se retira el 30-11-2026; después, error | Opus 5.5 con modo rápido, o `/fast off` |
+| Modo rápido con Opus 4.8 | Retirado el 30-11-2026: da error | Opus 5.5 con modo rápido, o `/fast off` |
 | `/review` | Alias de la skill `/code-review` (no es un comando interno) | `/code-review` |
 | `/agents` | Desde la 2.1.198 solo muestra un recordatorio; ya no es un asistente | Crear el subagente pidiéndoselo a Claude o editando `.claude/agents/` (C7) |
 | `/vim` | **Eliminado** en la 2.1.92 | — |

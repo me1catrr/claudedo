@@ -228,7 +228,7 @@ Un fallo silencioso es peor que un fallo visible: si la validación falla y la s
 ### C7.5 Hooks: eventos, configuración, validación previa y riesgos {#c7-5}
 
 Un **hook** es una orden que Claude Code ejecuta **por sí mismo** cuando ocurre un evento del ciclo de vida: antes o después de usar una herramienta (`PreToolUse`, `PostToolUse`), al empezar una sesión, al
-enviar un mensaje, al terminar un turno (`Stop`), etc. A diferencia de una instrucción, **no depende de que Claude decida cumplirla** [@anthropic-hooks].
+enviar un mensaje, al terminar un turno (`Stop`), cuando interrumpes un turno (`Interrupt`, desde la 2.1.335), etc. A diferencia de una instrucción, **no depende de que Claude decida cumplirla** [@anthropic-hooks].
 
 **Dónde se configuran:** en el bloque `hooks` de `~/.claude/settings.json`, `.claude/settings.json` (se versiona), `.claude/settings.local.json`, en ajustes gestionados, en un plugin o en la cabecera de una skill o subagente. `/hooks` los lista.
 
@@ -494,6 +494,12 @@ claude mcp get datos-curso
 La ayuda de `claude mcp add-json --help` del binario 2.1.330 ya recoge el `-` para leer de la entrada estándar; la orden **no se ha ejecutado** por la misma razón que `claude mcp add`
 (escribe en `~/.claude.json`). Si `claude mcp get` muestra `uv` y los cinco argumentos, el JSON llegó entero.
 
+**Un servidor remoto como conector de claude.ai: `claude mcp add --web`.** Desde la 2.1.335, `claude mcp add --web <nombre> <https://…>`
+añade un servidor MCP **remoto** a tu cuenta de claude.ai como conector, en lugar de solo a Claude Code: así lo tienes también en
+la aplicación y en las sesiones en la nube. Exige iniciar sesión con claude.ai y un plan Pro, Max o Ultra (en Team y Enterprise lo
+gobiernan los conectores de la organización) [@anthropic-mcp; @anthropic-changelog]. No sirve para servidores locales como el de C7.7,
+y no se ha ejecutado en el curso.
+
 **Trabajos largos: tareas MCP.** Algunas herramientas tardan minutos (exportar un informe, lanzar una compilación). Con la extensión de **tareas MCP**
 (*MCP tasks*), el servidor acepta el trabajo y lo ejecuta **por su cuenta**: la llamada de Claude vuelve en cuanto el servidor lo acepta y Claude puede seguir con
 otra cosa. Claude Code consulta periódicamente el estado, muestra en el pie un contador («1 MCP task») y, al terminar, añade una línea en la conversación y
@@ -644,8 +650,15 @@ claude plugin validate --strict ./validar-datos   # los avisos también hacen fa
 Detecta, entre otras cosas, tipos de campo erróneos, rutas que no existen o que salen de la carpeta del plugin (`..`), campos desconocidos (aviso: Claude Code los
 descarta al cargar), nombres reservados y entradas de servidores MCP que no se cargarían [@anthropic-plugins]. Para probarlo **sin instalarlo**, arranca una sesión
 con `claude --plugin-dir ./validar-datos`, que lo carga solo para esa sesión. Las órdenes `plugin validate` (con `--strict` y `--json`) y `--plugin-dir` figuran en
-`claude --help` del binario 2.1.330; la validación de un plugin de prueba **no** llegó a ejecutarse en la revisión (el entorno de trabajo no lo permitió), así que
-los mensajes citados proceden de la documentación.
+`claude --help` del binario 2.1.330. **Comprobado con Claude Code 2.1.345 (11-12-2026)** sobre un plugin mínimo con una skill: sale
+`Validation passed with warnings` (falta `author`) y código 0; al añadir un fichero en `bin/` aparece el aviso de que claude.ai rechaza
+plugins con esa carpeta (lo introdujo la 2.1.336), y con `--strict` el código pasa a 1 [@anthropic-plugins; @anthropic-changelog]. La
+2.1.345 añade además unas comprobaciones del directorio de plugins (README, licencia, icono) que **no cambian el resultado** salvo con
+`--profile directory`: solo importan si vas a publicarlo en ese catálogo.
+
+**Instalar desde una dirección git.** Desde la 2.1.337, en la terminal, `/plugin install <dirección>` acepta una dirección `git@…`,
+`https://…` u `owner/repo` e instala el plugin para usarlo en el momento [@anthropic-changelog]. Comodidad y riesgo van juntos: lee el
+repositorio antes, porque instalarlo es aceptar sus hooks y servidores.
 
 **Riesgo:** instalar un plugin de terceros es instalar **hooks, skills y servidores** que se ejecutan con tus permisos. Aplica lo de C7.3, C7.5 y C7.6: léelo antes, confía solo en fuentes conocidas y fija versiones. Que `claude plugin validate` pase solo dice que el manifiesto **se carga**, no que el plugin sea seguro.
 

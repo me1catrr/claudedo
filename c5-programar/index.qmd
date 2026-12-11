@@ -272,7 +272,14 @@ remota, compara con `main` o con el commit anterior
 ([*Review locally with /code-review*](https://code.claude.com/docs/en/code-review-local)). Según el registro de cambios, desde la
 2.1.329 revisa la rama entera frente a la rama por defecto y, con un número de PR, obtiene el diff con `gh pr diff`, así que
 necesitas `gh` autenticado (C3.5) [@anthropic-changelog]. Si te importa qué se compara, **dilo tú** con un rango
-(`main...mi-rama`). *Cómo comprobarlo:* en tu rama de la práctica, deja el error por uno de `depuracion_mala.jl`, ejecuta
+(`main...mi-rama`).
+
+**Reglas de revisión del proyecto: `REVIEW.md`.** Desde la 2.1.333, la revisión local sigue el `REVIEW.md` de la raíz del
+repositorio tal como está en la rama por defecto de `origin` (según tu último `fetch`). Desde la 2.1.334 también sigue los
+`REVIEW.md` de las subcarpetas cuando revisas un rango de commits o no das objetivo
+([*Review locally with /code-review*](https://code.claude.com/docs/en/code-review-local), consultada el 11-12-2026). Es el sitio
+para escribir, una vez, qué cuenta como error en tu proyecto (por ejemplo, «una función numérica sin prueba frente a un
+oráculo es un hallazgo»), sin mezclarlo con las instrucciones generales de `CLAUDE.md`. *Cómo comprobarlo:* en tu rama de la práctica, deja el error por uno de `depuracion_mala.jl`, ejecuta
 `/code-review` y mira si lo señala. Las dos órdenes figuran entre las *skills* de una sesión con Claude Code 2.1.330, pero
 ninguna se ha ejecutado en el curso: su sintaxis está contrastada con la documentación.
 
