@@ -4,7 +4,7 @@ subtitle: "Tu progreso, guardado solo en este navegador"
 toc: false
 ---
 
-::: {.portada-rejilla}
+::: {.rejilla-2}
 
 ```{=html}
 <section class="tarjeta" data-mi-semana aria-labelledby="semana-titulo">

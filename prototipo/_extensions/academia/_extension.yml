@@ -9,7 +9,7 @@ contributes:
         light: [cosmo, academia.scss]
         dark: [cosmo, academia.scss, academia-oscuro.scss]
       respect-user-color-scheme: true
-      css: [academia.css]
+      css: [academia.css, academia-rejilla.css]
       filters: [academia.lua]
       include-after-body: [academia-js.html]
       toc: true

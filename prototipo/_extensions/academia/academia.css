@@ -43,6 +43,17 @@ body.quarto-dark {
   --it-1: #7fb0ea; --it-2: #c4b2f5; --it-3: #6fd0c2; --it-4: #f2a35e;
 }
 
+/* ---------- Escala con la ventana ----------
+   --ac-k sube por escalones en pantallas anchas; con él crecen la letra y las columnas
+   de Quarto (academia-rejilla.css), así que la longitud de línea no cambia. */
+:root { --ac-k: 1; }
+@media (min-width: 1400px) { :root { --ac-k: 1.06; } }
+@media (min-width: 1600px) { :root { --ac-k: 1.14; } }
+@media (min-width: 1850px) { :root { --ac-k: 1.24; } }
+@media (min-width: 2150px) { :root { --ac-k: 1.38; } }
+@media (min-width: 2500px) { :root { --ac-k: 1.52; } }
+:root { font-size: calc(17px * var(--ac-k)); }
+
 /* ---------- Base ---------- */
 body { font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
 main.content { padding-bottom: 4rem; }
@@ -61,18 +72,68 @@ p code, li code { font-size: .88em; }
 .navbar .nav-link { font-weight: 550; }
 .navbar .nav-link.active { color: var(--marca) !important; box-shadow: inset 0 -2px 0 var(--marca); }
 
-/* ---------- Portada ---------- */
-body.academia-portada #title-block-header { display: none; }
-body.academia-portada main.content { max-width: 1080px; margin-inline: auto; }
-.portada-hero { padding: 2.5rem 0 1.5rem; }
-.portada-hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; font-weight: 780;
-  letter-spacing: -.03em; margin: .4rem 0 1rem;
+/* ---------- Portada: cabe entera en la ventana ----------
+   Todo lo de dentro va en em: academia-js calcula --ajuste para que la portada quepa en la
+   altura disponible (entre 0,72 y 1,12) y así se escala de forma proporcional. */
+body.academia-portada #title-block-header, body.academia-portada .nav-footer { display: none; }
+body.academia-portada main.content { max-width: none; margin: 0; padding-bottom: 0; }
+.portada {
+  --ajuste: 1;
+  font-size: calc(1rem * var(--ajuste));
+  --hueco: 1.1em;
+  display: grid; gap: var(--hueco); margin-inline: auto;
+  width: min(100%, calc(70em * var(--ac-k)));
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-areas: "hero semana" "hoy novedad" "itin itin";
+  align-content: center;
 }
+.portada-hero { grid-area: hero; align-self: end; }
+.tarjeta-hoy { grid-area: hoy; }
+.tarjeta-semana { grid-area: semana; align-self: end; }
+.tarjeta-novedad { grid-area: novedad; }
+.portada-itinerarios { grid-area: itin; }
+.portada .eyebrow { font-size: .74em; }
+.portada .meta { font-size: .9em; }
+.portada-hero h1 { font-size: 3.6em; line-height: 1.04; font-weight: 780; letter-spacing: -.03em; margin: .1em 0 .2em; border: 0; padding: 0; }
 .portada-hero h1 span { color: var(--marca); display: block; }
-.portada-hero .entradilla { font-size: 1.2rem; color: var(--texto-suave); max-width: 38rem; }
-.portada-rejilla { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.25rem; margin: 1.5rem 0 2.5rem; }
-@media (max-width: 820px) { .portada-rejilla { grid-template-columns: 1fr; } }
+.portada-hero .entradilla { font-size: 1.2em; color: var(--texto-suave); margin: 0; }
+.portada .tarjeta { padding: 1.2em 1.4em; display: flex; flex-direction: column; border-radius: .85em; }
+.portada .tarjeta > p { margin-bottom: .55em; }
+.tarjeta-hoy h2 { font-size: 1.75em; line-height: 1.15; margin: .05em 0 .35em; }
+.tarjeta-hoy .resumen { color: var(--texto-suave); }
+.tarjeta-hoy .resumen:empty { display: none; }
+.hoy-pie { display: flex; align-items: center; gap: 1em; flex-wrap: wrap; margin-top: auto; }
+.portada .boton { font-size: .95em; padding: .6em 1.1em; }
+.nota-prototipo { font-size: .8em; color: var(--texto-suave); margin: .7em 0 0 !important; }
+.tarjeta-novedad { font-size: .95em; }
+.tarjeta-novedad .eyebrow { color: var(--c-novedad); }
+.tarjeta-novedad > a { margin-top: auto; font-weight: 600; }
+.portada .cifra { font-size: 1.7em; margin-bottom: .3em !important; }
+.portada .semana { margin: .7em 0 .4em; gap: .4em; }
+.portada .semana button { width: 2.4em; height: 2.4em; font-size: 1em; }
+.portada-itinerarios-cabecera { display: flex; justify-content: space-between; align-items: baseline; font-size: 1em; }
+.portada-itinerarios h2 { margin: 0 0 .5em; border: 0; padding: 0; font-size: .74em; }
+.portada .itinerarios { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; gap: var(--hueco); }
+.portada .itinerario-tarjeta { padding: .8em 1.1em; font-size: 1em; border-radius: .85em; }
+.portada .itinerario-tarjeta .num { font-size: .78em; }
+.portada .itinerario-tarjeta strong { font-size: 1.05em; }
+.portada .itinerario-tarjeta .meta { font-size: .85em; }
+/* Escritorio y iPad apaisado: la portada ocupa exactamente la ventana */
+@media (min-width: 992px) {
+  body.academia-portada #quarto-content { grid-template-rows: [content-top] auto [content-bottom] 0 [page-bottom]; }
+  body.academia-portada #quarto-content main.content { padding-top: 0; margin-top: 0; }
+  .portada { height: calc(100dvh - var(--academia-navbar, 64px)); padding-block: 1.2em; overflow: hidden; }
+  .portada.portada-desplazable { height: auto; overflow: visible; }
+}
+/* Tableta vertical y móvil: se desplaza con normalidad */
+@media (max-width: 991.98px) {
+  .portada { grid-template-columns: 1fr 1fr; grid-template-areas: "hero hero" "hoy hoy" "semana novedad" "itin itin"; padding-top: 1rem; }
+  .portada .itinerarios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portada-hero h1 { font-size: clamp(2.2em, 8vw, 3.4em); }
+}
+@media (max-width: 600px) {
+  .portada { grid-template-columns: 1fr; grid-template-areas: "hero" "hoy" "semana" "novedad" "itin"; }
+}
 
 /* ---------- Tarjetas ---------- */
 .tarjeta {
@@ -303,3 +364,6 @@ body.quarto-dark .estado-selector button[aria-checked="true"] { color: #15161a; 
 .caja-warp pre code span { color: #f4f4f6 !important; }
 .caja-warp pre code span.co { color: #9ea2ad !important; }
 .caja-warp pre code span.at, .caja-warp pre code span.op { color: #d8ccff !important; }
+
+/* Dos tarjetas lado a lado que se apilan en pantallas estrechas */
+.rejilla-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; margin: 1.5rem 0; }

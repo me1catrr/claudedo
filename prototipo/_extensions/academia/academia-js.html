@@ -195,7 +195,6 @@
   function iniciarEtapas(nav) {
     const enlaces = [...nav.querySelectorAll("a[data-etapa]")];
     const nb = document.querySelector("#quarto-header");
-    if (nb) document.documentElement.style.setProperty("--academia-navbar", nb.offsetHeight + "px");
     const marcar = () => {
       let actual = enlaces[0];
       const corte = (nb ? nb.offsetHeight : 0) + nav.offsetHeight + 40;
@@ -298,12 +297,51 @@
   }
 
   // ---------- arranque ----------
+  // Altura real de la barra superior (cambia con la escala y en el móvil).
+  function medirBarra() {
+    const nb = document.querySelector("#quarto-header");
+    if (nb) document.documentElement.style.setProperty("--academia-navbar", nb.offsetHeight + "px");
+  }
+  // Portada: ajusta la escala para que todo quepa en la ventana (solo en escritorio).
+  function ajustarPortada() {
+    const pz = document.querySelector(".portada");
+    if (!pz) return;
+    pz.classList.remove("portada-desplazable");
+    if (!window.matchMedia("(min-width: 992px)").matches) { pz.style.setProperty("--ajuste", "1"); return; }
+    // Alto que necesita el contenido (de la parte alta del primer bloque a la baja del último),
+    // medido sobre los hijos: con align-content:center lo que sobra no cuenta en scrollHeight.
+    const necesita = () => {
+      const r = [...pz.children].map((c) => c.getBoundingClientRect());
+      const cs = getComputedStyle(pz);
+      return Math.max(...r.map((x) => x.bottom)) - Math.min(...r.map((x) => x.top))
+        + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    };
+    let f = 1;
+    for (let i = 0; i < 6; i++) {
+      pz.style.setProperty("--ajuste", String(f));
+      const ratio = pz.clientHeight / necesita();
+      if (ratio < 0.995) f = f * ratio * 0.99;
+      else if (ratio > 1.08 && f < 1.12) f = Math.min(1.12, f * Math.min(ratio, 1.1) * 0.99);
+      else break;
+      f = Math.max(0.72, Math.min(1.12, f));
+    }
+    // Ventanas muy bajas: si ni al mínimo cabe, la portada se desplaza en vez de cortarse.
+    pz.classList.toggle("portada-desplazable", necesita() > pz.clientHeight + 1);
+  }
+  let reloj;
+  window.addEventListener("resize", () => {
+    medirBarra(); clearTimeout(reloj); reloj = setTimeout(ajustarPortada, 60);
+  }, { passive: true });
+
   document.addEventListener("DOMContentLoaded", () => {
+    medirBarra();
     if (document.querySelector(".sesion-cabecera")) document.body.classList.add("academia-sesion");
     if (document.querySelector(".portada-hero")) document.body.classList.add("academia-portada");
     document.querySelectorAll("[data-mi-semana]").forEach(pintarSemana);
     document.querySelectorAll("[data-sesion-hoy]").forEach(pintarHoy);
     document.querySelectorAll("[data-itinerarios]").forEach(pintarItinerarios);
+    ajustarPortada();
+    if (document.fonts) document.fonts.ready.then(ajustarPortada);
     pintarListas();
     document.querySelectorAll(".sesion-cierre").forEach(iniciarCierre);
     document.querySelectorAll("nav.etapas").forEach(iniciarEtapas);
