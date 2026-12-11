@@ -1,8 +1,9 @@
 -- Academia · filtro común (prototipo 0.1.0)
 --
--- 1. Cajas didácticas: ::: {.concepto}, {.historia}, {.warp}, {.laboratorio},
+-- 1. Cajas didácticas: ::: {.concepto}, {.historia}, {.laboratorio},
 --    {.consulta}, {.verificacion}, {.precaucion}, {.novedad}, {.autoevaluacion}.
 --    Cada una recibe icono, rótulo y role="note"; el color nunca es la única señal.
+-- 1 bis. Caja de terminal ::: {.orden} y salida esperada ```{.salida} (véase más abajo).
 -- 2. Sesiones: si la cabecera trae `sesion:`, se construye la cabecera de la sesión
 --    (ruta, número, duración, competencia) y la barra de etapas a partir de los
 --    encabezados ## con clase .etapa y atributo minutos.
@@ -12,7 +13,6 @@
 local CAJAS = {
   concepto       = { "Concepto",        "bi-lightbulb" },
   historia       = { "Historia",        "bi-hourglass-split" },
-  warp           = { "En Warp",         "bi-terminal" },
   laboratorio    = { "Laboratorio",     "bi-tools" },
   consulta       = { "Consulta externa","bi-chat-left-quote" },
   verificacion   = { "Verificación",    "bi-check2-circle" },
@@ -42,16 +42,10 @@ local function caja(el, tipo)
   local rotulo, icono = CAJAS[tipo][1], CAJAS[tipo][2]
   local titulo = el.attributes["titulo"]
   local extra = ""
-  if tipo == "warp" then
-    local carpeta = el.attributes["carpeta"] or "~"
-    extra = '<span class="caja-detalle">zsh · <code>' .. esc(carpeta) .. '</code></span>'
-  elseif tipo == "consulta" and el.attributes["modalidad"] then
+  if tipo == "consulta" and el.attributes["modalidad"] then
     extra = '<span class="caja-detalle">' .. esc(el.attributes["modalidad"]) .. '</span>'
   elseif el.attributes["provisional"] then
     extra = '<span class="caja-detalle">provisional</span>'
-  end
-  if tipo == "warp" and el.attributes["provisional"] then
-    extra = extra .. '<span class="caja-detalle caja-provisional">diseño provisional</span>'
   end
   local cabecera = '<div class="caja-cabecera"><i class="bi ' .. icono .. '" aria-hidden="true"></i>'
     .. '<span class="caja-rotulo">' .. rotulo .. '</span>'
@@ -79,8 +73,59 @@ local function caja(el, tipo)
   return salida
 end
 
+
+-- Caja de terminal común (especificación de ToolsDo, 11/12/2026):
+--   ::: {.orden data-titulo="Ejecutar · una sola vez" carpeta="~/Proyectos/ensayo"}
+--   ```zsh
+--   orden
+--   ```
+--   **Qué hace.** Explicación breve.
+--   :::
+-- Modalidad = primera palabra del título (Ejecutar, Revisar, Diagnóstico); tras «·», el
+-- subtítulo. Los bloques de código forman el cuerpo y el resto, la nota de debajo.
+-- ```{.salida} … ``` es la salida esperada. Copiar solo usa el portapapeles; no hay «Ejecutar».
+local MODOS = {
+  ejecutar    = { "Ejecutar", "bi-play-fill" },
+  revisar     = { "Revisar", "bi-search" },
+  diagnostico = { "Diagnóstico", "bi-activity" },
+}
+
+local function orden(el)
+  local titulo = el.attributes["data-titulo"] or el.attributes["titulo"] or "Ejecutar"
+  local primera, resto = titulo:match("^%s*(%S+)%s*(.-)%s*$")
+  local clave = (primera or ""):lower():gsub("ó", "o")
+  local sub = (resto or ""):gsub("^·%s*", "")
+  local modo = MODOS[clave]
+  if not modo then clave, modo, sub = "ejecutar", MODOS.ejecutar, titulo end
+  local cuerpo, nota = pandoc.Blocks({}), pandoc.Blocks({})
+  for _, b in ipairs(el.content) do
+    if b.t == "CodeBlock" then cuerpo:insert(b) else nota:insert(b) end
+  end
+  local carpeta = el.attributes["carpeta"]
+  local cab = '<div class="orden-cab"><span class="orden-modo"><i class="bi ' .. modo[2] .. '" aria-hidden="true"></i>'
+    .. modo[1] .. '</span>'
+    .. (sub ~= "" and ('<span class="orden-sub">' .. esc(sub) .. '</span>') or '')
+    .. (carpeta and ('<span class="orden-carpeta"><i class="bi bi-folder2" aria-hidden="true"></i> <code>' .. esc(carpeta) .. '</code></span>') or '')
+    .. '<button type="button" class="orden-copiar"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span></button></div>'
+  local salida = pandoc.Blocks({ pandoc.RawBlock("html", cab) })
+  salida:insert(pandoc.Div(cuerpo, pandoc.Attr("", { "orden-cuerpo" })))
+  if #nota > 0 then salida:insert(pandoc.Div(nota, pandoc.Attr("", { "orden-nota" }))) end
+  return pandoc.Div(salida, pandoc.Attr(el.identifier, { "orden", "orden-" .. clave },
+    { role = "group", ["aria-label"] = modo[1] .. (sub ~= "" and (" · " .. sub) or "") }))
+end
+
+function CodeBlock(el)
+  if not el.classes:includes("salida") then return nil end
+  local clases = {}
+  for _, c in ipairs(el.classes) do if c ~= "salida" then table.insert(clases, c) end end
+  el.classes = clases
+  return pandoc.Div({ pandoc.RawBlock("html", '<div class="salida-cab"><i class="bi bi-arrow-return-right" aria-hidden="true"></i> Salida esperada</div>'), el },
+    pandoc.Attr("", { "salida" }))
+end
+
 function Div(el)
   if tiene_callout(el) then return nil end
+  if el.classes:includes("orden") then return orden(el) end
   for _, c in ipairs(el.classes) do
     if CAJAS[c] then return caja(el, c) end
   end
@@ -127,7 +172,23 @@ function Pandoc(doc)
       end
     end
   end
-  doc.blocks = nuevos
+  -- Al final de cada paso, un botón para darlo por hecho: recorrer no es completar.
+  local con_cierre = pandoc.Blocks({})
+  local abierta = nil
+  local function cerrar()
+    if abierta then
+      con_cierre:insert(pandoc.RawBlock("html", '<p class="paso-hecho-fila"><button type="button" class="paso-hecho" data-paso="'
+        .. abierta .. '" aria-pressed="false"><i class="bi bi-check2" aria-hidden="true"></i> <span>He terminado este paso</span></button></p>'))
+    end
+  end
+  for _, b in ipairs(nuevos) do
+    if b.t == "Header" and b.level <= 2 then
+      cerrar(); abierta = (b.level == 2 and b.classes:includes("etapa")) and b.identifier or nil
+    end
+    con_cierre:insert(b)
+  end
+  cerrar()
+  doc.blocks = con_cierre
 
   local h = {}
   table.insert(h, '<header class="sesion-cabecera">')
@@ -180,6 +241,6 @@ function Pandoc(doc)
 end
 
 return {
-  { Div = Div },
+  { Div = Div, CodeBlock = CodeBlock },
   { Pandoc = Pandoc },
 }

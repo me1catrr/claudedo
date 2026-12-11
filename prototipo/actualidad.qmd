@@ -1,8 +1,59 @@
 ---
 title: "Actualidad"
-subtitle: "Al día con Claude · fuera del prototipo"
+subtitle: "Novedades de Claude seleccionadas y explicadas"
 toc: false
 ---
 
-Aquí irán la revisión semanal de novedades de Claude y Claude Code y el historial de ediciones
-(hoy, «Actualizaciones» del sitio publicado). Esta página no forma parte del prototipo.
+[Edición 0.3.1 · 11 de diciembre de 2026]{.eyebrow}
+
+Qué ha cambiado y para qué te sirve. El detalle técnico va en segundo plano.
+
+::: {.titulares}
+
+::: {.titular}
+### Claude Code vuelve a preguntarte antes de mover ficheros
+
+En el modo que acepta ediciones sin preguntar, mover o renombrar con `mv` vuelve a pedir tu
+permiso. Un cambio de nombre equivocado es más difícil de ver en una revisión que una edición.
+
+[Claude Code 2.1.340, según su registro de cambios. La documentación de modos de permiso aún no
+lo recoge.]{.tecnico}
+:::
+
+::: {.titular}
+### Tú decides cuándo se compacta la conversación
+
+Cuando el contexto se llena, Claude Code resume lo anterior para seguir. Ahora puedes ver y
+ajustar cuándo ocurre, y te avisa al hacerlo, así que no pierdes el hilo sin darte cuenta.
+
+[Claude Code 2.1.334 y 2.1.336: `/autocompact` y la ventana de compactación automática.]{.tecnico}
+:::
+
+::: {.titular}
+### Tus reglas de revisión, en un fichero del proyecto
+
+Lo que quieres que se mire siempre al revisar código (pruebas, tolerancias, estilo) se escribe una
+vez en `REVIEW.md` y Claude Code lo tiene en cuenta en cada revisión.
+
+[Claude Code 2.1.333 (raíz del repositorio) y 2.1.334 (subcarpetas).]{.tecnico}
+:::
+
+::: {.titular}
+### El sandbox ya no deja ver tus credenciales
+
+Cuando Claude Code ejecuta órdenes aisladas, las carpetas con claves y tokens quedan fuera de su
+alcance por defecto.
+
+[Claude Code 2.1.341: `sandbox.credentials`.]{.tecnico}
+:::
+
+::: {.titular}
+### Plugins instalados directamente desde un repositorio
+
+Puedes instalar una extensión de Claude Code indicando la dirección git del repositorio, sin
+publicarla antes en un catálogo.
+
+[Claude Code 2.1.337.]{.tecnico}
+:::
+
+:::

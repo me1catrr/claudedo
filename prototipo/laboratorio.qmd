@@ -1,0 +1,9 @@
+---
+title: "Laboratorio"
+subtitle: "Experimentos, simulaciones, casos prácticos y pequeños proyectos integradores"
+toc: false
+---
+
+Aquí irán las prácticas que combinan varias sesiones; por ejemplo, un proyecto beta de ensayo de
+principio a fin o el viaje de ida y vuelta entre Claude Code y ChatGPT con un plan real. Esta página
+no forma parte del prototipo.

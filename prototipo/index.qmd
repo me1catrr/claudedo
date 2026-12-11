@@ -23,8 +23,6 @@ page-layout: full
       <a class="boton" data-hoy-enlace><span>Empezar sesión</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       <span class="meta" data-hoy-meta></span>
     </div>
-    <p class="nota-prototipo">Prototipo: solo C4·2 tiene página. Marca las anteriores en
-      <a href="mi-aprendizaje.html">Mi aprendizaje</a> para ver cómo avanza.</p>
   </section>
 
   <section class="tarjeta tarjeta-semana" data-mi-semana aria-labelledby="semana-titulo">
@@ -32,13 +30,14 @@ page-layout: full
     <p class="cifra"><span data-minutos>0</span> <small>/ 150 minutos</small></p>
     <div class="barra" aria-hidden="true"><span style="width:0"></span></div>
     <div class="semana" role="group" aria-label="Días de formación de esta semana"></div>
-    <p class="meta">Pulsa un día para marcarlo. Se guarda solo en este navegador.</p>
+    <p class="meta">Cuentan las sesiones completadas (con la práctica hecha). Se guarda solo en este navegador.</p>
   </section>
 
   <section class="tarjeta tarjeta-novedad" aria-labelledby="novedad-titulo">
     <p class="eyebrow" id="novedad-titulo"><i class="bi bi-stars" aria-hidden="true"></i> Al día con Claude</p>
-    <p><strong>Edición 0.3.1 · 11 dic 2026.</strong> Claude Code hasta la 2.1.345: <code>mv</code> vuelve a
-      preguntar en <code>acceptEdits</code>, compactación configurable y <code>REVIEW.md</code>.</p>
+    <p class="novedad-titular">Claude Code vuelve a preguntarte antes de mover ficheros</p>
+    <p>Aunque le dejes editar sin pedir permiso, mover o renombrar vuelve a necesitar tu visto bueno.</p>
+    <p class="novedad-version">Claude Code 2.1.340 · y 4 novedades más</p>
     <a href="actualidad.html">Ver Actualidad <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
   </section>
 

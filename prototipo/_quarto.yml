@@ -20,8 +20,8 @@ website:
         text: Inicio
       - href: aprender/trabajar-con-claude.qmd
         text: Aprender
-      - href: practicas.qmd
-        text: Prácticas
+      - href: laboratorio.qmd
+        text: Laboratorio
       - href: mi-aprendizaje.qmd
         text: Mi aprendizaje
       - href: actualidad.qmd

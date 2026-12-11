@@ -49,7 +49,10 @@
         ...base,
         fecha: [x.fecha, y.fecha].filter(Boolean).sort().pop(),
         repasar: (x.fecha || "") >= (y.fecha || "") ? !!x.repasar : !!y.repasar,
+        completada: [x.completada, y.completada].filter(Boolean).sort()[0],
+        pasos: [...new Set([...(x.pasos || []), ...(y.pasos || [])])],
       };
+      if (!r.competencias[id].completada) delete r.competencias[id].completada;
     }
     const dias = new Set([...Object.keys(a.dias), ...Object.keys(b.dias)]);
     for (const f of dias) r.dias[f] = Math.max(a.dias[f] || 0, b.dias[f] || 0);
@@ -61,13 +64,17 @@
   const sesiones = () => A.catalogo.bloques.flatMap((b) =>
     b.unidades.flatMap((u) => u.sesiones.map((s) => ({ ...s, bloque: b, unidad: u }))));
   const estadoDe = (p, comp) => (p.competencias[comp] || {}).estado || "";
+  // Una sesión está completada cuando su práctica está hecha (estado ≥ «Práctica realizada»).
+  // Leerla o recorrerla no basta.
+  const completada = (p, s) => (ORDEN[estadoDe(p, s.competencia)] || 0) >= ORDEN.practica;
   function siguiente(p) {
-    // Orden: el itinerario del sitio, si lo declara; si no, el del catálogo.
+    // Orden: el itinerario del sitio, si lo declara; si no, el del catálogo. Se propone la
+    // primera sesión no completada que ya tenga página.
     const todas = sesiones().filter((s) => !s.opcional);
     const porId = Object.fromEntries(todas.map((s) => [s.id, s]));
     const itinerario = A.itinerario ? A.itinerario.map((id) => porId[id]).filter(Boolean) : todas;
-    return itinerario.find((s) => (ORDEN[estadoDe(p, s.competencia)] || 0) < ORDEN.estudiada)
-      || itinerario[itinerario.length - 1];
+    const pendientes = itinerario.filter((s) => !completada(p, s));
+    return pendientes.find((s) => s.href) || pendientes[0] || itinerario[itinerario.length - 1];
   }
   // Quarto escribe en cada página de un sitio su distancia a la raíz.
   const raiz = () => (document.querySelector('meta[name="quarto:offset"]') || {}).content || "./";
@@ -79,28 +86,31 @@
   }
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+  // Mi semana: se calcula con las sesiones completadas (no se marca a mano).
   function pintarSemana(caja) {
     const p = leer();
     const l = lunes();
-    const letras = ["L", "M", "X", "J", "V"];
-    const nombres = ["lunes", "martes", "miércoles", "jueves", "viernes"];
+    const letras = ["L", "M", "X", "J", "V", "S", "D"];
+    const nombres = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+    const porDia = {};
+    for (const s of sesiones()) {
+      const c = p.competencias[s.competencia];
+      if (c && c.completada && completada(p, s)) (porDia[c.completada] = porDia[c.completada] || []).push(s);
+    }
     const fila = caja.querySelector(".semana");
     fila.innerHTML = "";
     let total = 0;
     letras.forEach((letra, i) => {
       const d = new Date(l); d.setDate(l.getDate() + i);
       const f = iso(d);
-      const min = p.dias[f] || 0; total += min;
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = letra;
-      b.setAttribute("aria-pressed", min > 0 ? "true" : "false");
-      b.setAttribute("aria-label", `${nombres[i]}: ${min > 0 ? "día de formación (" + min + " min)" : "sin formación"}`);
+      const ss = porDia[f] || [];
+      const min = ss.reduce((m, s) => m + (s.minutos || MIN_SESION), 0); total += min;
+      const b = document.createElement("span");
+      b.className = "dia"; b.textContent = letra; b.setAttribute("role", "img");
+      b.dataset.hecho = min > 0 ? "si" : "no";
+      b.setAttribute("aria-label", `${nombres[i]}: ${ss.length ? ss.length + " sesión(es) completada(s): " + ss.map((s) => s.id).join(", ") : "sin sesiones completadas"}`);
+      b.title = ss.length ? ss.map((s) => `${s.id} · ${s.titulo}`).join("\n") : "";
       if (f === hoyISO()) b.classList.add("hoy");
-      b.addEventListener("click", () => {
-        const q = leer();
-        if (q.dias[f]) delete q.dias[f]; else q.dias[f] = MIN_SESION;
-        guardar(q); pintarSemana(caja);
-      });
       fila.appendChild(b);
     });
     caja.querySelector("[data-minutos]").textContent = total;
@@ -126,15 +136,16 @@
     caja.innerHTML = "";
     A.catalogo.bloques.filter((b) => !b.consulta).forEach((b, i) => {
       const ss = b.unidades.flatMap((u) => u.sesiones);
-      const hechas = ss.filter((s) => (ORDEN[estadoDe(p, s.competencia)] || 0) >= ORDEN.estudiada).length;
+      const hechas = b.unidades.flatMap((u) => u.sesiones.map((s) => ({ ...s, unidad: u }))).filter((s) => completada(p, s)).length;
       const el = document.createElement(b.href ? "a" : "div");
       el.className = "itinerario-tarjeta";
       el.style.setProperty("--it", `var(--it-${(i % 4) + 1})`);
       if (b.href) el.href = raiz() + b.href; else el.setAttribute("aria-disabled", "true");
-      el.innerHTML = `<span class="num">${b.numero}</span><strong></strong>
-        <span class="meta">${ss.length} sesiones · ${hechas} hechas${b.href ? "" : " · fuera del prototipo"}</span>
+      el.innerHTML = `<span class="num">${b.numero}</span><strong></strong><span class="desc"></span>
+        <span class="meta">${ss.length} sesiones · ${hechas} ${hechas === 1 ? "completada" : "completadas"}</span>
         <div class="barra" aria-hidden="true"><span style="width:${(100 * hechas) / Math.max(1, ss.length)}%"></span></div>`;
       el.querySelector("strong").textContent = b.titulo;
+      el.querySelector(".desc").textContent = b.descripcion || "";
       caja.appendChild(el);
     });
   }
@@ -177,10 +188,14 @@
       b.addEventListener("click", () => {
         const p = leer();
         const previo = p.competencias[comp] || {};
+        const cuenta = ORDEN[k] >= ORDEN.practica;
         p.competencias[comp] = { ...previo, estado: k, fecha: hoyISO(), sesion: sec.dataset.sesion };
-        if (!p.dias[hoyISO()]) p.dias[hoyISO()] = MIN_SESION;
+        if (cuenta && !previo.completada) p.competencias[comp].completada = hoyISO();
+        if (!cuenta) delete p.competencias[comp].completada;
         guardar(p); pintar();
-        aviso.textContent = `Guardado: ${n.toLowerCase()} (${hoyISO()}). Hoy cuenta como día de formación.`;
+        aviso.textContent = cuenta
+          ? `Guardado: ${n.toLowerCase()}. La sesión cuenta como completada en «Mi semana».`
+          : `Guardado: ${n.toLowerCase()}. Contará como completada cuando hagas la práctica.`;
       });
       grupo.appendChild(b);
     });
@@ -204,6 +219,8 @@
   function iniciarEtapas(nav) {
     const enlaces = [...nav.querySelectorAll("a[data-etapa]")];
     const nb = document.querySelector("#quarto-header");
+    const cierre = document.querySelector(".sesion-cierre");
+    const comp = cierre ? cierre.dataset.competencia : null;
     const marcar = () => {
       let actual = enlaces[0];
       const corte = (nb ? nb.offsetHeight : 0) + nav.offsetHeight + 40;
@@ -211,14 +228,56 @@
         const h = document.getElementById(a.dataset.etapa);
         if (h && h.getBoundingClientRect().top - corte <= 0) actual = a;
       }
-      let pasada = true;
       for (const a of enlaces) {
-        if (a === actual) { a.setAttribute("aria-current", "step"); pasada = false; a.classList.remove("hecha"); }
-        else { a.removeAttribute("aria-current"); a.classList.toggle("hecha", pasada); }
+        if (a === actual) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
       }
     };
+    // Pasos completados: solo los que se dan por terminados con su botón.
+    const pintarHechos = () => {
+      const hechos = comp ? ((leer().competencias[comp] || {}).pasos || []) : [];
+      for (const a of enlaces) a.classList.toggle("completada", hechos.includes(a.dataset.etapa));
+      document.querySelectorAll(".paso-hecho").forEach((b) => {
+        const si = hechos.includes(b.dataset.paso);
+        b.setAttribute("aria-pressed", si ? "true" : "false");
+        b.querySelector("span").textContent = si ? "Paso terminado" : "He terminado este paso";
+      });
+    };
+    document.querySelectorAll(".paso-hecho").forEach((b) => b.addEventListener("click", () => {
+      if (!comp) return;
+      const p = leer();
+      const c = p.competencias[comp] = { ...(p.competencias[comp] || {}) };
+      const lista = new Set(c.pasos || []);
+      if (lista.has(b.dataset.paso)) lista.delete(b.dataset.paso); else lista.add(b.dataset.paso);
+      c.pasos = [...lista];
+      guardar(p); pintarHechos();
+    }));
     document.addEventListener("scroll", marcar, { passive: true });
-    marcar();
+    marcar(); pintarHechos();
+  }
+
+  // ---------- caja de terminal ----------
+  function iniciarOrden(caja) {
+    const code = caja.querySelector(".orden-cuerpo code");
+    if (!code) return;
+    const lineas = [...code.children].filter((x) => x.tagName === "SPAN");
+    for (const l of lineas) {
+      const t = l.textContent.trim();
+      if (!t) continue;
+      l.classList.add(t.startsWith("#") ? "l-coment" : "l-orden");
+    }
+    const b = caja.querySelector(".orden-copiar");
+    const vivo = document.createElement("span");
+    vivo.className = "visualmente-oculto"; vivo.setAttribute("aria-live", "polite"); b.after(vivo);
+    b.addEventListener("click", async () => {
+      // Se copian las órdenes sin los comentarios: zsh no los admite por defecto al pegarlos.
+      const texto = (lineas.length ? lineas.map((l) => l.textContent) : code.textContent.split("\n"))
+        .filter((t) => t.trim() && !t.trim().startsWith("#")).join("\n");
+      const ok = await copiar(texto);
+      b.classList.toggle("copiado", ok);
+      b.querySelector("span").textContent = ok ? "Copiado" : "No se pudo";
+      vivo.textContent = ok ? "Órdenes copiadas" : "No se pudo copiar";
+      setTimeout(() => { b.classList.remove("copiado"); b.querySelector("span").textContent = "Copiar"; }, 2000);
+    });
   }
 
   // ---------- copiar ----------
@@ -355,6 +414,7 @@
     document.querySelectorAll(".sesion-cierre").forEach(iniciarCierre);
     document.querySelectorAll("nav.etapas").forEach(iniciarEtapas);
     document.querySelectorAll(".academia-copiar").forEach(iniciarCopiar);
+    document.querySelectorAll(".orden").forEach(iniciarOrden);
     document.querySelectorAll(".test[data-correcta]").forEach(iniciarTest);
     const tabla = document.querySelector("[data-tabla-progreso]");
     if (tabla) pintarTablaProgreso(tabla);

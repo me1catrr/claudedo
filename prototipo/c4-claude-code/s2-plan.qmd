@@ -8,7 +8,7 @@ competencia: "Ser capaz de revisar, corregir y aprobar un plan de trabajo de Cla
 competencia-id: c4-plan
 requiere: "Explorar un proyecto (C4·1)"
 evidencia: "Documentado"
-toc: true
+toc: false
 ---
 
 ## Comprender {.etapa minutos="6"}
@@ -85,15 +85,12 @@ respuesta conocida. No modifiques nada todavía».
 
 Trabajas sobre un repositorio de ensayo con una función Julia de filtrado de EEG **sintético**.
 
-::: {.warp titulo="① Abre Claude Code en modo plan" carpeta="~/Proyectos/ensayo-eeg" provisional="true"}
+::: {.orden data-titulo="Ejecutar · abrir en modo plan" carpeta="~/Proyectos/ensayo-eeg"}
 ```zsh
 claude --permission-mode plan
 ```
 
-::: {.que-hace}
-Abre Claude Code en esa carpeta y en modo plan: puede leer y proponer, pero no editar ni
-ejecutar órdenes que cambien algo. El aviso de la parte inferior indica el modo.
-:::
+**Qué hace.** Abre Claude Code en esa carpeta y en modo plan: puede leer y proponer, pero no editar ni ejecutar órdenes que cambien algo. El aviso de la parte inferior indica el modo.
 :::
 
 Pide, con tus palabras:
@@ -130,32 +127,25 @@ Un `git status` vacío **no basta**: no detecta un commit nuevo ni lo que haya p
 repositorio.
 :::
 
-::: {.warp titulo="⓪ Antes de la sesión: apunta el commit de partida" carpeta="~/Proyectos/ensayo-eeg" provisional="true"}
+::: {.orden data-titulo="Ejecutar · antes de empezar la sesión" carpeta="~/Proyectos/ensayo-eeg"}
 ```zsh
 git rev-parse HEAD > /tmp/inicio.txt
 ```
 
-::: {.que-hace}
-Guarda el identificador del commit actual en un fichero temporal para compararlo al final.
-:::
+**Qué hace.** Guarda el identificador del commit actual en un fichero temporal para compararlo al final.
 :::
 
-::: {.warp titulo="② Después: mismo commit y nada modificado" carpeta="~/Proyectos/ensayo-eeg" provisional="true"}
+::: {.orden data-titulo="Revisar · al terminar" carpeta="~/Proyectos/ensayo-eeg"}
 ```zsh
 git rev-parse HEAD | diff - /tmp/inicio.txt && git status --short
 ```
 
-::: {.que-hace}
-`diff` compara el commit actual con el apuntado; si coinciden, `git status --short` lista los
-ficheros modificados o nuevos.
-:::
+**Qué hace.** `diff` compara el commit actual con el apuntado; si coinciden, `git status --short` lista los ficheros modificados o nuevos.
 :::
 
-::: {.salida}
+```{.salida}
+(nada: mismo commit y ningún fichero modificado ni nuevo)
 ```
-(ninguna salida: mismo commit y nada modificado ni nuevo)
-```
-:::
 
 ::: {.verificacion titulo="Efectos fuera del repositorio"}
 Repasa en la sesión las herramientas que ha usado Claude. En modo plan solo debería haber
