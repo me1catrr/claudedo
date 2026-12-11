@@ -1,0 +1,45 @@
+---
+title: "Semana 2 · Escritorio, nube y Proyectos"
+subtitle: "Siete sesiones de 30 minutos, una al día y a tu ritmo"
+toc: false
+---
+
+[Semana 2 · 7 sesiones · 3 h 30 min]{.eyebrow}
+
+Esta semana sacas a Claude Code de la terminal: lo usas en la aplicación de escritorio, decides qué
+trabajo va a la nube y aprendes a coordinar varios hilos en un **proyecto**, revisando tú cada
+resultado antes de aceptarlo.
+
+::: {.rejilla-2}
+::: {.tarjeta}
+**Al terminar la semana sabrás**
+
+- Revisar los cambios de Claude Code en la vista de diferencias del escritorio.
+- Elegir entre una sesión local, una en la nube o Remote Control.
+- Crear un proyecto con instrucciones que fijen rama, comprobaciones y permisos.
+- Proponer, lanzar y supervisar hilos con tu convención de fases y encargos.
+:::
+
+::: {.tarjeta}
+**Antes de empezar**
+
+- La **aplicación de Claude** con la pestaña **Code**.
+- El **ensayo** de la semana 1 en `~/Proyectos/ensayo-eeg`, con sus pruebas pasando.
+- **GitHub** con `gh` configurado en Warp.
+- Para C11: **Projects** visible en claude.ai/code. Está en beta y llega poco a poco; si aún no lo
+  tienes, lee las sesiones y haz la práctica cuando aparezca.
+:::
+:::
+
+## Tu semana {.semana-cab}
+
+```{=html}
+<div class="plan-progreso"><span data-plan-cuenta="2"></span><div class="plan-barra" data-plan-barra="2"><span></span></div></div>
+<ol class="plan-semana" data-plan-semana="2"></ol>
+```
+
+Una sesión cuenta como **completada** cuando, al cerrarla, marcas al menos «Práctica realizada». Tu
+progreso se guarda solo en este navegador: expórtalo una vez por semana desde
+[Mi aprendizaje](../mi-aprendizaje.qmd).
+
+[← Semana 1](semana-1.qmd)

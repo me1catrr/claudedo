@@ -1,0 +1,113 @@
+---
+title: "Planificar antes de lanzar"
+subtitle: "Pide al coordinador que proponga los hilos y espere tu visto bueno antes de arrancarlos."
+sesion: "C11·3"
+duracion: 30
+ruta: "Trabajar con Claude / Proyectos (beta) / Planificar"
+competencia: "Pedir una propuesta de hilos, revisarla y lanzar solo los que tienen sentido, con un límite de hilos a la vez."
+competencia-id: c11-3
+requiere: "Coordinador e hilos (C11·2)"
+evidencia: "Ejecutado"
+necesitas:
+  - "El proyecto «Ensayo EEG»"
+  - "claude.ai/code o la aplicación de Claude"
+toc: false
+---
+
+## Comprender {.etapa minutos="6"}
+
+En C4·2 revisaste el plan de **una** sesión antes de ejecutarlo. En un proyecto, lo que se planifica
+es **el reparto**: cuántos hilos, para qué y en qué orden. Si no dices nada, el coordinador puede
+arrancar hilos en cuanto entiende el encargo.
+
+::: {.concepto titulo="Cómo se le dice al coordinador que espere"}
+Se lo pides con palabras: «propón los hilos y espera mi visto bueno», «como mucho dos hilos a la
+vez», «no abras pull requests hasta que haya visto el plan». Cuando propone, aparece una lista
+**Suggested threads** y cada sugerencia se arranca con su flecha.
+
+Estas preferencias se guardan en la **memoria del proyecto**, pero son instrucciones que sigue, no un
+límite técnico. Si quieres que valgan siempre y con tus palabras exactas, ponlas en las
+**instrucciones del proyecto**.
+
+Fuente: [Projects · Tune how Claude runs a project](https://code.claude.com/docs/en/claude-projects.md#tune-how-claude-runs-a-project),
+consultado el 11/12/2026.
+:::
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo: una propuesta que conviene corregir"}
+Pides «mejorar la documentación del ensayo». El coordinador propone tres hilos:
+
+1. Documentar las funciones de `src/Filtrado.jl`.
+2. Documentar las funciones de `src/senal.jl`.
+3. Reescribir el `README.md` usando lo anterior.
+
+El tercero **depende** de los dos primeros. Lanzarlo a la vez produciría un README con información
+vieja. Decisión: lanzar 1 y 2 ahora, y el 3 cuando terminen.
+:::
+
+## Practicar {.etapa minutos="13"}
+
+**1. Pide una propuesta (3 min).**
+
+::: {.prompt destino="Coordinador del proyecto"}
+Quiero mejorar la documentación del ensayo: docstrings en las funciones de `src/` y un README que
+explique cómo ejecutar las pruebas. Propón los hilos con una línea por hilo, di cuáles dependen de
+otros y espera mi visto bueno. Como mucho dos hilos a la vez.
+:::
+
+**2. Revisa la propuesta (5 min).** Para cada hilo, anota en tus notas:
+
+- ¿Es **una** tarea con un resultado comprobable?
+- ¿Depende de otro hilo?
+- ¿Toca ficheros que otro hilo también toca? (Dos hilos editando el mismo fichero dan conflictos.)
+
+**3. Lanza solo lo que tiene sentido (5 min).** Arranca con su flecha los hilos independientes. Si
+algo no te convence, díselo al coordinador antes de arrancar nada («fusiona los hilos 1 y 2»,
+«el README, después»).
+
+## Verificar {.etapa minutos="4"}
+
+- [ ] Ningún hilo arrancó antes de tu visto bueno.
+- [ ] No hay más de dos hilos en **Working** a la vez en *Overview*.
+- [ ] Ningún par de hilos activos edita el mismo fichero.
+- [ ] El hilo que depende de otros sigue sin arrancar.
+
+Si algo falló, pide al coordinador que lo recuerde y añádelo a las instrucciones del proyecto.
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Pide **propuesta y espera** antes de que arranquen los hilos.
+- Revisa **dependencias** y **ficheros compartidos** antes de lanzar.
+- Lo que deba valer siempre, en las **instrucciones** del proyecto, no solo en la memoria.
+:::
+
+::: {.autoevaluacion}
+::: {.test data-correcta="4"}
+Dos hilos propuestos editarían `src/Filtrado.jl`. ¿Qué haces?
+
+1. Los lanzas a la vez para terminar antes.
+2. Lanzas los dos y resuelves los conflictos al final.
+3. Cambias el modelo de los hilos por otro más potente.
+4. Los unes en uno o los lanzas uno detrás de otro.
+
+::: {.retro}
+Dos ramas que tocan el mismo fichero acaban en conflicto. Unirlos o encadenarlos lo evita.
+:::
+:::
+
+::: {.test data-correcta="2"}
+Dijiste al coordinador «como mucho dos hilos a la vez». ¿Qué garantiza eso?
+
+1. Un límite técnico que el sistema hace cumplir siempre.
+2. Una preferencia que sigue, no un tope fijo.
+3. Que los hilos nunca te pidan permisos.
+4. Nada, porque no puede guardarlo.
+
+::: {.retro}
+Se guarda en la memoria del proyecto y el coordinador la sigue, pero no es un límite impuesto. Para
+fijarla con tus palabras exactas, ponla en las instrucciones.
+:::
+:::
+:::

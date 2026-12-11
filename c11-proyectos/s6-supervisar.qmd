@@ -1,0 +1,114 @@
+---
+title: "Supervisar cambios y resultados"
+subtitle: "Revisa el pull request de un hilo contra su criterio de hecho y decide tú si se fusiona."
+sesion: "C11·6"
+duracion: 30
+ruta: "Trabajar con Claude / Proyectos (beta) / Supervisar"
+competencia: "Revisar el pull request de un hilo contra su encargo, pedir correcciones en el hilo y decidir la fusión."
+competencia-id: c11-6
+requiere: "Fases y encargos (C11·4)"
+evidencia: "Ejecutado"
+necesitas:
+  - "El proyecto «Ensayo EEG» con un encargo de F1"
+  - "GitHub en el navegador"
+  - "Warp"
+toc: false
+---
+
+## Comprender {.etapa minutos="5"}
+
+Un hilo que cambia código trabaja en una rama nueva, puede abrir un pull request y, después, lo
+**vigila**: si fallan las comprobaciones o hay comentarios de revisión, intenta corregirlo y te avisa
+cuando está listo. Lo que no hace es decidir por ti si el cambio es bueno.
+
+::: {.concepto titulo="Tu parte en la revisión"}
+- *Overview* agrupa los hilos: **Ready for review** (pull request listo), **Waiting on you**,
+  **Working**, **Idle** y **Resolved**.
+- La revisión se hace **contra el encargo**: ¿cumple el criterio de hecho?, ¿ha tocado algo de la lista
+  «no tocar»?
+- Las correcciones se piden **en el hilo** o como comentario en el pull request.
+- **Fusionar es decisión tuya.** Tus instrucciones ya lo dicen desde C11·1.
+
+Fuente: [Projects · Review a thread's pull request](https://code.claude.com/docs/en/claude-projects.md#review-a-thread%E2%80%99s-pull-request),
+consultado el 11/12/2026.
+:::
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo (no es una sesión real)"}
+Encargo `F1·E2`: docstrings en `src/senal.jl`; no tocar `src/Filtrado.jl`.
+
+El pull request cambia `src/senal.jl` (+18) y también `src/Filtrado.jl` (+1, una coma). Las pruebas
+pasan. Aun así, **no cumple el encargo**: tocó un fichero prohibido. Pides en el hilo que retire ese
+cambio; cuando lo hace, fusionas.
+:::
+
+## Practicar {.etapa minutos="14"}
+
+**1. Lanza un encargo de F1 (3 min).** En la conversación del proyecto: «Lanza F1·E1». Mientras
+trabaja, sigue en *Overview* cómo pasa de *Working* a *Ready for review*.
+
+**2. Revisa el cambio (7 min).** Abre el pull request en GitHub (enlace en el hilo) y revisa la
+pestaña *Files changed* con tres preguntas:
+
+1. ¿Cumple el **criterio de hecho**?
+2. ¿Toca algo de la lista **no tocar**?
+3. ¿Hay algo que no entiendas? Pregúntalo en el hilo antes de aceptarlo.
+
+Si quieres probarlo en tu Mac:
+
+::: {.orden data-titulo="Ejecutar · probar la rama del hilo" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+gh pr checkout <número> && julia test/runtests.jl
+```
+
+**Qué hace.** Descarga la rama del pull request indicado y ejecuta las pruebas del ensayo sobre ella.
+Vuelve después a `main` con `git switch main`.
+:::
+
+**3. Decide (4 min).** Si falta algo, pídelo **en el hilo**. Si está bien, fusiona tú desde GitHub y
+comprueba que el hilo pasa a *Resolved*.
+
+## Verificar {.etapa minutos="4"}
+
+- [ ] Has comprobado el criterio de hecho, no solo que «las pruebas pasan».
+- [ ] Ningún fichero de la lista «no tocar» aparece en *Files changed*.
+- [ ] La fusión la hiciste tú.
+- [ ] En tu Mac, `git switch main && git pull` trae el cambio fusionado.
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Revisa **contra el encargo**: criterio de hecho y lista «no tocar».
+- Pide las correcciones **en el hilo**.
+- El hilo vigila el pull request; **la fusión la decides tú**.
+:::
+
+::: {.autoevaluacion}
+::: {.test data-correcta="1"}
+Las pruebas pasan, pero el pull request toca un fichero de la lista «no tocar». ¿Qué haces?
+
+1. Pides en el hilo que retire ese cambio.
+2. Lo fusionas, porque las pruebas pasan y el cambio es mínimo.
+3. Cierras el proyecto y empiezas otro desde cero.
+4. Lo fusionas y anotas el fallo en la memoria del proyecto.
+
+::: {.retro}
+El encargo no se cumple aunque las pruebas pasen. Se corrige en el hilo y después se fusiona.
+:::
+:::
+
+::: {.test data-correcta="4"}
+¿Qué hace un hilo después de abrir su pull request?
+
+1. Lo fusiona en cuanto pasan las comprobaciones.
+2. Se cierra y no vuelve a intervenir.
+3. Borra su rama para no dejar restos.
+4. Lo vigila y corrige los fallos.
+
+::: {.retro}
+El hilo sigue el pull request y responde a fallos y comentarios, pero no lo fusiona: eso queda para
+ti.
+:::
+:::
+:::

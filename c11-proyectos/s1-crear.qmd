@@ -1,0 +1,124 @@
+---
+title: "Crear y configurar un proyecto"
+subtitle: "Sube el ensayo a un repositorio privado, crea un proyecto para él y escribe sus instrucciones."
+sesion: "C11·1"
+duracion: 30
+ruta: "Trabajar con Claude / Proyectos (beta) / Crear"
+competencia: "Crear un proyecto de Claude Code con un repositorio y unas instrucciones que fijen rama, comprobaciones y qué necesita tu visto bueno."
+competencia-id: c11-1
+requiere: "Local, nube y remoto (C10·2)"
+evidencia: "Ejecutado"
+necesitas:
+  - "claude.ai/code o la pestaña Code de la aplicación"
+  - "GitHub con la aplicación de Claude instalada"
+  - "El ensayo en ~/Proyectos/ensayo-eeg"
+  - "Warp"
+toc: false
+---
+
+## Comprender {.etapa minutos="6"}
+
+Un **proyecto** es una conversación larga con Claude, que hace de **coordinador**, más los **hilos**
+que ese coordinador abre para hacer cada tarea. Los hilos son sesiones en la nube que trabajan en
+paralelo, cada una en su rama.
+
+::: {.concepto titulo="Qué necesita un proyecto antes de empezar"}
+- **Plan**: Pro, Max, Ultra, Team o Enterprise. Es una función en **beta** que llega poco a poco; si no
+  ves **Projects** en la barra lateral de claude.ai/code ni en su menú *More*, aún no la tienes.
+- **Repositorio en GitHub** con permiso de escritura y la **aplicación de Claude para GitHub**
+  instalada en él.
+- **Instrucciones del proyecto**: el texto que recibe cada hilo nuevo (hasta 16 000 caracteres).
+  Deben decir para qué es el proyecto, desde qué rama se trabaja, cómo se comprueba un trabajo y qué
+  requiere tu visto bueno.
+
+Fuente: [Projects](https://code.claude.com/docs/en/claude-projects.md), consultado el 11/12/2026.
+:::
+
+Las reglas de **un repositorio** (cómo se ejecutan sus pruebas) van en su `CLAUDE.md`; las del
+**proyecto** (cómo quieres trabajar), en las instrucciones.
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo: unas instrucciones mínimas"}
+```text
+Proyecto de ensayo para aprender a trabajar con hilos. Repositorio: ensayo-eeg (datos sintéticos).
+- Parte de main y abre un pull request en borrador por hilo.
+- Antes de dar algo por terminado, ejecuta `julia test/runtests.jl` y pega el resumen.
+- Si falta algo que necesitas, dilo en tu primer mensaje y para. No lo inventes.
+- No fusiones ni cambies la configuración de GitHub sin preguntarme en el hilo.
+```
+
+Cuatro líneas, cuatro decisiones: **dónde** se trabaja, **cómo** se comprueba, **qué** hacer si
+falta algo y **qué** es tuyo.
+:::
+
+## Practicar {.etapa minutos="14"}
+
+**1. Sube el ensayo a un repositorio privado (4 min).**
+
+::: {.orden data-titulo="Ejecutar · publicar el ensayo en privado" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+gh repo create ensayo-eeg --private --source . --push
+```
+
+**Qué hace.** Crea en tu cuenta de GitHub el repositorio privado `ensayo-eeg`, lo enlaza con esta
+carpeta y sube el historial. Solo contiene datos sintéticos.
+:::
+
+Después, en GitHub, añade `ensayo-eeg` a los repositorios de la aplicación de Claude
+(*Settings → Applications → Claude → Configure*).
+
+**2. Crea el proyecto (4 min).** En claude.ai/code, **Projects → New project**. Nombre: «Ensayo EEG».
+En *What do you want to work on?* escribe una línea, por ejemplo «Aprender a coordinar hilos sobre el
+ensayo». En *Context* añade `ensayo-eeg`. Deja activado *Project coordinator* y pulsa **Create
+project**.
+
+**3. Escribe las instrucciones (6 min).** Engranaje del proyecto → **General → Project
+instructions**. Parte del ejemplo y ajústalo a tu manera de trabajar.
+
+## Verificar {.etapa minutos="3"}
+
+Comprueba, uno a uno:
+
+- [ ] El proyecto aparece en **Projects** y su panel *Overview* está a la derecha.
+- [ ] En **Project settings → Environment** figura `ensayo-eeg`.
+- [ ] Las instrucciones dicen la rama, la comprobación y qué necesita tu visto bueno.
+- [ ] `gh repo view ensayo-eeg --json visibility` responde `PRIVATE`.
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Proyecto = coordinador + hilos en la nube, cada uno en su rama.
+- Requisitos: plan compatible, repositorio en GitHub y la aplicación de Claude instalada.
+- Las instrucciones fijan rama, comprobación, qué hacer si falta algo y qué es tuyo.
+:::
+
+::: {.autoevaluacion}
+::: {.test data-correcta="3"}
+¿Dónde pones «las pruebas se ejecutan con `julia test/runtests.jl`»?
+
+1. En la memoria del proyecto, pidiéndoselo al coordinador.
+2. En el nombre del proyecto.
+3. En el `CLAUDE.md` del repositorio.
+4. En el campo *What do you want to work on?*
+
+::: {.retro}
+Es una regla del repositorio: va en su `CLAUDE.md`, que leen todos los hilos que lo clonan. Las
+instrucciones del proyecto pueden recordarte que hay que ejecutarlas.
+:::
+:::
+
+::: {.test data-correcta="2"}
+Un hilo no puede clonar tu repositorio. ¿Qué compruebas primero?
+
+1. Que el modelo de los hilos sea el más potente.
+2. Que la aplicación de Claude esté en ese repositorio.
+3. Que las instrucciones tengan menos de 16 000 caracteres.
+4. Que el proyecto tenga memoria activada.
+
+::: {.retro}
+Sin la aplicación de Claude para GitHub instalada en el repositorio, los hilos no pueden clonarlo ni
+subir ramas.
+:::
+:::
+:::

@@ -1,0 +1,126 @@
+---
+title: "Primera sesión de Claude Code en el escritorio"
+subtitle: "Abre el ensayo en la pestaña Code de la aplicación y revisa sus cambios en la vista de diferencias."
+sesion: "C10·1"
+duracion: 30
+ruta: "Trabajar con Claude / Escritorio, nube y móvil / Escritorio"
+competencia: "Trabajar con Claude Code desde la aplicación de escritorio y revisar un cambio en la vista de diferencias antes de aceptarlo."
+competencia-id: c10-1
+requiere: "Planificar antes de ejecutar (C4·2)"
+evidencia: "Ejecutado"
+necesitas:
+  - "Aplicación de Claude (pestaña Code)"
+  - "El ensayo en ~/Proyectos/ensayo-eeg"
+  - "Warp"
+toc: false
+---
+
+## Comprender {.etapa minutos="5"}
+
+La semana pasada usaste Claude Code en la terminal. La **aplicación de escritorio** trae el mismo
+Claude Code dentro, en la pestaña **Code**: no necesitas instalar nada más y lo que aprendiste
+(modos de permisos, plan, `CLAUDE.md`) sigue valiendo.
+
+::: {.concepto titulo="Qué cambia respecto a la terminal"}
+- Bajo el cuadro de mensaje hay un **selector de entorno**: *Local* (una carpeta de tu Mac),
+  *Cloud* (una máquina de Anthropic), y *SSH* o *WSL*. Hoy usas **Local**.
+- Cuando Claude edita, aparece un indicador como `+12 -1`. Al pulsarlo se abre la **vista de
+  diferencias**, fichero a fichero, donde puedes **comentar líneas** para que Claude corrija.
+- Los modos de permisos son los mismos: *Manual* (pregunta antes de editar o ejecutar), *Accept
+  edits*, *Plan* y *Auto*.
+
+Fuente: [Desktop quickstart](https://code.claude.com/docs/en/desktop-quickstart.md), consultado el
+11/12/2026.
+:::
+
+La terminal sigue siendo la mejor opción para órdenes rápidas; el escritorio gana cuando quieres
+**ver** los cambios con calma o tener varias sesiones abiertas a la vez.
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo (no es una sesión real)"}
+Pides: «Añade a `media_movil` una comprobación de que la ventana es impar». Aparece `+6 -0`.
+
+En la vista de diferencias ves dos bloques: la comprobación en `src/Filtrado.jl` y, sin que lo
+pidieras, una línea nueva en `README.md`. Comentas en esa línea: «No toques el README en esta tarea».
+Claude retira ese cambio y el indicador pasa a `+5 -0`.
+
+La lección: el indicador te dice **cuánto** ha cambiado; la vista de diferencias, **qué** y
+**dónde**.
+:::
+
+## Practicar {.etapa minutos="14"}
+
+**1. Abre el ensayo (3 min).** En la aplicación, pestaña **Code**: entorno **Local**, después
+**Open folder…** y elige `~/Proyectos/ensayo-eeg`. Pon el modo **Manual** para que te pregunte
+antes de cada acción.
+
+**2. Pide un cambio pequeño (6 min).**
+
+::: {.prompt destino="Claude Code (escritorio)"}
+En `src/Filtrado.jl`, haz que `media_movil` lance un error claro si la ventana es par o menor que 1.
+Añade una prueba en `test/runtests.jl` para ese caso. No cambies nada más.
+:::
+
+Acepta cada paso solo si coincide con lo que pediste.
+
+**3. Revisa en la vista de diferencias (5 min).** Pulsa el indicador `+n -m`. Recorre los dos
+ficheros y deja **al menos un comentario** en una línea (aunque sea para pedir un mensaje de error
+más claro). Comprueba que Claude lo atiende.
+
+## Verificar {.etapa minutos="4"}
+
+Abre el terminal de la aplicación (``Ctrl+` ``) o Warp en la carpeta del ensayo:
+
+::: {.orden data-titulo="Ejecutar · pruebas del ensayo" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+julia test/runtests.jl && git diff --stat
+```
+
+**Qué hace.** Ejecuta las pruebas y, si pasan, resume qué ficheros cambiaron y cuántas líneas.
+:::
+
+```{.salida}
+ src/Filtrado.jl   | 3 +++
+ test/runtests.jl  | 2 ++
+```
+
+Si aparece otro fichero, la tarea se salió de lo pedido: descártalo con `git restore <fichero>`.
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- La pestaña **Code** es Claude Code con interfaz gráfica; *Local* trabaja sobre tu carpeta.
+- El indicador `+n -m` abre la **vista de diferencias**: revisa y comenta allí.
+- Al terminar, `git diff --stat` confirma qué ficheros se tocaron.
+:::
+
+::: {.autoevaluacion}
+::: {.test data-correcta="3"}
+¿Qué te muestra la vista de diferencias que no te da el indicador `+6 -0`?
+
+1. Cuántas líneas se añadieron en total.
+2. Si las pruebas del proyecto pasan.
+3. Qué líneas cambian y en qué fichero.
+4. Qué modo de permisos está activo en la sesión.
+
+::: {.retro}
+El indicador resume la cantidad; la vista de diferencias enseña el contenido, fichero a fichero. Las
+pruebas las compruebas tú ejecutándolas.
+:::
+:::
+
+::: {.test data-correcta="1"}
+Para trabajar en la pestaña Code sobre `~/Proyectos/ensayo-eeg`, ¿qué entorno eliges?
+
+1. Local.
+2. Cloud, porque así no gasta recursos de tu Mac.
+3. SSH, conectando con tu propio equipo por red.
+4. Da igual: todos ven las carpetas de tu Mac.
+
+::: {.retro}
+Solo *Local* trabaja sobre tus carpetas. Una sesión *Cloud* clona el repositorio de GitHub en otra
+máquina: no ve lo que no hayas subido.
+:::
+:::
+:::

@@ -1,0 +1,121 @@
+---
+title: "Local, nube y remoto: dónde se ejecuta cada sesión"
+subtitle: "Distingue una sesión local, una en la nube y una con Remote Control, y elige la adecuada para cada tarea."
+sesion: "C10·2"
+duracion: 30
+ruta: "Trabajar con Claude / Escritorio, nube y móvil / Dónde se ejecuta"
+competencia: "Elegir dónde ejecutar una sesión de Claude Code según los datos, las herramientas y el tiempo que necesita la tarea."
+competencia-id: c10-2
+requiere: "Primera sesión de Claude Code en el escritorio (C10·1)"
+evidencia: "Ejecutado"
+necesitas:
+  - "Aplicación de Claude o claude.ai/code"
+  - "Tu repositorio de ClaudeDo en GitHub"
+  - "Warp"
+toc: false
+---
+
+## Comprender {.etapa minutos="7"}
+
+La pregunta clave no es «¿desde dónde escribo?» sino **«¿en qué máquina trabaja Claude?»**. De ella
+depende qué ficheros ve, qué herramientas tiene y si sigue trabajando cuando cierras el portátil.
+
+::: {.concepto titulo="Tres sitios donde se ejecuta una sesión"}
+- **Local.** Corre en tu Mac (terminal, escritorio o editor). Ve tus carpetas, tus programas y tus
+  datos. Se detiene si el Mac se duerme.
+- **Nube.** Corre en una máquina virtual que gestiona Anthropic, sobre un **clon de GitHub**. Sigue
+  aunque cierres el portátil y puedes lanzar varias en paralelo. No ve nada que no esté subido; las
+  credenciales de Git quedan fuera de la máquina y el acceso a red está limitado por defecto.
+- **Remote Control.** La sesión sigue corriendo **en tu Mac**, pero la diriges desde el móvil o
+  desde el navegador.
+
+Fuentes: [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web.md) y
+[Remote Control](https://code.claude.com/docs/en/remote-control.md), consultados el 11/12/2026.
+:::
+
+::: {.precaucion titulo="Datos que no salen de tu equipo"}
+Si una tarea toca datos que clasificaste como privados en C0·2 (por ejemplo, registros reales de EEG o
+de actigrafía), la sesión es **local**. Una sesión en la nube solo ve lo que subiste a GitHub, y eso
+ya no debería incluir esos datos.
+:::
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo (no es una sesión real)"}
+Lanzas desde el portátil una sesión en la nube: «Revisa las pruebas del ensayo». Responde que no
+encuentra `test/runtests.jl`. No es un error de Claude: ese fichero lo creaste ayer en tu Mac y
+**no lo habías subido**. La sesión en la nube clona lo que hay en GitHub, en la rama indicada, no tu
+copia local.
+:::
+
+## Practicar {.etapa minutos="12"}
+
+**1. Decide dónde iría cada tarea (5 min).** Escribe en tus notas *local*, *nube* o *remoto*:
+
+1. Explorar un repositorio que no tienes clonado.
+2. Revisar un análisis con registros reales de un estudio.
+3. Seguir desde el móvil una sesión que dejaste trabajando en el Mac.
+4. Lanzar tres revisiones independientes en paralelo mientras das clase.
+
+**2. Abre una sesión en la nube de solo lectura (7 min).** En la aplicación (pestaña Code) o en
+[claude.ai/code](https://claude.ai/code), elige el entorno **Cloud** y tu repositorio de ClaudeDo.
+Pon el modo **Plan** y pregunta:
+
+::: {.prompt destino="Claude Code (nube)"}
+Sin modificar nada: ¿en qué rama estás, cuál es el último commit y qué herramientas tienes instaladas
+en esta máquina (git, julia, quarto)? Responde con las órdenes que has ejecutado.
+:::
+
+## Verificar {.etapa minutos="4"}
+
+Compara lo que dice la sesión en la nube con tu copia local:
+
+::: {.orden data-titulo="Revisar · último commit local" carpeta="~/Proyectos/claudedo"}
+```zsh
+git fetch -q && git log -1 --oneline && git status -sb | head -1
+```
+
+**Qué hace.** Trae el estado de GitHub sin mezclar nada, muestra tu último commit e indica si tu copia
+va por delante o por detrás de la remota.
+:::
+
+Si tu copia dice `[ahead 1]`, tienes un commit que la nube **no ve**. Respuestas del ejercicio 1:
+nube, local, remoto, nube.
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Local: tus ficheros y tus datos. Nube: un clon de GitHub que sigue trabajando sin ti. Remoto: tu
+  Mac, dirigido desde otro dispositivo.
+- Antes de lanzar en la nube, **sube** lo que deba ver.
+- Datos privados: siempre en local.
+:::
+
+::: {.autoevaluacion}
+::: {.test data-correcta="2"}
+Una sesión en la nube no encuentra un fichero que sí tienes en tu Mac. ¿Qué es lo más probable?
+
+1. Que la sesión no tenga permiso de lectura en esa carpeta.
+2. Que no lo hayas subido a GitHub.
+3. Que el modo plan oculte los ficheros nuevos.
+4. Que el fichero sea demasiado grande para el contexto.
+
+::: {.retro}
+La sesión en la nube trabaja sobre un clon de GitHub. Lo que no está subido, no existe para ella.
+:::
+:::
+
+::: {.test data-correcta="4"}
+Con Remote Control, ¿dónde se ejecuta Claude Code?
+
+1. En una máquina virtual de Anthropic.
+2. En el móvil desde el que escribes.
+3. En el servidor de GitHub del repositorio.
+4. En tu Mac.
+
+::: {.retro}
+Remote Control solo cambia desde dónde diriges la sesión; el trabajo sigue en tu equipo, con tus
+ficheros y herramientas.
+:::
+:::
+:::

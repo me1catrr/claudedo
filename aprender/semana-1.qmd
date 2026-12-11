@@ -41,3 +41,5 @@ siempre a la primera sesión sin completar.
 Una sesión cuenta como **completada** cuando, al cerrarla, marcas al menos «Práctica realizada». Tu
 progreso se guarda solo en este navegador: expórtalo una vez por semana desde
 [Mi aprendizaje](../mi-aprendizaje.qmd).
+
+[Semana 2 · Escritorio, nube y Proyectos →](semana-2.qmd)

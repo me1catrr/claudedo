@@ -1,0 +1,112 @@
+---
+title: "Fases y encargos: una convención tuya"
+subtitle: "Organiza el trabajo de un proyecto en fases con encargos numerados y déjalo escrito en sus instrucciones."
+sesion: "C11·4"
+duracion: 30
+ruta: "Trabajar con Claude / Proyectos (beta) / Fases y encargos"
+competencia: "Definir una convención propia de fases y encargos y hacer que el coordinador la aplique."
+competencia-id: c11-4
+requiere: "Planificar antes de lanzar (C11·3)"
+evidencia: "Ejecutado"
+necesitas:
+  - "El proyecto «Ensayo EEG»"
+  - "Tus notas de C11·3"
+toc: false
+---
+
+## Comprender {.etapa minutos="6"}
+
+Projects no trae «fases» ni «encargos»: tiene una conversación, hilos y una memoria. Lo que aquí se
+propone es **una convención tuya**, una forma de nombrar y ordenar el trabajo que tú decides y que
+el coordinador sigue porque está en las instrucciones.
+
+::: {.concepto titulo="Una convención sencilla"}
+- **Fase**: un objetivo con final claro («F1 · Documentación del ensayo»). Se cierra cuando todo lo
+  suyo está revisado.
+- **Encargo**: una tarea de una fase que hace un hilo, con nombre `F1·E2` y un **criterio de hecho**
+  («las pruebas pasan y cada función de `src/` tiene docstring»).
+- **Regla**: no se abre la fase siguiente hasta cerrar la actual.
+
+El nombre importa poco; lo que ayuda es que **tú** y el coordinador uséis los mismos.
+:::
+
+Esta convención es de ClaudeDo, no de la documentación de Anthropic: adáptala o cámbiala.
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo: un encargo bien escrito"}
+```text
+F1·E2 · Docstrings en src/senal.jl
+Hecho cuando: cada función tiene docstring con un ejemplo y `julia test/runtests.jl` pasa.
+No toques: src/Filtrado.jl (es F1·E1).
+```
+
+Tres líneas: **qué**, **cuándo está hecho** y **qué no tocar**. Con eso el hilo sabe parar y tú
+sabes qué revisar.
+:::
+
+## Practicar {.etapa minutos="14"}
+
+**1. Añade la convención a las instrucciones (5 min).** Engranaje → **General → Project
+instructions**. Añade al final, con tus palabras:
+
+```text
+Trabajo por fases (F1, F2…) y encargos (F1·E1, F1·E2…). Cada encargo es un hilo, con un criterio
+de hecho y una lista de lo que no debe tocar. No abras una fase nueva sin mi visto bueno.
+Nombra cada hilo y su pull request con su encargo.
+```
+
+**2. Pide al coordinador que ordene lo de C11·3 (5 min).**
+
+::: {.prompt destino="Coordinador del proyecto"}
+Organiza en la fase F1 el trabajo de documentación que hablamos. Escribe cada encargo con su
+criterio de hecho y lo que no debe tocar. No lances nada todavía.
+:::
+
+**3. Revisa y ajusta (4 min).** ¿Cada encargo tiene un criterio que **puedas comprobar** tú? Si dice
+«mejorar» o «revisar» sin más, pide que lo concrete.
+
+## Verificar {.etapa minutos="3"}
+
+- [ ] Las instrucciones del proyecto recogen la convención.
+- [ ] Todos los encargos de F1 tienen nombre `F1·En`, criterio de hecho y «no tocar».
+- [ ] Ningún criterio es vago («mejorar», «limpiar»).
+- [ ] No se ha lanzado ningún hilo.
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Fases y encargos son **tu** convención; viven en las instrucciones del proyecto.
+- Un encargo dice **qué**, **cuándo está hecho** y **qué no tocar**.
+- Una fase se cierra antes de abrir la siguiente.
+:::
+
+::: {.autoevaluacion}
+::: {.test data-correcta="2"}
+¿Dónde se define la convención de fases y encargos para que la sigan todos los hilos?
+
+1. En el título de cada pull request.
+2. En las instrucciones del proyecto.
+3. En un menú de Projects dedicado a las fases.
+4. En el `CLAUDE.md` del repositorio de ensayo.
+
+::: {.retro}
+Projects no tiene fases: es tu forma de trabajar, y las instrucciones son lo que recibe cada hilo
+nuevo. El `CLAUDE.md` es para reglas del repositorio.
+:::
+:::
+
+::: {.test data-correcta="3"}
+¿Cuál es el mejor criterio de hecho para un encargo?
+
+1. «Mejorar la documentación hasta que quede clara para cualquiera».
+2. «Dejarlo bastante mejor de lo que estaba antes».
+3. «Cada función tiene docstring y las pruebas pasan».
+4. «Revisar todo el código a fondo y con mucho cuidado».
+
+::: {.retro}
+Un criterio de hecho se puede comprobar con un sí o un no. Los demás dependen de la opinión de quien
+lo mire.
+:::
+:::
+:::

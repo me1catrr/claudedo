@@ -205,7 +205,13 @@ vias:
           C10.4: Remote Control y el móvil
         sesiones:
           - titulo: "Primera sesión de Claude Code en el escritorio"
+            pagina: s1-escritorio
+            corto: "Claude Code en el escritorio"
+            resumen: "Abre el ensayo en la pestaña Code y revisa un cambio en la vista de diferencias."
           - titulo: "Local, nube y remoto: dónde se ejecuta cada sesión"
+            pagina: s2-donde
+            corto: "Local, nube y remoto"
+            resumen: "Elige dónde se ejecuta cada sesión según los datos, las herramientas y el tiempo."
           - titulo: "Qué llega a una sesión en la nube"
           - titulo: "Remote Control y el móvil"
 
@@ -227,11 +233,26 @@ vias:
           C11.8: Cerrar fases y limpiar
         sesiones:
           - titulo: "Crear y configurar un proyecto"
+            pagina: s1-crear
+            corto: "Crear un proyecto"
+            resumen: "Sube el ensayo a un repositorio privado, crea su proyecto y escribe sus instrucciones."
           - titulo: "Coordinador e hilos"
+            pagina: s2-hilos
+            corto: "Coordinador e hilos"
+            resumen: "Envía una tarea, sigue el hilo que abre y dirígelo desde su propio cuadro."
           - titulo: "Planificar antes de lanzar"
+            pagina: s3-planificar
+            corto: "Planificar antes de lanzar"
+            resumen: "Pide una propuesta de hilos, revisa dependencias y lanza solo lo que tiene sentido."
           - titulo: "Fases y encargos: una convención tuya"
+            pagina: s4-fases
+            corto: "Fases y encargos"
+            resumen: "Ordena el trabajo en fases y encargos con criterio de hecho."
           - titulo: "Contexto, instrucciones y memoria"
           - titulo: "Supervisar cambios y resultados"
+            pagina: s6-supervisar
+            corto: "Supervisar resultados"
+            resumen: "Revisa el pull request de un hilo contra su encargo y decide tú la fusión."
           - titulo: "Continuidad entre ordenadores"
           - titulo: "Cerrar fases y limpiar"
 
@@ -399,6 +420,10 @@ semanas:
     titulo: Empezar con Claude
     pagina: aprender/semana-1.qmd
     sesiones: ["C0·2", "C1·1", "C1·2", "C1·4", "C4·1", "C4·2", "C1·5"]
+  - numero: 2
+    titulo: Escritorio, nube y Proyectos
+    pagina: aprender/semana-2.qmd
+    sesiones: ["C10·1", "C10·2", "C11·1", "C11·2", "C11·3", "C11·4", "C11·6"]
 
 itinerario: ["C0·2", "C1·1", "C1·2", "C1·4", "C4·1", "C4·2", "C1·5",
              "C10·1", "C10·2", "C11·1", "C11·2", "C11·3", "C11·4", "C11·6",

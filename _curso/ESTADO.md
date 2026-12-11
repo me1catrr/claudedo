@@ -28,7 +28,16 @@ carpetas de sus unidades; `aprender/semana-1.qmd`, `laboratorio.qmd`, `mi-aprend
 `quarto render` sin avisos; pytest web 196/196 (sin las 3 de OJS, CDN bloqueado); node 17/17;
 `generar_estructura.jl --comprobar` (Julia 1.12.7, solo YAML) 10/10. **No ejecutado:** Deno,
 simulaciones OJS, pruebas Julia del ensayo y Safari. Faltan las capturas reales anotadas de
-Claude Code (en el Mac). **Siguiente:** revisión de Rafael; después, semana 2 (C10·1–2, C11·1–4, C11·6).
+Claude Code (en el Mac). **Siguiente:** revisión de Rafael.
+
+**Semana 2 escrita · 11/12/2026.** Sesiones C10·1 (escritorio), C10·2 (local, nube y remoto),
+C11·1 (crear proyecto), C11·2 (coordinador e hilos), C11·3 (planificar), C11·4 (fases y encargos,
+convención propia) y C11·6 (supervisar), contrastadas con la documentación oficial de Desktop,
+Claude Code on the web, Remote Control y Projects (consultada el 11/12/2026). Plan en
+`aprender/semana-2.qmd`; `temario.yml` con `semanas` 2. Comprobado: render sin avisos, pytest web
+252 pasan (sin simulaciones OJS), node 17/17, `--comprobar` correcto, tests sin respuesta más larga.
+La práctica de C11 usa un repositorio privado `ensayo-eeg` (datos sintéticos). Por hacer: revisión
+en Safari, capturas reales, C11·5, C11·7–8, C10·3–4. Rafael pidió parar aquí.
 
 **Edición anterior:**
 **Edición 0.3.0 · 25/11/2026** («Actualiza ClaudeDo», procedimiento en [ACTUALIZAR.md](ACTUALIZAR.md)):

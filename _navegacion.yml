@@ -43,6 +43,24 @@ website:
               href: c4-claude-code/s2-plan.qmd
             - text: "Contrastar un plan"
               href: c1-claude-web/s5-contrastar.qmd
+        - text: "Plan de la semana 2"
+          href: aprender/semana-2.qmd
+        - section: "Semana 2 · Escritorio, nube y Proyectos"
+          contents:
+            - text: "Claude Code en el escritorio"
+              href: c10-nube/s1-escritorio.qmd
+            - text: "Local, nube y remoto"
+              href: c10-nube/s2-donde.qmd
+            - text: "Crear un proyecto"
+              href: c11-proyectos/s1-crear.qmd
+            - text: "Coordinador e hilos"
+              href: c11-proyectos/s2-hilos.qmd
+            - text: "Planificar antes de lanzar"
+              href: c11-proyectos/s3-planificar.qmd
+            - text: "Fases y encargos"
+              href: c11-proyectos/s4-fases.qmd
+            - text: "Supervisar resultados"
+              href: c11-proyectos/s6-supervisar.qmd
         - section: "Catálogo y consulta"
           contents:
             - section: "I · Comprender la IA"

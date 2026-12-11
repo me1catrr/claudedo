@@ -17,18 +17,18 @@ window.ACADEMIA = { sitio: "claudedo", catalogo: { bloques: [
   ] },
   { numero: "II", titulo: "Trabajar con Claude", descripcion: "Dirigir a Claude Code: dónde se ejecuta, proyectos con hilos, planes, permisos y verificación.", href: "aprender/trabajar-con-claude.html", unidades: [
     { id: "C10", titulo: "Escritorio, nube y móvil", sesiones: [
-      { id: "C10·1", titulo: "Primera sesión de Claude Code en el escritorio", competencia: "c10-1", minutos: 30 },
-      { id: "C10·2", titulo: "Local, nube y remoto: dónde se ejecuta cada sesión", competencia: "c10-2", minutos: 30 },
+      { id: "C10·1", titulo: "Primera sesión de Claude Code en el escritorio", competencia: "c10-1", minutos: 30, resumen: "Abre el ensayo en la pestaña Code y revisa un cambio en la vista de diferencias.", href: "c10-nube/s1-escritorio.html" },
+      { id: "C10·2", titulo: "Local, nube y remoto: dónde se ejecuta cada sesión", competencia: "c10-2", minutos: 30, resumen: "Elige dónde se ejecuta cada sesión según los datos, las herramientas y el tiempo.", href: "c10-nube/s2-donde.html" },
       { id: "C10·3", titulo: "Qué llega a una sesión en la nube", competencia: "c10-3", minutos: 30 },
       { id: "C10·4", titulo: "Remote Control y el móvil", competencia: "c10-4", minutos: 30 },
     ] },
     { id: "C11", titulo: "Proyectos (beta)", sesiones: [
-      { id: "C11·1", titulo: "Crear y configurar un proyecto", competencia: "c11-1", minutos: 30 },
-      { id: "C11·2", titulo: "Coordinador e hilos", competencia: "c11-2", minutos: 30 },
-      { id: "C11·3", titulo: "Planificar antes de lanzar", competencia: "c11-3", minutos: 30 },
-      { id: "C11·4", titulo: "Fases y encargos: una convención tuya", competencia: "c11-4", minutos: 30 },
+      { id: "C11·1", titulo: "Crear y configurar un proyecto", competencia: "c11-1", minutos: 30, resumen: "Sube el ensayo a un repositorio privado, crea su proyecto y escribe sus instrucciones.", href: "c11-proyectos/s1-crear.html" },
+      { id: "C11·2", titulo: "Coordinador e hilos", competencia: "c11-2", minutos: 30, resumen: "Envía una tarea, sigue el hilo que abre y dirígelo desde su propio cuadro.", href: "c11-proyectos/s2-hilos.html" },
+      { id: "C11·3", titulo: "Planificar antes de lanzar", competencia: "c11-3", minutos: 30, resumen: "Pide una propuesta de hilos, revisa dependencias y lanza solo lo que tiene sentido.", href: "c11-proyectos/s3-planificar.html" },
+      { id: "C11·4", titulo: "Fases y encargos: una convención tuya", competencia: "c11-4", minutos: 30, resumen: "Ordena el trabajo en fases y encargos con criterio de hecho.", href: "c11-proyectos/s4-fases.html" },
       { id: "C11·5", titulo: "Contexto, instrucciones y memoria", competencia: "c11-5", minutos: 30 },
-      { id: "C11·6", titulo: "Supervisar cambios y resultados", competencia: "c11-6", minutos: 30 },
+      { id: "C11·6", titulo: "Supervisar cambios y resultados", competencia: "c11-6", minutos: 30, resumen: "Revisa el pull request de un hilo contra su encargo y decide tú la fusión.", href: "c11-proyectos/s6-supervisar.html" },
       { id: "C11·7", titulo: "Continuidad entre ordenadores", competencia: "c11-7", minutos: 30 },
       { id: "C11·8", titulo: "Cerrar fases y limpiar", competencia: "c11-8", minutos: 30 },
     ] },
@@ -82,6 +82,7 @@ window.ACADEMIA = { sitio: "claudedo", catalogo: { bloques: [
 ] },
   semanas: [
     { numero: 1, titulo: "Empezar con Claude", href: "aprender/semana-1.html", sesiones: ["C0·2", "C1·1", "C1·2", "C1·4", "C4·1", "C4·2", "C1·5"] },
+    { numero: 2, titulo: "Escritorio, nube y Proyectos", href: "aprender/semana-2.html", sesiones: ["C10·1", "C10·2", "C11·1", "C11·2", "C11·3", "C11·4", "C11·6"] },
   ],
   itinerario: ["C0·2", "C1·1", "C1·2", "C1·4", "C4·1", "C4·2", "C1·5", "C10·1", "C10·2", "C11·1", "C11·2", "C11·3", "C11·4", "C11·6", "C4·3", "C4·4", "C4·5", "C4·6", "C4·8", "C7·1", "C7·4", "C7·5", "C7·6", "C8·1"]
 };

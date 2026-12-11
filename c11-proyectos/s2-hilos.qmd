@@ -1,0 +1,108 @@
+---
+title: "Coordinador e hilos"
+subtitle: "Envía una tarea pequeña al proyecto, sigue el hilo que abre y aprende a dirigirlo."
+sesion: "C11·2"
+duracion: 30
+ruta: "Trabajar con Claude / Proyectos (beta) / Hilos"
+competencia: "Distinguir qué hace el coordinador y qué hace un hilo, y dirigir un hilo desde su propio cuadro de mensaje."
+competencia-id: c11-2
+requiere: "Crear y configurar un proyecto (C11·1)"
+evidencia: "Ejecutado"
+necesitas:
+  - "El proyecto «Ensayo EEG»"
+  - "claude.ai/code o la aplicación de Claude"
+toc: false
+---
+
+## Comprender {.etapa minutos="6"}
+
+En un proyecto escribes casi siempre al **coordinador**. Él decide qué hacer con cada mensaje: una
+pregunta rápida la contesta él; un trabajo nuevo lo convierte en un **hilo**; varias tareas sin
+relación, en varios hilos.
+
+::: {.concepto titulo="Quién ve qué"}
+- El **coordinador** ve lo que los hilos le **informan**, no cada paso que dan.
+- Cada **hilo** tiene su propio contexto, trabaja en su rama y avisa al terminar.
+- Un mensaje en el **cuadro del hilo** le llega directamente. Uno en la conversación del proyecto le
+  llega solo si el coordinador lo relaciona con ese hilo.
+- Si un hilo espera tu aprobación, se la das **dentro del hilo**: decir «adelante» al coordinador no
+  lo desbloquea.
+
+Fuente: [Projects · Work in a project](https://code.claude.com/docs/en/claude-projects.md#work-in-a-project),
+consultado el 11/12/2026.
+:::
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo (no es una sesión real)"}
+Escribes al coordinador: «¿Cuántas funciones tiene `Filtrado.jl`? Y añade una prueba para una señal
+vacía». Responde la primera parte en la conversación y abre un hilo para la segunda.
+
+Al rato, el panel *Overview* muestra el hilo en **Waiting on you**: pide permiso para ejecutar Julia.
+Lo abres, apruebas allí y pasa a **Working**.
+:::
+
+## Practicar {.etapa minutos="14"}
+
+**1. Envía una tarea mixta (3 min).** En la conversación del proyecto «Ensayo EEG»:
+
+::: {.prompt destino="Coordinador del proyecto"}
+Dos cosas. Primero, dime en una frase qué hace `src/senal.jl`. Segundo, en un hilo, añade una prueba
+que compruebe que `media_movil` devuelve un vector de la misma longitud que la entrada. Abre un pull
+request en borrador.
+:::
+
+**2. Observa el reparto (4 min).** Identifica qué contestó el coordinador y qué hilo abrió. Abre el
+panel *Overview* (botón lateral, arriba a la derecha) y localiza el hilo en su grupo.
+
+**3. Dirige el hilo (7 min).** Ábrelo y, desde **su** cuadro de mensaje, pide un ajuste:
+
+::: {.prompt destino="El hilo"}
+Usa una señal sintética de 50 muestras y una ventana de 5. Pon un comentario de una línea que diga
+qué comprueba la prueba.
+:::
+
+Si te pide permiso para algo, respóndele ahí.
+
+## Verificar {.etapa minutos="3"}
+
+- [ ] El coordinador contestó la pregunta sin abrir un hilo para ella.
+- [ ] El hilo trabaja en su **propia rama**, no en `main` (lo dice en su informe y en el pull request).
+- [ ] El ajuste que pediste en el hilo aparece en el cambio.
+- [ ] En *Overview*, el hilo está en **Ready for review** o **Idle**, no en *Waiting on you*.
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.claves}
+- Al coordinador le hablas del **qué**; a un hilo, del **cómo** de su tarea.
+- Las aprobaciones se dan **dentro del hilo**.
+- *Overview* te dice qué necesita tu atención sin abrir cada hilo.
+:::
+
+::: {.autoevaluacion}
+::: {.test data-correcta="1"}
+Un hilo está en *Waiting on you*. Escribes «adelante» al coordinador. ¿Qué pasa?
+
+1. El hilo sigue esperando.
+2. El hilo continúa en cuanto el coordinador lo lee.
+3. El coordinador cierra el hilo y abre otro nuevo.
+4. El hilo pasa a modo auto para no volver a preguntar.
+
+::: {.retro}
+La aprobación está dentro del hilo y solo se resuelve allí. El coordinador no responde por ti.
+:::
+:::
+
+::: {.test data-correcta="3"}
+¿Qué ve el coordinador del trabajo de un hilo?
+
+1. Cada orden que el hilo ejecuta, en tiempo real.
+2. Nada hasta que tú le copias el resultado.
+3. Lo que el hilo le informa.
+4. Solo el título del pull request, sin su contenido.
+
+::: {.retro}
+El coordinador sigue los hilos por lo que estos le cuentan. Para ver los pasos, abre el hilo.
+:::
+:::
+:::
