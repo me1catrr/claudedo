@@ -6,6 +6,8 @@ duracion: 30
 ruta: "Trabajar con Claude / Claude Code / Planificación"
 competencia: "Ser capaz de revisar, corregir y aprobar un plan de trabajo de Claude Code."
 competencia-id: c4-plan
+requiere: "Explorar un proyecto (C4·1)"
+evidencia: "Documentado"
 toc: true
 ---
 
@@ -88,7 +90,10 @@ Trabajas sobre un repositorio de ensayo con una función Julia de filtrado de EE
 claude --permission-mode plan
 ```
 
-[El aviso de la parte inferior indica el modo plan.]{.esperado}
+::: {.que-hace}
+Abre Claude Code en esa carpeta y en modo plan: puede leer y proponer, pero no editar ni
+ejecutar órdenes que cambien algo. El aviso de la parte inferior indica el modo.
+:::
 :::
 
 Pide, con tus palabras:
@@ -129,6 +134,10 @@ repositorio.
 ```zsh
 git rev-parse HEAD > /tmp/inicio.txt
 ```
+
+::: {.que-hace}
+Guarda el identificador del commit actual en un fichero temporal para compararlo al final.
+:::
 :::
 
 ::: {.warp titulo="② Después: mismo commit y nada modificado" carpeta="~/Proyectos/ensayo-eeg" provisional="true"}
@@ -136,7 +145,16 @@ git rev-parse HEAD > /tmp/inicio.txt
 git rev-parse HEAD | diff - /tmp/inicio.txt && git status --short
 ```
 
-[Ninguna salida.]{.esperado}
+::: {.que-hace}
+`diff` compara el commit actual con el apuntado; si coinciden, `git status --short` lista los
+ficheros modificados o nuevos.
+:::
+:::
+
+::: {.salida}
+```
+(ninguna salida: mismo commit y nada modificado ni nuevo)
+```
 :::
 
 ::: {.verificacion titulo="Efectos fuera del repositorio"}

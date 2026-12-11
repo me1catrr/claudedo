@@ -99,9 +99,22 @@ function Pandoc(doc)
   local sesion = texto(m.sesion)
   if not sesion then return doc end
 
-  local etapas = {}
+  local ICONOS = { comprender = "bi-book", observar = "bi-eye", practicar = "bi-tools",
+    verificar = "bi-check2-circle", consolidar = "bi-journal-check" }
+  local total = 0
   for _, b in ipairs(doc.blocks) do
+    if b.t == "Header" and b.level == 2 and b.classes:includes("etapa") then total = total + 1 end
+  end
+  local etapas = {}
+  local nuevos = pandoc.Blocks({})
+  for _, b in ipairs(doc.blocks) do
+    nuevos:insert(b)
     if b.t == "Header" and b.level == 2 and b.classes:includes("etapa") then
+      local tipo = pandoc.utils.stringify(b.content):lower()
+      b.attributes["etapa-tipo"] = tipo
+      -- «Paso n de N» con icono; el CSS lo coloca encima del título (order: -1).
+      nuevos:insert(pandoc.RawBlock("html", '<p class="etapa-paso"><span class="etapa-icono" aria-hidden="true"><i class="bi '
+        .. (ICONOS[tipo] or "bi-circle") .. '"></i></span>Paso ' .. (#etapas + 1) .. ' de ' .. total .. '</p>'))
       table.insert(etapas, {
         id = b.identifier,
         nombre = pandoc.utils.stringify(b.content),
@@ -114,6 +127,7 @@ function Pandoc(doc)
       end
     end
   end
+  doc.blocks = nuevos
 
   local h = {}
   table.insert(h, '<header class="sesion-cabecera">')
@@ -127,6 +141,10 @@ function Pandoc(doc)
   if m.subtitle then
     table.insert(h, '<p class="sesion-entradilla">' .. esc(texto(m.subtitle)) .. '</p>')
   end
+  local chips = {}
+  if m.requiere then table.insert(chips, '<li>Requiere: ' .. esc(texto(m.requiere)) .. '</li>') end
+  if m.evidencia then table.insert(chips, '<li class="evidencia">' .. esc(texto(m.evidencia)) .. '</li>') end
+  if #chips > 0 then table.insert(h, '<ul class="sesion-chips">' .. table.concat(chips) .. '</ul>') end
   if m.competencia then
     table.insert(h, '<div class="sesion-competencia"><p class="eyebrow">Competencia que vas a adquirir</p><p>'
       .. esc(texto(m.competencia)) .. '</p></div>')
@@ -154,6 +172,7 @@ function Pandoc(doc)
       .. '<p>Marca hasta dónde has llegado. Se guarda solo en este navegador.</p>'
       .. '<div class="estado-selector" role="radiogroup" aria-label="Estado de la competencia"></div>'
       .. '<label class="repasar"><input type="checkbox" data-repasar> Pendiente de repasar</label>'
+      .. '<label class="notas">Dudas o pendientes<textarea data-notas placeholder="Lo que quieras repasar otro día"></textarea></label>'
       .. '<p class="estado-aviso" aria-live="polite"></p>'
       .. '</section>'))
   end

@@ -1,9 +1,11 @@
 /*-- scss:defaults --*/
 // Academia · capa común de ClaudeDo, ToolsDo y JuliaDo (prototipo 0.1.0).
-// Tema claro. El color de marca de cada sitio llega por CSS (--marca…), no por SCSS,
+// Tema claro. Tipografía del sistema (SF Pro en el Mac), como ToolsDo: sin fuentes
+// externas ni descargas, y la mejor nitidez en Safari. El color de marca de cada sitio llega por CSS (--marca…), no por SCSS,
 // para que cada sitio lo declare sin tocar la extensión.
-$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !default;
-$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !default;
+$web-font-path: false !default;
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-family-monospace: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace !default;
 $font-size-root: 17px !default;
 $line-height-base: 1.65 !default;
 $headings-font-weight: 650 !default;

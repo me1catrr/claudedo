@@ -184,6 +184,15 @@
       });
       grupo.appendChild(b);
     });
+    const notas = sec.querySelector("[data-notas]");
+    if (notas) {
+      notas.value = (leer().competencias[comp] || {}).notas || "";
+      notas.addEventListener("change", () => {
+        const p = leer();
+        p.competencias[comp] = { ...(p.competencias[comp] || {}), notas: notas.value.trim() };
+        guardar(p); aviso.textContent = "Notas guardadas.";
+      });
+    }
     rep.addEventListener("change", () => {
       const p = leer();
       p.competencias[comp] = { ...(p.competencias[comp] || {}), repasar: rep.checked, fecha: hoyISO() };
