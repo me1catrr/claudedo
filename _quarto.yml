@@ -7,8 +7,8 @@ project:
     - "*"
     - "!docs/**"
     - "!descargas/**"
-    # Prototipo del rediseño 0.4.0: proyecto Quarto aparte (cd prototipo && quarto preview).
-    - "!prototipo/**"
+    # Repositorio de ensayo de las prácticas (código Julia, no páginas).
+    - "!laboratorio/ensayo-eeg/**"
   resources:
     - "!docs/**"
     - descargas/*.txt
@@ -45,18 +45,17 @@ website:
     logo-alt: "ClaudeDo"
 
 format:
-  html:
-    # marca.scss: variables del tema (color principal, barra superior, callouts).
-    # styles.css: tokens CSS y componentes; se carga después del tema.
-    theme:
-      - cosmo
-      - marca.scss
-    css: styles.css
-    grid:
-      sidebar-width: 270px
-      body-width: 880px
-      margin-width: 270px
-      gutter-width: 1.5rem
+  # Capa común «academia» (_extensions/academia, compartible con ToolsDo y JuliaDo):
+  # tema claro/oscuro, tipografía del sistema, rejilla, sesiones en cinco pasos, cajas,
+  # caja de terminal .orden, consulta externa y progreso en el navegador.
+  # styles.css: componentes de las páginas de consulta (ejercicios, teoremas, índices…).
+  # recursos/academia/claudedo.css: solo la marca (violeta). catalogo.html: sesiones,
+  # semanas e itinerario, generado desde temario.yml por scripts/generar_estructura.jl.
+  academia-html:
+    css:
+      - styles.css
+      - recursos/academia/claudedo.css
+    include-in-header: recursos/academia/catalogo.html
     toc: true
     code-copy: true
     # Corrige el enlace activo de la barra superior (véase el propio fichero).

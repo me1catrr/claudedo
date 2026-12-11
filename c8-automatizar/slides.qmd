@@ -1,6 +1,6 @@
 ---
 title: "Automatización, agentes y entornos avanzados"
-subtitle: "C8 · Área Avanzado"
+subtitle: "C8 · Bloque IV · Personalización y agentes"
 format:
   revealjs:
     slide-number: true

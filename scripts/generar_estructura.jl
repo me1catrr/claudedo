@@ -6,10 +6,11 @@
 #   julia --project=. scripts/generar_estructura.jl [--dry-run | --comprobar]
 #
 # Crea carpetas, index.qmd y slides.qmd de cada unidad, los index.qmd de vía
-# y de nivel (J), recursos/bibliografia.bib y _navegacion.yml.
+# y de nivel (J), recursos/bibliografia.bib, _navegacion.yml y el catálogo de
+# sesiones recursos/academia/catalogo.html (window.ACADEMIA, para la capa academia).
 #
 # Es idempotente: nunca sobrescribe un fichero .qmd o .bib existente. Solo
-# _navegacion.yml se regenera siempre, porque deriva por completo del temario,
+# _navegacion.yml y el catálogo se regeneran siempre, porque derivan del temario,
 # y las tablas de unidades de los índices, que se reescriben entre los marcadores
 # <!-- INDICE:id:inicio --> y <!-- INDICE:id:fin --> (id de la vía o del nivel).
 # No escribe contenido didáctico: solo cabeceras, secciones vacías y listados.
@@ -51,6 +52,12 @@ ancla(id) = lowercase(replace(id, "." => "-"))
 # Orden por todos los números de la clave tras la unidad: M2.1 < M2.1.1 < M2.1.2 < M2.2.
 orden_tema(k) = parse.(Int, split(k, '.')[2:end])
 etiqueta(e) = "$(e["id"]) · $(e["titulo"])"
+# Sesión i de la unidad C4 → «C4·2»; su clave de progreso, «c4-2».
+id_sesion(u, i) = "$(u["id"])·$i"
+competencia(u, i, s) = string(get(s, "competencia", lowercase("$(u["id"])-$i")))
+tiene_pagina(u) = get(u, "pagina", true) != false
+# Claves del temario fuera de `vias` (semanas, itinerario), para validar y generar el catálogo.
+const TEMARIO_EXTRA = Dict{String,Any}()
 
 function ruta_relativa(desde_dir, hacia_fichero)
     r = relpath(joinpath(RAIZ, hacia_fichero), joinpath(RAIZ, desde_dir))
@@ -72,6 +79,9 @@ id_barra(v) = en_raiz(v) ? lowercase(v["id"]) : v["carpeta"]
 
 function cargar_temario()
     d = YAML.load_file(joinpath(RAIZ, "temario.yml"); dicttype = Dict{String,Any})
+    for k in ("semanas", "itinerario")
+        haskey(d, k) && (TEMARIO_EXTRA[k] = d[k])
+    end
     vias = Dict{String,Any}[]
     niveles = Dict{String,Any}[]
     unidades = Dict{String,Any}[]
@@ -95,13 +105,16 @@ function cargar_temario()
                 end
             end
         else
-            # Área de cada unidad (bloque `areas`), para el subtítulo «C4 · Área Aplicado».
-            area_de = Dict(string(id) => string(a["titulo"])
-                           for a in get(v, "areas", []) for id in a["unidades"])
+            # Bloque de cada unidad (0.4.0), para el subtítulo «C4 · Bloque II · Trabajar con Claude».
+            bloque_de = Dict(string(id) => b for b in get(v, "bloques", []) for id in b["unidades"])
             for u in v["unidades"]
                 u = Dict{String,Any}(u)
                 u["via"] = v["id"]
-                haskey(area_de, string(u["id"])) && (u["area_titulo"] = area_de[string(u["id"])])
+                if haskey(bloque_de, string(u["id"]))
+                    b = bloque_de[string(u["id"])]
+                    u["bloque_titulo"] = get(b, "transicion", false) == true ? string(b["titulo"]) :
+                                         "Bloque $(b["id"]) · $(b["titulo"])"
+                end
                 u["dir"] = get(u, "en_portada", false) == true ? v["carpeta"] :
                            unir(v["carpeta"], u["slug"])
                 push!(unidades, u)
@@ -142,20 +155,32 @@ function validar(vias, niveles, unidades)
             ok || push!(errores, "$(u["id"]): `duracion` debe ser {lectura: min, practica: min} con enteros positivos")
         end
     end
-    # Si una vía declara áreas, cada una de sus unidades está en exactamente un área.
+    # Si una vía declara bloques, cada una de sus unidades está en exactamente un bloque.
     for v in vias
-        haskey(v, "areas") || continue
-        en_areas = [string(id) for a in v["areas"] for id in a["unidades"]]
+        haskey(v, "bloques") || continue
+        en_bloques = [string(id) for b in v["bloques"] for id in b["unidades"]]
         propias = [u["id"] for u in unidades if u["via"] == v["id"]]
-        for id in unique(filter(x -> count(==(x), en_areas) > 1, en_areas))
-            push!(errores, "$id aparece en varias áreas de la vía $(v["id"])")
+        for id in unique(filter(x -> count(==(x), en_bloques) > 1, en_bloques))
+            push!(errores, "$id aparece en varios bloques de la vía $(v["id"])")
         end
-        for id in setdiff(propias, en_areas)
-            push!(errores, "$id no está en ningún área de la vía $(v["id"])")
+        for id in setdiff(propias, en_bloques)
+            push!(errores, "$id no está en ningún bloque de la vía $(v["id"])")
         end
-        for id in setdiff(en_areas, propias)
-            push!(errores, "el área de la vía $(v["id"]) cita «$id», que no es unidad de esa vía")
+        for id in setdiff(en_bloques, propias)
+            push!(errores, "un bloque de la vía $(v["id"]) cita «$id», que no es unidad de esa vía")
         end
+    end
+    # Sesiones: la página declarada existe; las semanas y el itinerario citan sesiones del catálogo.
+    ids_sesion = Set{String}()
+    for u in unidades, (i, s) in enumerate(get(u, "sesiones", []))
+        push!(ids_sesion, id_sesion(u, i))
+        if haskey(s, "pagina") && !isfile(joinpath(RAIZ, u["dir"], string(s["pagina"]) * ".qmd"))
+            push!(errores, "$(id_sesion(u, i)): no existe $(u["dir"])/$(s["pagina"]).qmd")
+        end
+    end
+    for id in Iterators.flatten((get(TEMARIO_EXTRA, "itinerario", []),
+                                 (x for w in get(TEMARIO_EXTRA, "semanas", []) for x in w["sesiones"])))
+        string(id) in ids_sesion || push!(errores, "«$id» (semanas o itinerario) no es una sesión del catálogo")
     end
     isempty(errores) || error("temario.yml no es válido:\n  - " * join(errores, "\n  - "))
     return indice
@@ -191,7 +216,7 @@ function subtitulo(u)
     haskey(u, "sesion") && push!(partes, "Sesión " * u["sesion"])
     haskey(u, "practica") && push!(partes, "Práctica " * u["practica"])
     haskey(u, "nivel") && push!(partes, "Nivel $(u["nivel"]) · $(u["nivel_titulo"])")
-    haskey(u, "area_titulo") && push!(partes, "Área " * u["area_titulo"])
+    haskey(u, "bloque_titulo") && push!(partes, u["bloque_titulo"])
     length(partes) == 1 && push!(partes, "Vía " * u["via"])
     return join(partes, " · ")
 end
@@ -225,7 +250,7 @@ function cabecera_unidad(u)
     end
     if docente
         println(io, "format:")
-        println(io, "  html:")
+        println(io, "  academia-html:")
         println(io, "    other-links:")
         println(io, "      - text: Diapositivas")
         println(io, "        href: slides.qmd")
@@ -239,6 +264,7 @@ function prerrequisitos(u, indice)
     isempty(ids) && return "Ninguno declarado en `temario.yml`."
     enlaces = map(ids) do id
         e = indice[id]
+        tiene_pagina(e) || return etiqueta(e)
         destino = ruta_relativa(u["dir"], e["ruta"])
         "[$(etiqueta(e))]($destino)"
     end
@@ -312,6 +338,7 @@ cuerpo_r(u) = ""
 
 function generar_unidades(unidades, indice)
     for u in unidades
+        tiene_pagina(u) || continue   # C10, C11: solo catálogo de sesiones
         if u["via"] in VIAS_DOCENTES
             texto = cabecera_unidad(u) * "\n" * cuerpo_unidad(u, indice)
             escribir_si_no_existe(u["ruta"], texto, "index.qmd de unidad")
@@ -416,7 +443,7 @@ function generar_vias(vias, niveles, unidades)
                 push!(tablas, (n["id"], t))
             end
         else
-            us = filter(u -> u["via"] == v["id"], unidades)
+            us = filter(u -> u["via"] == v["id"] && tiene_pagina(u), unidades)
             t = tabla_unidades(v["carpeta"], us, v["id"], v["id"])
             println(io, t)
             push!(tablas, (v["id"], t))
@@ -452,22 +479,7 @@ function navegacion(d, vias, niveles, unidades)
     println(io, "website:")
     println(io, "  navbar:")
     println(io, "    left:")
-    println(io, "      - text: Inicio")
-    println(io, "        href: index.qmd")
-    for v in vias
-        if en_raiz(v)
-            # La vía es la portada: se enlazan sus niveles.
-            for n in niveles
-                n["via"] == v["id"] || continue
-                println(io, "      - text: ", yq(etiqueta(n)))
-                println(io, "        href: ", n["ruta"])
-            end
-            continue
-        end
-        println(io, "      - text: ", yq(get(ETIQUETA_NAVBAR, v["id"], v["titulo"])))
-        println(io, "        href: ", v["ruta"])
-    end
-    # Enlaces extra de la barra superior (curso.menu), p. ej. una página de consulta.
+    # Barra común de las tres webs (curso.menu): Inicio · Aprender · Laboratorio · Mi aprendizaje · Actualidad.
     for m in get(d["curso"], "menu", [])
         println(io, "      - text: ", yq(m["texto"]))
         println(io, "        href: ", m["href"])
@@ -479,48 +491,103 @@ function navegacion(d, vias, niveles, unidades)
     println(io, "        href: ", d["curso"]["repositorio"])
     println(io, "        aria-label: GitHub")
     println(io, "  sidebar:")
+    porid = Dict(u["id"] => u for u in unidades)
     for v in vias
         println(io, "    - id: ", id_barra(v))
-        println(io, "      title: ", yq("$(v["id"]) · $(v["titulo"])"))
+        println(io, "      title: \"Aprender\"")
         println(io, "      style: docked")
-        println(io, "      collapse-level: 1")
+        println(io, "      collapse-level: 2")
         println(io, "      contents:")
-        if !any(u -> u["via"] == v["id"] && get(u, "en_portada", false) == true, unidades)
-            println(io, "        - text: Vista general")
-            println(io, "          href: ", v["ruta"])
+        # 1. Semanas: el plan y sus sesiones en orden (títulos cortos, sin identificadores).
+        for w in get(d, "semanas", [])
+            println(io, "        - text: ", yq("Plan de la semana $(w["numero"])"))
+            println(io, "          href: ", w["pagina"])
+            println(io, "        - section: ", yq("Semana $(w["numero"]) · $(w["titulo"])"))
+            println(io, "          contents:")
+            for sid in w["sesiones"]
+                uid, i = split(string(sid), "·")
+                u = porid[uid]; s = u["sesiones"][parse(Int, i)]
+                haskey(s, "pagina") || continue
+                println(io, "            - text: ", yq(get(s, "corto", s["titulo"])))
+                println(io, "              href: ", unir(u["dir"], string(s["pagina"]) * ".qmd"))
+            end
         end
-        if haskey(v, "niveles")
-            for n in niveles
-                n["via"] == v["id"] || continue
-                println(io, "        - section: ", yq(etiqueta(n)))
-                println(io, "          href: ", n["ruta"])
-                println(io, "          contents:")
-                for u in unidades
-                    get(u, "nivel", "") == n["id"] || continue
-                    println(io, "            - text: ", yq(etiqueta(u)))
-                    println(io, "              href: ", u["ruta"])
+        # 2. Catálogo por bloques: la página de itinerario (si la hay) y las unidades de consulta.
+        if haskey(v, "bloques")
+            println(io, "        - section: \"Catálogo y consulta\"")
+            println(io, "          contents:")
+            for b in v["bloques"]
+                us = [porid[string(id)] for id in b["unidades"] if tiene_pagina(porid[string(id)])]
+                tiene_it = haskey(b, "itinerario")
+                (isempty(us) && !tiene_it) && continue
+                rotulo = get(b, "transicion", false) == true ? string(b["titulo"]) : "$(b["id"]) · $(b["titulo"])"
+                println(io, "            - section: ", yq(rotulo))
+                println(io, "              contents:")
+                tiene_it && (println(io, "                - text: \"Itinerario del bloque\""); println(io, "                  href: ", b["itinerario"]))
+                for u in us
+                    println(io, "                - text: ", yq(etiqueta(u)))
+                    println(io, "                  href: ", u["ruta"])
                 end
             end
-        elseif haskey(v, "areas")
-            # Áreas: agrupan unidades en la barra lateral sin cambiar sus carpetas.
-            for a in v["areas"]
-                println(io, "        - section: ", yq(a["titulo"]))
-                println(io, "          contents:")
-                for id in string.(a["unidades"])
-                    u = only(filter(x -> x["id"] == id, unidades))
-                    println(io, "            - text: ", yq(etiqueta(u)))
-                    println(io, "              href: ", u["ruta"])
-                end
-            end
-        else
-            for u in unidades
-                u["via"] == v["id"] || continue
-                println(io, "        - text: ", yq(etiqueta(u)))
-                println(io, "          href: ", u["ruta"])
-            end
+        end
+        # 3. Consulta: hoja de consulta e historial de versiones.
+        for m in get(d["curso"], "consulta", [])
+            println(io, "        - text: ", yq(m["texto"]))
+            println(io, "          href: ", m["href"])
         end
     end
     return String(take!(io))
+end
+
+# ---------------------------------------------------------------------------
+# Catálogo de sesiones para la capa academia (window.ACADEMIA)
+# ---------------------------------------------------------------------------
+
+js(s) = "\"" * replace(string(s), "\\" => "\\\\", "\"" => "\\\"", "</" => "<\\/") * "\""
+
+function catalogo(d, vias, unidades)
+    porid = Dict(u["id"] => u for u in unidades)
+    io = IOBuffer()
+    println(io, "<script>")
+    println(io, "/* GENERADO por scripts/generar_estructura.jl a partir de temario.yml. No editar a mano. */")
+    println(io, "window.ACADEMIA = { sitio: \"claudedo\", catalogo: { bloques: [")
+    for v in vias, b in get(v, "bloques", [])
+        get(b, "transicion", false) == true && continue
+        print(io, "  { numero: ", js(b["id"]), ", titulo: ", js(b["titulo"]), ", descripcion: ", js(get(b, "descripcion", "")))
+        println(io, ", href: ", haskey(b, "itinerario") ? js(replace(b["itinerario"], r"\.qmd$" => ".html")) : "null", ", unidades: [")
+        for id in b["unidades"]
+            u = porid[string(id)]
+            println(io, "    { id: ", js(u["id"]), ", titulo: ", js(get(u, "titulo_corto", u["titulo"])), ", sesiones: [")
+            for (i, s) in enumerate(get(u, "sesiones", []))
+                campos = ["id: " * js(id_sesion(u, i)), "titulo: " * js(s["titulo"]),
+                          "competencia: " * js(competencia(u, i, s)), "minutos: " * string(get(s, "minutos", 30))]
+                haskey(s, "resumen") && push!(campos, "resumen: " * js(s["resumen"]))
+                get(s, "opcional", false) == true && push!(campos, "opcional: true")
+                haskey(s, "pagina") && push!(campos, "href: " * js(unir(u["dir"], string(s["pagina"]) * ".html")))
+                println(io, "      { ", join(campos, ", "), " },")
+            end
+            println(io, "    ] },")
+        end
+        println(io, "  ] },")
+    end
+    println(io, "] },")
+    println(io, "  semanas: [")
+    for w in get(d, "semanas", [])
+        println(io, "    { numero: ", w["numero"], ", titulo: ", js(w["titulo"]), ", href: ",
+                js(replace(w["pagina"], r"\.qmd$" => ".html")), ", sesiones: [", join(js.(w["sesiones"]), ", "), "] },")
+    end
+    println(io, "  ],")
+    println(io, "  itinerario: [", join(js.(get(d, "itinerario", [])), ", "), "]")
+    println(io, "};")
+    println(io, "</script>")
+    return String(take!(io))
+end
+
+function escribir_catalogo(texto)
+    destino = joinpath(RAIZ, "recursos", "academia", "catalogo.html")
+    estado = !isfile(destino) ? "creado" : read(destino, String) == texto ? "sin cambios" : "actualizado"
+    DRY || (mkpath(dirname(destino)); write(destino, texto))
+    return estado
 end
 
 function escribir_navegacion(texto)
@@ -572,7 +639,7 @@ function comprobar(unidades)
     discrepancias = 0
     con_discrepancias = 0
     ausentes = String[]
-    for u in unidades
+    for u in filter(tiene_pagina, unidades)
         destino = joinpath(RAIZ, u["ruta"])
         if !isfile(destino)
             push!(ausentes, u["id"])
@@ -597,8 +664,9 @@ function comprobar(unidades)
         discrepancias += propias
         con_discrepancias += propias > 0
     end
-    println("$(length(unidades)) unidades: ",
-            "$(length(unidades) - length(ausentes) - con_discrepancias) correctas, ",
+    n = count(tiene_pagina, unidades)
+    println("$n unidades con página: ",
+            "$(n - length(ausentes) - con_discrepancias) correctas, ",
             "$con_discrepancias con discrepancias ($discrepancias en total), ",
             "$(length(ausentes)) ficheros ausentes.")
     isempty(ausentes) || println("Ausentes: ", join(ausentes, ", "))
@@ -627,6 +695,7 @@ function main()
     generar_vias(vias, niveles, unidades)
     escribir_si_no_existe(joinpath("recursos", "bibliografia.bib"), "", "bibliografia.bib")
     estado_nav = escribir_navegacion(navegacion(d, vias, niveles, unidades))
+    estado_cat = escribir_catalogo(catalogo(d, vias, unidades))
 
     println(DRY ? "== Simulación (--dry-run): no se ha escrito nada ==" : "== Estructura generada ==")
     categorias = sort!(collect(union(keys(CREADOS), keys(OMITIDOS))))
@@ -635,6 +704,7 @@ function main()
                 "   omitidos (ya existían): ", lpad(length(get(OMITIDOS, c, String[])), 3))
     end
     println(rpad("_navegacion.yml", 28), estado_nav)
+    println(rpad("catálogo de sesiones", 28), estado_cat)
     for (estado, etiqueta_estado) in ((:actualizado, "Tablas de índice actualizadas"),
                                       (:sin_cambios, "Tablas de índice sin cambios"),
                                       (:sin_marcadores, "Índices sin marcadores"))

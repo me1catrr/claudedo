@@ -1,6 +1,6 @@
 ---
 title: "Fluidez en IA, fundamentos e historia"
-subtitle: "C0 · Área Fundamental"
+subtitle: "C0 · Bloque I · Comprender la IA"
 format:
   revealjs:
     slide-number: true

@@ -1,6 +1,6 @@
 ---
 title: "Programación profesional asistida por IA"
-subtitle: "C5 · Área Aplicado"
+subtitle: "C5 · Bloque III · Programar e investigar"
 format:
   revealjs:
     slide-number: true

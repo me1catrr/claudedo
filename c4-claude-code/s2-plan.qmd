@@ -5,7 +5,7 @@ sesion: "C4·2"
 duracion: 30
 ruta: "Trabajar con Claude / Claude Code / Planificación"
 competencia: "Ser capaz de revisar, corregir y aprobar un plan de trabajo de Claude Code."
-competencia-id: c4-plan
+competencia-id: c4-2
 requiere: "Explorar un proyecto (C4·1)"
 evidencia: "Documentado"
 necesitas:

@@ -58,8 +58,11 @@ local function leer_temario()
   for _, via in ipairs(meta.vias or {}) do
     for _, u in ipairs(via.unidades or {}) do
       local id = txt(u.id)
+      -- Unidades solo de catálogo (`pagina: false`, como C10 y C11): sin página ni versión.
+      if txt(u.pagina) == "false" then goto siguiente end
       orden[#orden + 1] = id
       datos[id] = { titulo = txt(u.titulo), slug = txt(u.slug) }
+      ::siguiente::
     end
   end
   if #orden == 0 then falla("temario.yml no tiene unidades") end

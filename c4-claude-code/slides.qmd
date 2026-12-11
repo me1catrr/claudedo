@@ -1,6 +1,6 @@
 ---
 title: "Claude Code: fundamentos y trabajo cotidiano"
-subtitle: "C4 · Área Aplicado"
+subtitle: "C4 · Bloque II · Trabajar con Claude"
 format:
   revealjs:
     slide-number: true

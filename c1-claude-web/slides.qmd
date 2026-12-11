@@ -1,6 +1,6 @@
 ---
 title: "Claude y el ecosistema Anthropic"
-subtitle: "C1 · Área Fundamental"
+subtitle: "C1 · Bloque I · Comprender la IA"
 format:
   revealjs:
     slide-number: true

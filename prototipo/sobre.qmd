@@ -1,7 +1,0 @@
----
-title: "Sobre ClaudeDo"
-toc: false
----
-
-Aquí pasan lo que hoy ocupa la portada: qué es el repositorio, cómo se compila, las versiones
-comprobadas, los créditos y las licencias (contenido CC BY-SA 4.0, código MIT). Fuera del prototipo.

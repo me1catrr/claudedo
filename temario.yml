@@ -13,10 +13,20 @@
 #   - `perfil`: itinerarios en los que aparece: estudiante (de grado o
 #     máster), uco (PDI e investigación), planta (personal de planta).
 #   - `python: true`: la unidad lleva ejemplos paralelos en Python.
-#   - `areas`: agrupan las unidades en la barra lateral y en la portada sin
-#     cambiar sus carpetas. Un área nueva (por ejemplo, IA en ingeniería, en
-#     docencia o en investigación) se añade aquí con sus unidades; cada unidad
-#     está en exactamente un área (lo comprueba generar_estructura.jl).
+#   - `bloques` (0.4.0): agrupan las unidades en el catálogo sin cambiar sus
+#     carpetas (I–V y «en transición»). Cada unidad está en exactamente un
+#     bloque (lo comprueba generar_estructura.jl). `itinerario`: página del
+#     bloque, si la tiene.
+#   - `titulo_corto`: nombre de la unidad en el catálogo de sesiones.
+#   - `sesiones`: microsesiones de 30 minutos de la unidad (C4·2 = sesión 2 de
+#     C4). `pagina`: fichero de la sesión dentro de la carpeta de la unidad
+#     (sin él, la sesión está en el catálogo pero aún no escrita).
+#     `competencia`: clave del progreso en el navegador (por defecto «c4-2»).
+#     `corto`: título breve para la barra lateral.
+#   - `pagina: false` en una unidad: solo existe en el catálogo de sesiones;
+#     no se crea su página de consulta (unidades nuevas C10 y C11).
+#   - `semanas` e `itinerario` (al final): orden recomendado de las sesiones;
+#     fijan «Mi sesión de hoy» y la barra lateral.
 #   - La versión de cada unidad y su comprobación técnica están en
 #     _versiones.yml (indicador bajo el título, scripts/version_unidad.lua).
 #   - `carpeta: "."`: la vía ocupa la raíz del sitio.
@@ -28,11 +38,24 @@ curso:
   responsable: Rafael Castro Triguero
   repositorio: https://github.com/me1catrr/claudedo
   web: https://me1catrr.github.io/claudedo/
-  # Enlaces extra de la barra superior (a la izquierda).
+  version: "0.4.0"
+  # Barra superior, común a ClaudeDo, ToolsDo y JuliaDo (decisión del 11/12/2026).
   menu:
+    - texto: Inicio
+      href: index.qmd
+    - texto: Aprender
+      href: aprender/semana-1.qmd
+    - texto: Laboratorio
+      href: laboratorio.qmd
+    - texto: Mi aprendizaje
+      href: mi-aprendizaje.qmd
+    - texto: Actualidad
+      href: actualidad.qmd
+  # Páginas de consulta (barra lateral, sección «Consulta»).
+  consulta:
     - texto: Hoja de consulta
       href: hoja-consulta.qmd
-    - texto: Actualizaciones
+    - texto: Historial de versiones
       href: actualizaciones.qmd
 
 vias:
@@ -42,24 +65,47 @@ vias:
     titulo: Claude y Claude Code
     carpeta: "."
     descripcion: "Curso de IA aplicada al trabajo profesional, la programación y la investigación. Cada unidad indica la versión de Claude Code con la que se verificó."
-    areas:
-      - id: fundamental
-        titulo: Fundamental
-        descripcion: Entender la IA y usar Claude con criterio en el trabajo diario
+    bloques:
+      - id: I
+        titulo: Comprender la IA
+        descripcion: Qué hace un modelo, qué pasa con tus datos y qué herramienta usar en cada caso.
         unidades: [C0, C1]
-      - id: aplicado
-        titulo: Aplicado
-        descripcion: Terminal, Git, Claude Code, programación y análisis de datos
-        unidades: [C2, C3, C4, C5, C6]
-      - id: avanzado
-        titulo: Avanzado
-        descripcion: Personalizar, automatizar, integrar la API y proyectos integradores
-        unidades: [C7, C8, C9]
+      - id: II
+        titulo: Trabajar con Claude
+        descripcion: "Dirigir a Claude Code: dónde se ejecuta, proyectos con hilos, planes, permisos y verificación."
+        itinerario: aprender/trabajar-con-claude.qmd
+        unidades: [C10, C11, C4]
+      - id: III
+        titulo: Programar e investigar
+        descripcion: Código científico con oráculos y tolerancias, y documentación verificable.
+        unidades: [C5, C6]
+      - id: IV
+        titulo: Personalización y agentes
+        descripcion: Instrucciones, skills, hooks, MCP y varios agentes bajo control.
+        unidades: [C7, C8]
+      - id: V
+        titulo: Consulta profesional
+        descripcion: API y extensiones, solo como consulta.
+        unidades: [C9]
+      - id: T
+        titulo: En transición a ToolsDo
+        descripcion: Terminal y Git pasan a ToolsDo; sus páginas siguen aquí para no romper enlaces.
+        transicion: true
+        unidades: [C2, C3]
     unidades:
 
       - id: C0
         titulo: Fluidez en IA, fundamentos e historia
         slug: c0-fluidez
+        titulo_corto: "IA con criterio"
+        sesiones:
+          - titulo: "Qué hace un modelo: tokens, contexto, herramientas y memoria"
+          - titulo: "Tus datos: qué se guarda, cuánto tiempo y qué no subir nunca"
+            pagina: s2-datos
+            corto: "Tus datos"
+            resumen: "Clasifica tus datos y revisa los ajustes de privacidad antes de practicar."
+          - titulo: "Historia breve de la IA"
+            opcional: true
         perfil: [estudiante, uco, planta]
         temas:
           C0.1: "Breve historia de la IA: de la IA simbólica al aprendizaje automático"
@@ -76,6 +122,25 @@ vias:
       - id: C1
         titulo: Claude y el ecosistema Anthropic
         slug: c1-claude-web
+        titulo_corto: "Ecosistema Claude"
+        sesiones:
+          - titulo: "Aplicación, Claude Code, Proyectos y Claude Design"
+            pagina: s1-ecosistema
+            corto: "Las piezas de Claude"
+            resumen: "Qué es cada pieza del ecosistema y dónde se abre."
+          - titulo: "Cuándo usar la aplicación, Claude Code, Cursor o Warp"
+            pagina: s2-elegir
+            corto: "Elegir herramienta"
+            resumen: "Elige entre la aplicación, Claude Code, Cursor y Warp con casos."
+          - titulo: "Claude Design: activarlo y un primer encargo"
+          - titulo: "Claude y ChatGPT (1): la ficha de consulta"
+            pagina: s4-ficha
+            corto: "La ficha de consulta"
+            resumen: "Prepara una ficha de consulta y llévala a ChatGPT."
+          - titulo: "Claude y ChatGPT (2): contrastar un plan y devolverlo"
+            pagina: s5-contrastar
+            corto: "Contrastar un plan"
+            resumen: "Contrasta el plan de C4·2 con una revisión externa."
         requiere: [C0]
         perfil: [estudiante, uco, planta]
         temas:
@@ -92,6 +157,7 @@ vias:
       - id: C2
         titulo: Preparación del entorno y terminal
         slug: c2-terminal
+        titulo_corto: "Terminal (en transición)"
         requiere: [C0]
         perfil: [estudiante, uco, planta]
         temas:
@@ -110,6 +176,7 @@ vias:
       - id: C3
         titulo: Git, GitHub y worktrees
         slug: c3-git
+        titulo_corto: "Git (en transición)"
         requiere: [C2]
         perfil: [estudiante, uco, planta]
         temas:
@@ -124,10 +191,70 @@ vias:
           C3.9: "Worktrees: concepto, creación, trabajo en paralelo y limpieza"
           C3.10: Worktrees y Claude Code
 
+      - id: C10
+        titulo: "Escritorio, nube y móvil"
+        slug: c10-nube
+        titulo_corto: "Escritorio, nube y móvil"
+        pagina: false
+        requiere: [C1]
+        perfil: [estudiante, uco, planta]
+        temas:
+          C10.1: Primera sesión de Claude Code en el escritorio
+          C10.2: "Local, nube y remoto: dónde se ejecuta cada sesión"
+          C10.3: Qué llega a una sesión en la nube
+          C10.4: Remote Control y el móvil
+        sesiones:
+          - titulo: "Primera sesión de Claude Code en el escritorio"
+          - titulo: "Local, nube y remoto: dónde se ejecuta cada sesión"
+          - titulo: "Qué llega a una sesión en la nube"
+          - titulo: "Remote Control y el móvil"
+
+      - id: C11
+        titulo: "Proyectos (beta): Claude coordina el trabajo"
+        slug: c11-proyectos
+        titulo_corto: "Proyectos (beta)"
+        pagina: false
+        requiere: [C10]
+        perfil: [estudiante, uco, planta]
+        temas:
+          C11.1: Crear y configurar un proyecto
+          C11.2: Coordinador e hilos
+          C11.3: Planificar antes de lanzar
+          C11.4: "Fases y encargos: una convención tuya"
+          C11.5: "Contexto, instrucciones y memoria"
+          C11.6: Supervisar cambios y resultados
+          C11.7: Continuidad entre ordenadores
+          C11.8: Cerrar fases y limpiar
+        sesiones:
+          - titulo: "Crear y configurar un proyecto"
+          - titulo: "Coordinador e hilos"
+          - titulo: "Planificar antes de lanzar"
+          - titulo: "Fases y encargos: una convención tuya"
+          - titulo: "Contexto, instrucciones y memoria"
+          - titulo: "Supervisar cambios y resultados"
+          - titulo: "Continuidad entre ordenadores"
+          - titulo: "Cerrar fases y limpiar"
+
       - id: C4
         titulo: "Claude Code: fundamentos y trabajo cotidiano"
         slug: c4-claude-code
-        requiere: [C1, C2, C3]
+        titulo_corto: "Claude Code"
+        sesiones:
+          - titulo: "Explorar un proyecto sin modificarlo"
+            pagina: s1-explorar
+            corto: "Explorar un proyecto"
+            resumen: "Prepara el ensayo y explóralo en modo plan sin tocar nada."
+          - titulo: "Planificar antes de ejecutar"
+            pagina: s2-plan
+            corto: "Planificar antes de ejecutar"
+            resumen: "Aprende a revisar un plan de Claude Code y contrastarlo con ChatGPT."
+          - titulo: "Permisos: qué automatizas y qué controlas"
+          - titulo: "Gestionar el contexto"
+          - titulo: "Revisar las modificaciones del agente"
+          - titulo: "Recuperarse de errores"
+          - titulo: "Modelos, esfuerzo, uso y coste"
+          - titulo: "Cerrar y retomar una jornada"
+        requiere: [C10]
         perfil: [estudiante, uco, planta]
         temas:
           C4.1: "Qué es un agente de programación: arquitectura y bucle de trabajo"
@@ -144,6 +271,12 @@ vias:
       - id: C5
         titulo: Programación profesional asistida por IA
         slug: c5-programar
+        titulo_corto: "Programación asistida"
+        sesiones:
+          - titulo: "Especificar y fijar oráculos"
+          - titulo: "Probar con tolerancias numéricas"
+          - titulo: "Depurar y revisar el código del agente"
+          - titulo: "De MATLAB a Julia con validación cruzada"
         requiere: [C4]
         perfil: [estudiante, uco, planta]
         python: true
@@ -161,6 +294,12 @@ vias:
       - id: C6
         titulo: "Excel, datos, Quarto e informes"
         slug: c6-informes
+        titulo_corto: "Investigación y documentación"
+        sesiones:
+          - titulo: "Analizar artículos y documentos"
+          - titulo: "Revisión bibliográfica verificable"
+          - titulo: "Validar tablas"
+          - titulo: "Informe asistido con trazabilidad"
         requiere: [C5]
         perfil: [estudiante, uco, planta]
         python: true
@@ -177,6 +316,15 @@ vias:
       - id: C7
         titulo: "Personalización: CLAUDE.md, skills, hooks y MCP"
         slug: c7-extender
+        titulo_corto: "Personalizar Claude"
+        sesiones:
+          - titulo: "CLAUDE.md"
+          - titulo: "Configuración y permisos"
+          - titulo: "Memoria y contexto"
+          - titulo: "Skills"
+          - titulo: "Hooks"
+          - titulo: "MCP"
+          - titulo: "Plugins y extensiones"
         requiere: [C4]
         perfil: [uco, planta]
         temas:
@@ -193,6 +341,13 @@ vias:
       - id: C8
         titulo: "Automatización, agentes y entornos avanzados"
         slug: c8-automatizar
+        titulo_corto: "Coordinar agentes"
+        sesiones:
+          - titulo: "Cuándo no usar agentes en paralelo"
+          - titulo: "Subagentes"
+          - titulo: "Worktrees y aislamiento"
+          - titulo: "Validación independiente"
+          - titulo: "Ejecución desatendida con límites"
         requiere: [C7]
         perfil: [uco, planta]
         temas:
@@ -210,6 +365,7 @@ vias:
       - id: C9
         titulo: "API, investigación y proyectos integradores"
         slug: c9-api
+        titulo_corto: "API y extensiones"
         requiere: [C5]
         opcional: true
         perfil: [uco]
@@ -235,3 +391,16 @@ itinerarios:
   planta:
     titulo: Personal de planta
     recorrido: [C0-C8 en versión Windows]
+
+# Orden recomendado (0.4.0, §6 del documento maestro). Fija «Mi sesión de hoy»
+# y la sección «Semana n» de la barra lateral. Las sesiones se citan como «C4·2».
+semanas:
+  - numero: 1
+    titulo: Empezar con Claude
+    pagina: aprender/semana-1.qmd
+    sesiones: ["C0·2", "C1·1", "C1·2", "C1·4", "C4·1", "C4·2", "C1·5"]
+
+itinerario: ["C0·2", "C1·1", "C1·2", "C1·4", "C4·1", "C4·2", "C1·5",
+             "C10·1", "C10·2", "C11·1", "C11·2", "C11·3", "C11·4", "C11·6",
+             "C4·3", "C4·4", "C4·5", "C4·6", "C4·8",
+             "C7·1", "C7·4", "C7·5", "C7·6", "C8·1"]

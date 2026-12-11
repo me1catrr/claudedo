@@ -1,0 +1,52 @@
+---
+title: "Laboratorio"
+subtitle: "Material de práctica que usan varias sesiones"
+toc: false
+---
+
+[Laboratorio · datos sintéticos y públicos]{.eyebrow}
+
+Aquí está lo que necesitas para practicar sin tocar datos reales. Todo es **sintético** (generado
+con semilla fija) o público.
+
+::: {.rejilla-2}
+::: {.tarjeta}
+**Repositorio de ensayo EEG**
+
+Una función Julia de filtrado, una señal de EEG sintética y sus pruebas. Lo copias a
+`~/Proyectos/ensayo-eeg` en la sesión [Explorar un proyecto](c4-claude-code/s1-explorar.qmd) y lo usas
+después para planificar y contrastar un plan.
+
+[Ver el código en GitHub](https://github.com/me1catrr/claudedo/tree/main/laboratorio/ensayo-eeg)
+:::
+
+::: {.tarjeta}
+**Casos de empresa A–E**
+
+Cinco conjuntos de datos sintéticos con ficha de origen y licencia, para las prácticas de
+programación y de informes.
+
+[Ver los datos en GitHub](https://github.com/me1catrr/claudedo/tree/main/datos/sinteticos/curso-claude)
+:::
+:::
+
+## Copiar el repositorio de ensayo
+
+::: {.orden data-titulo="Ejecutar · copiar y versionar el ensayo" carpeta="~/Proyectos"}
+```zsh
+cp -R ~/Proyectos/claudedo/laboratorio/ensayo-eeg ~/Proyectos/ensayo-eeg
+cd ~/Proyectos/ensayo-eeg
+git init -q && git add . && git commit -q -m "Estado inicial del ensayo"
+```
+
+**Qué hace.** Copia el ensayo fuera de ClaudeDo y guarda su estado inicial en Git. Si ya existe
+`~/Proyectos/ensayo-eeg`, bórralo o renómbralo antes para empezar de cero.
+:::
+
+::: {.orden data-titulo="Revisar · las pruebas pasan" carpeta="~/Proyectos/ensayo-eeg"}
+```zsh
+julia test/runtests.jl
+```
+
+**Qué hace.** Ejecuta las pruebas del ensayo, que solo usan la biblioteca estándar de Julia.
+:::

@@ -1,9 +1,9 @@
 ---
 id: C4
 title: "Claude Code: fundamentos y trabajo cotidiano"
-subtitle: "C4 · Área Aplicado"
+subtitle: "C4 · Bloque II · Trabajar con Claude"
 via: C
-requiere: [C1, C2, C3]
+requiere: [C10]
 perfil: [estudiante, uco, planta]
 estado: borrador
 nivel: intermedio
@@ -11,7 +11,7 @@ verificado:
   claude-code: "2.1.330"
   julia: "1.12.3"
 format:
-  html:
+  academia-html:
     citation-location: margin
     other-links:
       - text: Diapositivas

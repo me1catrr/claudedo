@@ -6,13 +6,21 @@ trabajo profesional, la programación y la investigación con Claude y Claude Co
 Responsable único: Rafael Castro Triguero (GitHub `me1catrr`). Se publica en
 https://me1catrr.github.io/claudedo/.
 
-Diez unidades en la raíz (`c0-fluidez/` … `c9-api/`), agrupadas en áreas (Fundamental,
-Aplicado, Avanzado) en `temario.yml`. Los identificadores C0–C9 y los slugs son rutas
-públicas: no se cambian.
+**Edición 0.4.0: manual personal de autoaprendizaje en microsesiones.** El curso se recorre
+en **sesiones de 30 minutos** (máximo 40), una al día, organizadas por **semanas**. Cada sesión
+es una página propia dentro de la carpeta de su unidad (`c4-claude-code/s2-plan.qmd` = C4·2)
+con cinco pasos: Comprender · Observar · Practicar · Verificar · Consolidar.
+Las páginas largas de unidad (`c0-fluidez/index.qmd` … `c9-api/index.qmd`) quedan como
+**páginas de consulta**. Cinco bloques en `temario.yml`: I Comprender la IA (C0, C1) ·
+II Trabajar con Claude (C10, C11, C4) · III Programar e investigar (C5, C6) · IV Personalización
+y agentes (C7, C8) · V Consulta profesional (C9). C2 (terminal) y C3 (Git) están **en transición
+a ToolsDo**: sus páginas siguen para no romper enlaces. C10 y C11 solo existen en el catálogo de
+sesiones (`pagina: false`) hasta que se escriban. Los identificadores C0–C11 y los slugs son
+rutas públicas: no se cambian.
 
-Es un proyecto independiente: las páginas hablan solo de ClaudeDo y no enlazan ni remiten
-a otros cursos o sitios del autor (Resonancia, matematicado, JuliaDo). Si una unidad
-necesita teoría de otra materia, se resume en la propia unidad o se cita bibliografía.
+ClaudeDo trata **solo Claude, Claude Code y su ecosistema**. Los únicos enlaces a otros sitios del
+autor son **ToolsDo** (terminal, Git, editores, Quarto…) y **JuliaDo** (el lenguaje). Los proyectos
+de investigación del autor aparecen solo como «EEG» y «actigrafía», sin nombrarlos (repo público).
 
 ## Seguimiento del curso
 El plan, el estado, las decisiones, el modelo didáctico, las fuentes y el registro
@@ -39,15 +47,17 @@ del repositorio; cada equipo tiene su clon en `~/Proyectos/claudedo`.
   segundas se regeneran con las pruebas.
 
 ## Fuente de verdad
-`temario.yml` define identificadores, títulos, carpetas, prerrequisitos, perfiles, temas y
-áreas. No inventes unidades ni identificadores. Si algo falta o cambia, propón primero el
-cambio en `temario.yml` y espera aprobación.
+`temario.yml` define identificadores, títulos, carpetas, prerrequisitos, perfiles, temas,
+**bloques**, **sesiones** de cada unidad, **semanas** e **itinerario**. No inventes unidades,
+sesiones ni identificadores. Si algo falta o cambia, propón primero el cambio en `temario.yml`
+y espera aprobación.
 
-**Áreas futuras.** Para añadir un área (por ejemplo, IA en ingeniería, en docencia o en
-investigación): se declara en `areas` de `temario.yml`, se añaden sus unidades con id
-nuevo (C10…) y su entrada en `_versiones.yml`, y se ejecuta
-`julia --project=. scripts/generar_estructura.jl` (crea el esqueleto y la barra lateral).
-No se crean páginas vacías de antemano.
+`julia --project=. scripts/generar_estructura.jl` regenera desde él `_navegacion.yml` (barra
+superior común y barra lateral por semanas + catálogo) y `recursos/academia/catalogo.html`
+(sesiones para «Mi sesión de hoy», el plan de la semana y el progreso). Tras añadir o enlazar
+una sesión (campo `pagina`), ejecútalo. `--comprobar` revisa cabeceras y que existan las
+páginas de sesión declaradas. Una unidad nueva lleva entrada en `_versiones.yml` solo cuando
+tenga página de consulta. No se crean páginas vacías de antemano.
 
 ## Conceptos frente a herramientas
 - Los **conceptos** (cómo funciona un modelo, límites, delegar y verificar, privacidad,
@@ -68,14 +78,26 @@ No se crean páginas vacías de antemano.
   cita con `recursos/bibliografia.bib`. No copies texto, figuras ni capturas de cursos o
   documentación de Anthropic (AI Fluency es CC BY-NC-SA, incompatible con CC BY-SA).
 
-## Plantilla de unidad (orden fijo de secciones)
+## Plantilla de sesión (0.4.0)
+Cabecera: `title`, `subtitle` (el objetivo en una frase), `sesion: "C4·2"`, `duracion: 30`,
+`ruta: "Bloque / Unidad / Tema"`, `competencia`, `competencia-id` (igual que en el catálogo:
+`c4-2`), `requiere`, `evidencia` (Ejecutado, Documentado, Simulado), `necesitas` (lista de lo que
+hay que tener abierto) y `toc: false`. Cuerpo: cinco `## Paso {.etapa minutos="n"}` que suman
+30. Componentes (capa academia): `.concepto`, `.laboratorio` (ejemplo ilustrativo),
+`.precaucion`, `.verificacion`, `.consulta` (con `.consulta-texto` y `.devolver-texto`),
+`.orden data-titulo="Ejecutar · …" carpeta="…"` con «**Qué hace.**», ```` ```{.salida} ````,
+`.prompt` (petición para Claude Code), `.claves` («Lo que te llevas», al empezar Consolidar) y
+`.autoevaluacion` con `.test data-correcta="n"`. En los tests, la respuesta correcta **nunca** es
+la opción más larga. Sin «Pídeselo a Claude» ni diapositivas nuevas.
+
+## Plantilla de las páginas de consulta (unidades C0–C9)
 1. Objetivos y prerrequisitos
 2. Teoría breve
 3. Práctica guiada
 4. «Pídeselo a Claude»: `.callout-tip` con el prompt y un apartado *Verifica*
 5. Ejercicios
 6. «La doy por superada si…»
-Diapositivas: `slides.qmd` (reveal.js) en la misma carpeta de la unidad.
+Sus `slides.qmd` (reveal.js) se mantienen, pero no se crean diapositivas nuevas.
 
 ## Metadatos obligatorios en la cabecera de cada unidad
 `id`, `title`, `via: C`, `nivel`, `requiere`, `perfil`, `estado` (borrador | revisado |
@@ -92,23 +114,24 @@ El paquete TikZ `recursos/tikz/resonancia.sty` y el prefijo `resonancia:ej:` de 
 a tocar todas las figuras y borraría las respuestas ya guardadas. No son enlaces ni menciones
 visibles. Estos ficheros ya no se sincronizan con otros repositorios.
 
-## Estilos
-- `marca.scss`: variables del tema (violeta `#5b34a8`, barra superior clara, colores de los
-  callouts). `styles.css`: tokens CSS (`--sitio-acento…`, `--area-…`, `--novedad-…`) y
-  componentes; se carga después del tema, así que los tokens se definen ahí y no en `marca.scss`.
-- Acentos de las áreas: Fundamental azul `#1b6ca8`, Aplicado verde azulado `#2a9d8f`, Avanzado
-  naranja `#d95f02`; con texto, sus variantes `--area-…-texto` (≥ 4,5:1). Código con filete
-  violeta; resultados con rótulo «Resultado».
-- La portada (`index.qmd`) usa `.acciones`, `.areas`/`.area`, `.piezas`, `.novedades-lista` y
-  `.creditos`; sus estilos se activan con `body:has(.areas)`. El color de la cabecera va en su
-  YAML (`title-block-banner: "#2e1a5c"`) para no depender de `styles.css` en caché. Cinco
-  secciones: Tres áreas, Cómo es cada unidad, Novedades (resumen de la última edición con enlace
-  a «Actualizaciones»), Todas las unidades y Sobre el proyecto (lo demás, en «Acerca de»). Las cifras de las tarjetas (unidades, ejercicios) salen de
-  `temario.yml` y de las unidades: se actualizan a mano.
-- Subtítulo de unidad y diapositivas: «C4 · Área Aplicado» (lo genera `generar_estructura.jl`
-  desde `areas`).
-- `recursos/js/navbar-activo.html` deja activo en la barra superior solo el enlace de la página
-  que se ve (Quarto marcaba siempre «Inicio»).
+## Estilos (capa academia, 0.4.0)
+- `_extensions/academia/`: formato `academia-html`, común a ClaudeDo, ToolsDo y JuliaDo.
+  Tema claro «papel» y oscuro (`respect-user-color-scheme`), tipografía del sistema, rejilla
+  que crece con la ventana (`academia-rejilla.css`, generada con
+  `python3 scripts/generar_rejilla.py _site` tras un render; luego, render otra vez), cabecera
+  de sesión, barra de pasos, cajas, `.orden`, consulta externa y progreso en `localStorage`
+  (`claudedo:v1:progreso`). Barra superior común: Inicio · Aprender · Laboratorio · Mi
+  aprendizaje · Actualidad. Pasos con la misma paleta en las tres webs.
+- `recursos/academia/claudedo.css`: solo la marca (violeta `#5b34a8`). `styles.css`:
+  componentes de las páginas de consulta (ejercicios, teoremas, índices, versión), con su
+  bloque de modo oscuro al final.
+- Portada (`index.qmd`): «Mi sesión de hoy» (primera sesión sin completar del itinerario),
+  «Mi semana», un titular de Actualidad e itinerarios; cabe en la ventana en escritorio
+  (`ajustarPortada` en `academia-js.html`). Lo que antes iba en la portada está en «Acerca de»
+  y en Actualidad.
+- Subtítulo de las páginas de consulta: «C4 · Bloque II · Trabajar con Claude».
+- `recursos/js/navbar-activo.html`: deja activo el enlace de la página; en sesiones y
+  unidades, «Aprender».
 
 ## Actualizar ClaudeDo
 Cuando el responsable pida «Actualiza ClaudeDo», sigue `_curso/ACTUALIZAR.md` (consultar versiones
@@ -125,7 +148,7 @@ integrarla en el texto (y registrar el comando en `_curso/comandos.yml`), se qui
 
 ## Figuras, cajas y bibliografía
 - **Reparto de figuras.** TikZ para esquemas y diagramas; Makie u OJS para datos y
-  simulaciones; FigureLabs solo para ilustraciones conceptuales (máximo 6 en el curso).
+  simulaciones; FigureLabs solo para ilustraciones conceptuales (máximo 10 en el curso).
   Nada de capturas de páginas como sustituto del texto.
 - **TikZ.** Fuente `fig/nombre.tex` con `\usepackage{resonancia}`. Se compila con
   `julia --project=. scripts/compilar_tikz.jl` y se commitean el `.tex` y el `.svg`.

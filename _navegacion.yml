@@ -3,12 +3,16 @@
 website:
   navbar:
     left:
-      - text: Inicio
+      - text: "Inicio"
         href: index.qmd
-      - text: "Hoja de consulta"
-        href: hoja-consulta.qmd
-      - text: "Actualizaciones"
-        href: actualizaciones.qmd
+      - text: "Aprender"
+        href: aprender/semana-1.qmd
+      - text: "Laboratorio"
+        href: laboratorio.qmd
+      - text: "Mi aprendizaje"
+        href: mi-aprendizaje.qmd
+      - text: "Actualidad"
+        href: actualidad.qmd
     right:
       - text: Acerca de
         href: about.qmd
@@ -17,35 +21,65 @@ website:
         aria-label: GitHub
   sidebar:
     - id: c
-      title: "C · Claude y Claude Code"
+      title: "Aprender"
       style: docked
-      collapse-level: 1
+      collapse-level: 2
       contents:
-        - text: Vista general
-          href: index.qmd
-        - section: "Fundamental"
+        - text: "Plan de la semana 1"
+          href: aprender/semana-1.qmd
+        - section: "Semana 1 · Empezar con Claude"
           contents:
-            - text: "C0 · Fluidez en IA, fundamentos e historia"
-              href: c0-fluidez/index.qmd
-            - text: "C1 · Claude y el ecosistema Anthropic"
-              href: c1-claude-web/index.qmd
-        - section: "Aplicado"
+            - text: "Tus datos"
+              href: c0-fluidez/s2-datos.qmd
+            - text: "Las piezas de Claude"
+              href: c1-claude-web/s1-ecosistema.qmd
+            - text: "Elegir herramienta"
+              href: c1-claude-web/s2-elegir.qmd
+            - text: "La ficha de consulta"
+              href: c1-claude-web/s4-ficha.qmd
+            - text: "Explorar un proyecto"
+              href: c4-claude-code/s1-explorar.qmd
+            - text: "Planificar antes de ejecutar"
+              href: c4-claude-code/s2-plan.qmd
+            - text: "Contrastar un plan"
+              href: c1-claude-web/s5-contrastar.qmd
+        - section: "Catálogo y consulta"
           contents:
-            - text: "C2 · Preparación del entorno y terminal"
-              href: c2-terminal/index.qmd
-            - text: "C3 · Git, GitHub y worktrees"
-              href: c3-git/index.qmd
-            - text: "C4 · Claude Code: fundamentos y trabajo cotidiano"
-              href: c4-claude-code/index.qmd
-            - text: "C5 · Programación profesional asistida por IA"
-              href: c5-programar/index.qmd
-            - text: "C6 · Excel, datos, Quarto e informes"
-              href: c6-informes/index.qmd
-        - section: "Avanzado"
-          contents:
-            - text: "C7 · Personalización: CLAUDE.md, skills, hooks y MCP"
-              href: c7-extender/index.qmd
-            - text: "C8 · Automatización, agentes y entornos avanzados"
-              href: c8-automatizar/index.qmd
-            - text: "C9 · API, investigación y proyectos integradores"
-              href: c9-api/index.qmd
+            - section: "I · Comprender la IA"
+              contents:
+                - text: "C0 · Fluidez en IA, fundamentos e historia"
+                  href: c0-fluidez/index.qmd
+                - text: "C1 · Claude y el ecosistema Anthropic"
+                  href: c1-claude-web/index.qmd
+            - section: "II · Trabajar con Claude"
+              contents:
+                - text: "Itinerario del bloque"
+                  href: aprender/trabajar-con-claude.qmd
+                - text: "C4 · Claude Code: fundamentos y trabajo cotidiano"
+                  href: c4-claude-code/index.qmd
+            - section: "III · Programar e investigar"
+              contents:
+                - text: "C5 · Programación profesional asistida por IA"
+                  href: c5-programar/index.qmd
+                - text: "C6 · Excel, datos, Quarto e informes"
+                  href: c6-informes/index.qmd
+            - section: "IV · Personalización y agentes"
+              contents:
+                - text: "C7 · Personalización: CLAUDE.md, skills, hooks y MCP"
+                  href: c7-extender/index.qmd
+                - text: "C8 · Automatización, agentes y entornos avanzados"
+                  href: c8-automatizar/index.qmd
+            - section: "V · Consulta profesional"
+              contents:
+                - text: "C9 · API, investigación y proyectos integradores"
+                  href: c9-api/index.qmd
+            - section: "En transición a ToolsDo"
+              contents:
+                - text: "C2 · Preparación del entorno y terminal"
+                  href: c2-terminal/index.qmd
+                - text: "C3 · Git, GitHub y worktrees"
+                  href: c3-git/index.qmd
+        - text: "Hoja de consulta"
+          href: hoja-consulta.qmd
+        - text: "Historial de versiones"
+          href: actualizaciones.qmd

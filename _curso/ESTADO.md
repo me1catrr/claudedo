@@ -17,17 +17,18 @@ Ejecutado con el binario 2.1.345 de una sesión en la nube, sin llamadas al mode
 OJS no corren allí porque la red bloquea su CDN). **No ejecutado:** Deno, scripts Julia y simulaciones
 OJS; hay que pasarlos en un Mac antes de publicar.
 
-**Prototipo del rediseño 0.4.0 · 11/12/2026** (misma rama, sin publicar): `prototipo/` es un proyecto
-Quarto aparte, excluido del sitio, con la capa común `academia` (extensión de Quarto compartible con
-ToolsDo y JuliaDo), portada «Mi sesión de hoy», itinerario del bloque II, sesión C4·2 en cinco etapas,
-consulta externa a ChatGPT y «Mi aprendizaje» (`claudedo:v1:progreso`, exportar e importar que combina).
-Vista previa: `cd prototipo && quarto preview`. Comprobado en Chromium (claro, oscuro, 390 px) y
-`node --test prototipo/pruebas/combinar.test.mjs` (3/3). Semana 1 lista para usar (11/12, tarde): C0·2, C1·1, C1·2, C1·4, C4·1, C4·2 y C1·5, con el
-repositorio de ensayo sintético `prototipo/laboratorio/ensayo-eeg/` (C4·1 lo copia a
-`~/Proyectos/ensayo-eeg`). Faltan las capturas reales anotadas de Claude Code, que se hacen en el Mac.
-**Siguiente:** revisión de Rafael en Safari;
-con su visto bueno, estructura 0.4.0 en `temario.yml` y extensión del diseño al resto. Detalle y
-decisiones pendientes (rótulos comunes, nombres de las etapas) en §13 del documento maestro.
+**Estructura 0.4.0 integrada en el sitio · 11/12/2026** (misma rama, sin publicar; prototipo aprobado
+por Rafael a las 11:52 y retirado): `temario.yml` con bloques I–V (+ C2–C3 en transición a ToolsDo),
+C10 y C11 solo de catálogo, 48 sesiones, semana 1 e itinerario; `generar_estructura.jl` genera
+`_navegacion.yml` (barra común, lateral por semanas + catálogo) y `recursos/academia/catalogo.html`.
+Capa `_extensions/academia` en todo el sitio (claro y oscuro); unidades C0–C9 como páginas de
+consulta con subtítulo «C4 · Bloque II · …»; semana 1 (C0·2, C1·1, C1·2, C1·4, C4·1, C4·2, C1·5) en las
+carpetas de sus unidades; `aprender/semana-1.qmd`, `laboratorio.qmd`, `mi-aprendizaje.qmd`,
+`actualidad.qmd`; repositorio de ensayo en `laboratorio/ensayo-eeg/`. Comprobado en la nube:
+`quarto render` sin avisos; pytest web 196/196 (sin las 3 de OJS, CDN bloqueado); node 17/17;
+`generar_estructura.jl --comprobar` (Julia 1.12.7, solo YAML) 10/10. **No ejecutado:** Deno,
+simulaciones OJS, pruebas Julia del ensayo y Safari. Faltan las capturas reales anotadas de
+Claude Code (en el Mac). **Siguiente:** revisión de Rafael; después, semana 2 (C10·1–2, C11·1–4, C11·6).
 
 **Edición anterior:**
 **Edición 0.3.0 · 25/11/2026** («Actualiza ClaudeDo», procedimiento en [ACTUALIZAR.md](ACTUALIZAR.md)):

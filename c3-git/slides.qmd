@@ -1,6 +1,6 @@
 ---
 title: "Git, GitHub y worktrees"
-subtitle: "C3 · Área Aplicado"
+subtitle: "C3 · En transición a ToolsDo"
 format:
   revealjs:
     slide-number: true

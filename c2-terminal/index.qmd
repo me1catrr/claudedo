@@ -1,7 +1,7 @@
 ---
 id: C2
 title: "Preparación del entorno y terminal"
-subtitle: "C2 · Área Aplicado"
+subtitle: "C2 · En transición a ToolsDo"
 via: C
 requiere: [C0]
 perfil: [estudiante, uco, planta]
@@ -11,7 +11,7 @@ verificado:
   claude-code: "2.1.330"
   julia: "1.12.3"
 format:
-  html:
+  academia-html:
     citation-location: margin
     other-links:
       - text: Diapositivas

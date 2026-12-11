@@ -1,6 +1,6 @@
 ---
 title: "Excel, datos, Quarto e informes"
-subtitle: "C6 · Área Aplicado"
+subtitle: "C6 · Bloque III · Programar e investigar"
 format:
   revealjs:
     slide-number: true

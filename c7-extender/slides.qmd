@@ -1,6 +1,6 @@
 ---
 title: "Personalización: CLAUDE.md, skills, hooks y MCP"
-subtitle: "C7 · Área Avanzado"
+subtitle: "C7 · Bloque IV · Personalización y agentes"
 format:
   revealjs:
     slide-number: true

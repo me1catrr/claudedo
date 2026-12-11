@@ -1,6 +1,6 @@
 ---
 title: "API, investigación y proyectos integradores"
-subtitle: "C9 · Área Avanzado"
+subtitle: "C9 · Bloque V · Consulta profesional"
 format:
   revealjs:
     slide-number: true

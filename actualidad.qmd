@@ -57,3 +57,10 @@ publicarla antes en un catálogo.
 :::
 
 :::
+
+## Edición del curso
+
+**Edición 0.4.0 · {{< var revision.fecha >}}.** Microsesiones de 30 minutos en cinco pasos, semana 1
+completa y nueva estructura en cinco bloques. El curso está contrastado con Claude Code
+**{{< var claude-code.integrada >}}**. Qué cambió en cada edición, dónde y cómo se comprobó, en el
+[historial de versiones](actualizaciones.qmd).

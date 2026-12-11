@@ -1,197 +1,52 @@
 ---
 title: "ClaudeDo"
-subtitle: "Aprende Claude haciendo"
-description: "Curso de autoformación para usar Claude y Claude Code con criterio en el trabajo profesional, la programación y la investigación."
-author:
-  - name: Rafael Castro Triguero
-    affiliation: Universidad de Córdoba
-date-modified: last-modified
-date-format: "D [de] MMMM [de] YYYY"
-# Color fijo de la cabecera: no depende de styles.css (que puede llegar en caché).
-title-block-banner: "#2e1a5c"
-title-block-banner-color: "#ffffff"
-via: C
+pagetitle: "ClaudeDo · Aprende Claude haciendo"
+toc: false
+page-navigation: false
+page-layout: full
 ---
 
-ClaudeDo enseña a usar Claude y Claude Code con criterio, trabajando sobre casos reales
-desde la primera unidad: entender qué hace un modelo de lenguaje, delegar una tarea,
-leer lo que propone ejecutar, comprobar el resultado y decidir qué se integra. Funciona
-en **macOS** (Terminal, Zsh) y **Windows** (PowerShell).
+```{=html}
+<div class="portada">
+  <header class="portada-hero">
+    <p class="eyebrow">Aprendizaje activo · 30 min al día</p>
+    <h1>Domina la IA. <span>Aprende haciendo.</span></h1>
+    <p class="entradilla">Claude, Claude Code y ChatGPT al servicio de tu trabajo científico.</p>
+  </header>
 
-**Hecho con Claude Code, para aprender Claude Code:** el curso es su propio ejemplo.
+  <section class="tarjeta tarjeta-hoy" data-sesion-hoy aria-labelledby="hoy-titulo">
+    <p class="eyebrow">Mi sesión de hoy</p>
+    <p class="meta" data-hoy-bloque></p>
+    <h2 id="hoy-titulo" data-hoy-titulo>Cargando…</h2>
+    <p class="resumen" data-hoy-resumen></p>
+    <div class="hoy-pie">
+      <a class="boton" data-hoy-enlace><span>Empezar sesión</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      <span class="meta" data-hoy-meta></span>
+    </div>
+  </section>
 
-::: {.acciones}
-[Empezar por C0](c0-fluidez/index.qmd){.btn .btn-primary}
-[Ver todas las unidades](#todas-las-unidades){.btn .btn-outline-primary}
-[Últimas actualizaciones](actualizaciones.qmd){.btn .btn-outline-primary}
-:::
+  <section class="tarjeta tarjeta-semana" data-mi-semana aria-labelledby="semana-titulo">
+    <p class="eyebrow" id="semana-titulo">Mi semana</p>
+    <p class="cifra"><span data-minutos>0</span> <small>/ 150 minutos</small></p>
+    <div class="barra" aria-hidden="true"><span style="width:0"></span></div>
+    <div class="semana" role="group" aria-label="Días de formación de esta semana"></div>
+    <p class="meta">Cuentan las sesiones completadas (con la práctica hecha). Se guarda solo en este navegador.</p>
+  </section>
 
-## Tres áreas
+  <section class="tarjeta tarjeta-novedad" aria-labelledby="novedad-titulo">
+    <p class="eyebrow" id="novedad-titulo"><i class="bi bi-stars" aria-hidden="true"></i> Al día con Claude</p>
+    <p class="novedad-titular">Claude Code vuelve a preguntarte antes de mover ficheros</p>
+    <p>Aunque le dejes editar sin pedir permiso, mover o renombrar vuelve a necesitar tu visto bueno.</p>
+    <p class="novedad-version">Claude Code 2.1.340 · y 4 novedades más</p>
+    <a href="actualidad.html">Ver Actualidad <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </section>
 
-::: {.areas}
-
-::: {.area .area-fundamental}
-[C0–C1]{.area-id} [Fundamental](#fundamental){.area-titulo}
-
-Entender la IA y usar Claude con criterio en el trabajo diario: cómo funciona un
-modelo, sus límites, privacidad y prompting.
-
-[2 unidades · 31 ejercicios]{.area-meta}
-:::
-
-::: {.area .area-aplicado}
-[C2–C6]{.area-id} [Aplicado](#aplicado){.area-titulo}
-
-Terminal, Git, Claude Code, programación y análisis de datos, con prácticas que se
-ejecutan y se comprueban.
-
-[5 unidades · 59 ejercicios]{.area-meta}
-:::
-
-::: {.area .area-avanzado}
-[C7–C9]{.area-id} [Avanzado](#avanzado){.area-titulo}
-
-Personalizar con `CLAUDE.md`, skills, hooks y MCP; automatizar con agentes; integrar
-la API en proyectos de investigación.
-
-[3 unidades, una opcional · 27 ejercicios]{.area-meta}
-:::
-
-:::
-
-## Cómo es cada unidad
-
-::: {.piezas}
-
-::: {.pieza}
-**Teoría breve.** Objetivos, prerrequisitos y los conceptos justos, separados de las
-instrucciones de herramienta, que cambian con cada versión.
-:::
-
-::: {.pieza}
-**Práctica guiada.** Pasos para macOS (Zsh) y Windows (PowerShell), con ejemplos en
-Python y Julia probados en la carpeta `_ejemplo/` de la unidad.
-:::
-
-::: {.pieza}
-**Lo que cuesta.** Cada práctica dice si es [local]{.ejec .ejec-local}, una
-[simulación]{.ejec .ejec-sim}, si [requiere cuenta]{.ejec .ejec-cuenta} o si
-[puede generar coste]{.ejec .ejec-coste}.
-:::
-
-::: {.pieza}
-**Hoja de consulta.** Terminal, Git y `claude`, generada desde el
-[registro de comandos verificados](hoja-consulta.qmd).
-:::
-
-::: {.pieza}
-**«Pídeselo a Claude».** Un encargo para Claude o Claude Code y un apartado *Verifica*
-para comprobar lo que entrega.
-:::
-
-::: {.pieza}
-**Ejercicios.** 117 preguntas de autoevaluación dentro del texto; las respuestas se
-guardan solo en tu navegador.
-:::
-
-::: {.pieza}
-**Versión comprobada.** Bajo el título, la versión de la unidad y la de Claude Code con
-la que se contrastó; si una novedad aún no está integrada, aparece en una caja ✦ fucsia.
-:::
-
-::: {.pieza}
-**Datos abiertos.** Cinco casos sintéticos (A–E) con semilla fija y ficha de metadatos,
-en [`datos/sinteticos`](https://github.com/me1catrr/claudedo/tree/main/datos/sinteticos/curso-claude).
-:::
-
-:::
-
-## Novedades
-
-**Edición 0.3.1 · {{< var claude-code.fecha >}}.** Edición correctiva: el curso está al día con
-Claude Code **{{< var claude-code.integrada >}}** y con los modelos {{< var modelos.fable.corto >}},
-{{< var modelos.opus.corto >}}, {{< var modelos.sonnet.corto >}} y {{< var modelos.haiku.corto >}}.
-Integra lo que importa para aprender de la {{< var claude-code.desde >}} en adelante y corrige datos
-que habían caducado. Lo más destacado:
-
-::: {.novedades-lista}
-- [C4.3 · Permisos](c4-claude-code/index.qmd#c4-3): `acceptEdits` vuelve a preguntar antes de `mv`
-  (y una discrepancia con la documentación que conviene conocer).
-- [C4.7 · Coste y modelos](c4-claude-code/index.qmd#c4-7): el modo rápido de Opus 4.8 ya se retiró;
-  `/model` oculta los modelos retirados.
-- [C5.4 · Revisión](c5-programar/index.qmd#c5-4): `/code-review` sigue las reglas de `REVIEW.md`.
-- [C7.8 · Plugins](c7-extender/index.qmd#c7-8): `claude plugin validate` comprobado en ejecución.
-- [C8.1 · Modo no interactivo](c8-automatizar/index.qmd#c8-1): nuevos casos de código de salida 1 y
-  sesiones de otra cuenta.
-- [C8.8 · Seguridad](c8-automatizar/index.qmd#c8-8): el sandbox oculta tus credenciales guardadas.
-:::
-
-Todo el detalle (qué se cambió, dónde, cómo se comprobó y qué queda pendiente) está en
-[Actualizaciones](actualizaciones.qmd).
-
-## Todas las unidades
-
-### Fundamental
-
-::: {.indice-unidades}
-
-| Id | Unidad | Nivel | Estado del texto |
-|---|---|---|---|
-| C0 | [Fluidez en IA, fundamentos e historia](c0-fluidez/index.qmd) | Básico | Borrador auditado |
-| C1 | [Claude y el ecosistema Anthropic](c1-claude-web/index.qmd) | Básico | Borrador en revisión |
-
-:::
-
-### Aplicado
-
-::: {.indice-unidades}
-
-| Id | Unidad | Nivel | Estado del texto |
-|---|---|---|---|
-| C2 | [Preparación del entorno y terminal](c2-terminal/index.qmd) | Básico | Borrador en revisión |
-| C3 | [Git, GitHub y worktrees](c3-git/index.qmd) | Intermedio | Borrador en revisión |
-| C4 | [Claude Code: fundamentos y trabajo cotidiano](c4-claude-code/index.qmd) | Intermedio | Borrador en revisión |
-| C5 | [Programación profesional asistida por IA](c5-programar/index.qmd) | Intermedio | Borrador en revisión |
-| C6 | [Excel, datos, Quarto e informes](c6-informes/index.qmd) | Intermedio | Borrador en revisión |
-
-:::
-
-### Avanzado
-
-::: {.indice-unidades}
-
-| Id | Unidad | Nivel | Estado del texto |
-|---|---|---|---|
-| C7 | [Personalización: CLAUDE.md, skills, hooks y MCP](c7-extender/index.qmd) | Avanzado | Borrador en revisión |
-| C8 | [Automatización, agentes y entornos avanzados](c8-automatizar/index.qmd) | Avanzado | Borrador en revisión |
-| C9 | [API, investigación y proyectos integradores](c9-api/index.qmd) *(opcional)* | Avanzado | Borrador en revisión |
-
-:::
-
-**Niveles.** *Básico*: sin experiencia previa en terminal ni programación. *Intermedio*:
-usas la terminal y Git con soltura. *Avanzado*: dominas el flujo intermedio y quieres
-personalizarlo o automatizarlo.
-
-## Sobre el proyecto
-
-**Autoría.** Rafael Castro Triguero, Universidad de Córdoba.
-
-**Repositorio.** Código, textos e historial de cambios en
-[github.com/me1catrr/claudedo](https://github.com/me1catrr/claudedo); los errores y
-sugerencias, en sus [issues](https://github.com/me1catrr/claudedo/issues).
-
-**Recursos abiertos.** Textos, diapositivas y figuras con licencia CC BY-SA 4.0,
-código con licencia MIT y datos con la licencia de su ficha. Cómo se separan conceptos
-e instrucciones de herramienta y qué significa cada etiqueta, en [Acerca de](about.qmd).
-ClaudeDo es un proyecto docente independiente, sin afiliación con Anthropic.
-
-::: {.creditos}
-Hecho con Claude Code (Anthropic), para aprender Claude Code: se ha usado para programar,
-redactar y comprobar los contenidos que enseña a usar. La selección, revisión y
-responsabilidad académica de los materiales corresponden al autor.
-Creación: {{< var creacion.periodo >}}, con Claude Code {{< var creacion.claude-code >}}.
-Última revisión de la web: {{< var revision.fecha >}}, con Claude Code
-{{< var revision.claude-code >}}. Novedades analizadas hasta la
-{{< var novedades.analizada >}} ([historial](actualizaciones.qmd)). Los modelos utilizados
-constan en el historial de commits del repositorio.
-:::
+  <section class="portada-itinerarios" aria-labelledby="itinerarios-titulo">
+    <div class="portada-itinerarios-cabecera">
+      <h2 id="itinerarios-titulo" class="eyebrow">Explorar itinerarios</h2>
+      <a href="about.html" class="meta">Sobre ClaudeDo</a>
+    </div>
+    <div class="itinerarios" data-itinerarios></div>
+  </section>
+</div>
+```

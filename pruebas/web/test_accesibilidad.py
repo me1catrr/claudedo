@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 SITIO = Path(__file__).resolve().parents[2] / "_site"
-PAGINAS = sorted(SITIO.glob("c[0-9]-*/index.html")) + [SITIO / "index.html"]
+PAGINAS = sorted(SITIO.glob("c[0-9]*-*/*.html")) + sorted(SITIO.glob("aprender/*.html")) + [SITIO / "index.html"]
 
 
 class Sonda(HTMLParser):
@@ -46,7 +46,10 @@ class Sonda(HTMLParser):
 def test_html_accesible(ruta):
     s = Sonda()
     s.feed(ruta.read_text(encoding="utf-8"))
-    repetidos = [i for i, n in Counter(s.ids).items() if n > 1 and not i.startswith("toc-")]
+    # Con tema claro y oscuro, Quarto enlaza dos hojas de estilo con el mismo id (una por modo).
+    propios_quarto = {"quarto-bootstrap", "quarto-text-highlighting-styles"}
+    repetidos = [i for i, n in Counter(s.ids).items()
+                 if n > 1 and not i.startswith("toc-") and i not in propios_quarto]
     assert not repetidos, f"ids repetidos: {repetidos}"
     assert not s.imgs_sin_alt, f"imágenes sin atributo alt: {s.imgs_sin_alt}"
     assert s.niveles.count(1) <= 2, "más de un h1 de contenido"

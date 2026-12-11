@@ -53,7 +53,7 @@ en ClaudeDo y que usarás también en C4·2 y C1·5:
 
 ::: {.orden data-titulo="Ejecutar · copiar y versionar el ensayo" carpeta="~/Proyectos"}
 ```zsh
-cp -R ~/Proyectos/claudedo/prototipo/laboratorio/ensayo-eeg ~/Proyectos/ensayo-eeg
+cp -R ~/Proyectos/claudedo/laboratorio/ensayo-eeg ~/Proyectos/ensayo-eeg
 cd ~/Proyectos/ensayo-eeg
 git init -q && git add . && git commit -q -m "Estado inicial del ensayo"
 ```
