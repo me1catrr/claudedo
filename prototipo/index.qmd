@@ -1,0 +1,55 @@
+---
+title: "ClaudeDo"
+pagetitle: "ClaudeDo · Aprende Claude haciendo"
+toc: false
+page-navigation: false
+page-layout: full
+---
+
+::: {.portada-hero}
+[Aprendizaje activo · 30 min al día]{.eyebrow}
+
+# Domina la IA. [Aprende haciendo.]{}
+
+[Claude, Claude Code y ChatGPT al servicio de tu trabajo científico.]{.entradilla}
+:::
+
+::: {.portada-rejilla}
+
+```{=html}
+<section class="tarjeta tarjeta-hoy" data-sesion-hoy aria-labelledby="hoy-titulo">
+  <p class="eyebrow">Mi sesión de hoy</p>
+  <p class="meta" data-hoy-bloque></p>
+  <h2 id="hoy-titulo" data-hoy-titulo>Cargando…</h2>
+  <p data-hoy-resumen></p>
+  <p class="meta" data-hoy-meta></p>
+  <a class="boton" data-hoy-enlace><span>Empezar sesión</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  <p class="meta" style="margin-top:.9rem">En el prototipo solo tiene página la sesión C4·2. Para ver cómo
+  avanza la propuesta, marca como estudiadas las anteriores en <a href="mi-aprendizaje.html">Mi aprendizaje</a>.</p>
+</section>
+<section class="tarjeta" data-mi-semana aria-labelledby="semana-titulo">
+  <p class="eyebrow" id="semana-titulo">Mi semana</p>
+  <p class="cifra"><span data-minutos>0</span> <small>/ 150 minutos</small></p>
+  <div class="barra" aria-hidden="true"><span style="width:0"></span></div>
+  <div class="semana" role="group" aria-label="Días de formación de esta semana"></div>
+  <p class="meta">Pulsa un día para marcarlo o desmarcarlo. Se guarda solo en este navegador.</p>
+</section>
+```
+
+:::
+
+## Explorar itinerarios
+
+```{=html}
+<div class="itinerarios" data-itinerarios></div>
+```
+
+## Al día con Claude
+
+::: {.tarjeta .novedad-portada}
+[]{.bi .bi-stars aria-hidden="true"}
+
+**Edición 0.3.1 · 11 de diciembre de 2026.** Novedades de Claude Code hasta la 2.1.345: `mv`
+vuelve a preguntar en `acceptEdits`, compactación automática configurable, `REVIEW.md` y
+credenciales ocultas en el sandbox. [Ver Actualidad](actualidad.qmd)
+:::

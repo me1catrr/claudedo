@@ -1,0 +1,43 @@
+---
+title: "Mi aprendizaje"
+subtitle: "Tu progreso, guardado solo en este navegador"
+toc: false
+---
+
+::: {.portada-rejilla}
+
+```{=html}
+<section class="tarjeta" data-mi-semana aria-labelledby="semana-titulo">
+  <p class="eyebrow" id="semana-titulo">Mi semana</p>
+  <p class="cifra"><span data-minutos>0</span> <small>/ 150 minutos</small></p>
+  <div class="barra" aria-hidden="true"><span style="width:0"></span></div>
+  <div class="semana" role="group" aria-label="Días de formación de esta semana"></div>
+</section>
+<section class="tarjeta" aria-labelledby="copia-titulo">
+  <p class="eyebrow" id="copia-titulo">Copia de seguridad</p>
+  <p>Exporta cada semana y guarda el fichero en iCloud. Al importar en otro Mac se <strong>combina</strong>:
+  de cada competencia se queda el estado más avanzado.</p>
+  <div class="acciones-progreso">
+    <button type="button" class="boton" data-exportar><i class="bi bi-download" aria-hidden="true"></i> Exportar</button>
+    <label class="boton boton-secundario"><i class="bi bi-upload" aria-hidden="true"></i> Importar
+      <input type="file" accept="application/json,.json" data-importar class="visualmente-oculto"></label>
+  </div>
+  <p class="meta" data-importar-aviso aria-live="polite"></p>
+</section>
+```
+
+:::
+
+::: {.precaucion titulo="Safari puede borrarlo"}
+Safari elimina los datos guardados por una web si pasas **siete días sin visitarla**. La copia real
+es el fichero exportado, no el navegador.
+:::
+
+## Competencias
+
+Estados: estudiada · práctica realizada · resultado verificado · dominada. En cada sesión puedes
+marcar además «pendiente de repasar».
+
+```{=html}
+<div data-tabla-progreso></div>
+```

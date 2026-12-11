@@ -1,0 +1,319 @@
+<script>
+/* Academia · interacción común (prototipo 0.1.0). Sin dependencias ni red.
+   - Progreso en localStorage con prefijo por sitio (<sitio>:v1:progreso): todas las webs
+     comparten el origen me1catrr.github.io, así que el prefijo es obligatorio.
+   - Estados por competencia (estudiada < practica < verificada < dominada) + «repasar».
+   - Días de formación por fecha (minutos).
+   - Importar combina: por competencia gana el estado más avanzado y la fecha más reciente.
+   El sitio declara window.ACADEMIA = { sitio, catalogo } antes de este script. */
+(() => {
+  "use strict";
+  const A = window.ACADEMIA || { sitio: "academia", catalogo: { bloques: [] } };
+  const CLAVE = `${A.sitio}:v1:progreso`;
+  const ESTADOS = [
+    ["estudiada", "Estudiada"],
+    ["practica", "Práctica realizada"],
+    ["verificada", "Resultado verificado"],
+    ["dominada", "Dominada"],
+  ];
+  const ORDEN = Object.fromEntries(ESTADOS.map(([k], i) => [k, i + 1]));
+  const NOMBRE = Object.fromEntries(ESTADOS);
+  const OBJETIVO_SEMANA = 150;
+  const MIN_SESION = 30;
+
+  // ---------- almacén ----------
+  const vacio = () => ({ version: 1, competencias: {}, dias: {} });
+  function leer() {
+    try {
+      const d = JSON.parse(localStorage.getItem(CLAVE));
+      if (d && d.version === 1) return Object.assign(vacio(), d);
+    } catch (e) { /* sin almacenamiento: se trabaja en memoria */ }
+    return vacio();
+  }
+  function guardar(d) {
+    try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) { /* modo privado */ }
+  }
+  const hoyISO = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  function combinar(a, b) {
+    const r = vacio();
+    const ids = new Set([...Object.keys(a.competencias), ...Object.keys(b.competencias)]);
+    for (const id of ids) {
+      const x = a.competencias[id], y = b.competencias[id];
+      if (!x || !y) { r.competencias[id] = { ...(x || y) }; continue; }
+      const ox = ORDEN[x.estado] || 0, oy = ORDEN[y.estado] || 0;
+      const base = ox === oy ? ((x.fecha || "") >= (y.fecha || "") ? x : y) : (ox > oy ? x : y);
+      r.competencias[id] = {
+        ...base,
+        fecha: [x.fecha, y.fecha].filter(Boolean).sort().pop(),
+        repasar: (x.fecha || "") >= (y.fecha || "") ? !!x.repasar : !!y.repasar,
+      };
+    }
+    const dias = new Set([...Object.keys(a.dias), ...Object.keys(b.dias)]);
+    for (const f of dias) r.dias[f] = Math.max(a.dias[f] || 0, b.dias[f] || 0);
+    return r;
+  }
+  window.academiaCombinar = combinar; // para pruebas
+
+  // ---------- catálogo ----------
+  const sesiones = () => A.catalogo.bloques.flatMap((b) =>
+    b.unidades.flatMap((u) => u.sesiones.map((s) => ({ ...s, bloque: b, unidad: u }))));
+  const estadoDe = (p, comp) => (p.competencias[comp] || {}).estado || "";
+  function siguiente(p) {
+    // Orden: el itinerario del sitio, si lo declara; si no, el del catálogo.
+    const todas = sesiones().filter((s) => !s.opcional);
+    const porId = Object.fromEntries(todas.map((s) => [s.id, s]));
+    const itinerario = A.itinerario ? A.itinerario.map((id) => porId[id]).filter(Boolean) : todas;
+    return itinerario.find((s) => (ORDEN[estadoDe(p, s.competencia)] || 0) < ORDEN.estudiada)
+      || itinerario[itinerario.length - 1];
+  }
+  // Quarto escribe en cada página de un sitio su distancia a la raíz.
+  const raiz = () => (document.querySelector('meta[name="quarto:offset"]') || {}).content || "./";
+  const enlace = (s) => (s.href ? raiz() + s.href : null);
+
+  // ---------- semana ----------
+  function lunes(d = new Date()) {
+    const x = new Date(d); const dow = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dow); x.setHours(0, 0, 0, 0); return x;
+  }
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+  function pintarSemana(caja) {
+    const p = leer();
+    const l = lunes();
+    const letras = ["L", "M", "X", "J", "V"];
+    const nombres = ["lunes", "martes", "miércoles", "jueves", "viernes"];
+    const fila = caja.querySelector(".semana");
+    fila.innerHTML = "";
+    let total = 0;
+    letras.forEach((letra, i) => {
+      const d = new Date(l); d.setDate(l.getDate() + i);
+      const f = iso(d);
+      const min = p.dias[f] || 0; total += min;
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = letra;
+      b.setAttribute("aria-pressed", min > 0 ? "true" : "false");
+      b.setAttribute("aria-label", `${nombres[i]}: ${min > 0 ? "día de formación (" + min + " min)" : "sin formación"}`);
+      if (f === hoyISO()) b.classList.add("hoy");
+      b.addEventListener("click", () => {
+        const q = leer();
+        if (q.dias[f]) delete q.dias[f]; else q.dias[f] = MIN_SESION;
+        guardar(q); pintarSemana(caja);
+      });
+      fila.appendChild(b);
+    });
+    caja.querySelector("[data-minutos]").textContent = total;
+    caja.querySelector(".barra > span").style.width = Math.min(100, (100 * total) / OBJETIVO_SEMANA) + "%";
+  }
+
+  // ---------- portada ----------
+  function pintarHoy(caja) {
+    const s = siguiente(leer());
+    if (!s) return;
+    caja.querySelector("[data-hoy-bloque]").textContent = `${s.bloque.titulo} · ${s.unidad.titulo}`;
+    caja.querySelector("[data-hoy-titulo]").textContent = s.titulo;
+    caja.querySelector("[data-hoy-resumen]").textContent = s.resumen || "";
+    caja.querySelector("[data-hoy-meta]").textContent = `${s.minutos || MIN_SESION} minutos · Sesión ${s.id}`;
+    const a = caja.querySelector("[data-hoy-enlace]");
+    const url = enlace(s);
+    if (url) { a.href = url; a.removeAttribute("aria-disabled"); a.querySelector("span").textContent = "Empezar sesión"; }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.querySelector("span").textContent = "Aún sin página en el prototipo"; }
+  }
+
+  function pintarItinerarios(caja) {
+    const p = leer();
+    caja.innerHTML = "";
+    A.catalogo.bloques.filter((b) => !b.consulta).forEach((b, i) => {
+      const ss = b.unidades.flatMap((u) => u.sesiones);
+      const hechas = ss.filter((s) => (ORDEN[estadoDe(p, s.competencia)] || 0) >= ORDEN.estudiada).length;
+      const el = document.createElement(b.href ? "a" : "div");
+      el.className = "itinerario-tarjeta";
+      el.style.setProperty("--it", `var(--it-${(i % 4) + 1})`);
+      if (b.href) el.href = raiz() + b.href; else el.setAttribute("aria-disabled", "true");
+      el.innerHTML = `<span class="num">${b.numero}</span><strong></strong>
+        <span class="meta">${ss.length} sesiones · ${hechas} hechas${b.href ? "" : " · fuera del prototipo"}</span>
+        <div class="barra" aria-hidden="true"><span style="width:${(100 * hechas) / Math.max(1, ss.length)}%"></span></div>`;
+      el.querySelector("strong").textContent = b.titulo;
+      caja.appendChild(el);
+    });
+  }
+
+  // ---------- itinerario ----------
+  function pintarListas() {
+    const p = leer();
+    document.querySelectorAll("[data-lista-unidad]").forEach((ol) => {
+      const u = A.catalogo.bloques.flatMap((b) => b.unidades).find((x) => x.id === ol.dataset.listaUnidad);
+      if (!u) return;
+      ol.innerHTML = "";
+      u.sesiones.forEach((s, i) => {
+        const li = document.createElement("li");
+        const est = estadoDe(p, s.competencia);
+        const url = enlace(s);
+        li.innerHTML = `<span class="n">${i + 1}</span><span class="t"></span>
+          <span class="estado-chip" data-estado="${est}">${est ? NOMBRE[est] : "Pendiente"}</span>`;
+        const t = li.querySelector(".t");
+        if (url) { const a = document.createElement("a"); a.href = url; a.textContent = s.titulo; t.appendChild(a); }
+        else { t.className = "t sin-pagina"; t.textContent = s.titulo; const sm = document.createElement("small"); sm.textContent = (s.opcional ? "Opcional · " : "") + "sin página en el prototipo"; t.appendChild(sm); }
+        ol.appendChild(li);
+      });
+    });
+  }
+
+  // ---------- sesión ----------
+  function iniciarCierre(sec) {
+    const comp = sec.dataset.competencia;
+    const grupo = sec.querySelector(".estado-selector");
+    const aviso = sec.querySelector(".estado-aviso");
+    const rep = sec.querySelector("[data-repasar]");
+    const pintar = () => {
+      const c = leer().competencias[comp] || {};
+      grupo.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", b.dataset.estado === c.estado ? "true" : "false"));
+      rep.checked = !!c.repasar;
+    };
+    ESTADOS.forEach(([k, n]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "radio"); b.dataset.estado = k; b.textContent = n;
+      b.addEventListener("click", () => {
+        const p = leer();
+        const previo = p.competencias[comp] || {};
+        p.competencias[comp] = { ...previo, estado: k, fecha: hoyISO(), sesion: sec.dataset.sesion };
+        if (!p.dias[hoyISO()]) p.dias[hoyISO()] = MIN_SESION;
+        guardar(p); pintar();
+        aviso.textContent = `Guardado: ${n.toLowerCase()} (${hoyISO()}). Hoy cuenta como día de formación.`;
+      });
+      grupo.appendChild(b);
+    });
+    rep.addEventListener("change", () => {
+      const p = leer();
+      p.competencias[comp] = { ...(p.competencias[comp] || {}), repasar: rep.checked, fecha: hoyISO() };
+      guardar(p); aviso.textContent = rep.checked ? "Apuntada para repasar." : "Quitada de repaso.";
+    });
+    pintar();
+  }
+
+  function iniciarEtapas(nav) {
+    const enlaces = [...nav.querySelectorAll("a[data-etapa]")];
+    const nb = document.querySelector("#quarto-header");
+    if (nb) document.documentElement.style.setProperty("--academia-navbar", nb.offsetHeight + "px");
+    const marcar = () => {
+      let actual = enlaces[0];
+      const corte = (nb ? nb.offsetHeight : 0) + nav.offsetHeight + 40;
+      for (const a of enlaces) {
+        const h = document.getElementById(a.dataset.etapa);
+        if (h && h.getBoundingClientRect().top - corte <= 0) actual = a;
+      }
+      let pasada = true;
+      for (const a of enlaces) {
+        if (a === actual) { a.setAttribute("aria-current", "step"); pasada = false; a.classList.remove("hecha"); }
+        else { a.removeAttribute("aria-current"); a.classList.toggle("hecha", pasada); }
+      }
+    };
+    document.addEventListener("scroll", marcar, { passive: true });
+    marcar();
+  }
+
+  // ---------- copiar ----------
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); return true; }
+    catch (e) {
+      const t = document.createElement("textarea"); t.value = texto; t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      t.remove(); return ok;
+    }
+  }
+  function iniciarCopiar(b) {
+    const origen = b.previousElementSibling;
+    if (!origen) return;
+    const vivo = document.createElement("span");
+    vivo.className = "visualmente-oculto"; vivo.setAttribute("aria-live", "polite");
+    b.after(vivo);
+    const rotulo = b.innerHTML;
+    b.addEventListener("click", async () => {
+      const ok = await copiar(origen.innerText.trim());
+      b.classList.toggle("copiado", ok);
+      b.innerHTML = ok ? '<i class="bi bi-clipboard-check" aria-hidden="true"></i> Copiada' : "No se pudo copiar";
+      vivo.textContent = ok ? "Texto copiado al portapapeles" : "No se pudo copiar";
+      setTimeout(() => { b.innerHTML = rotulo; b.classList.remove("copiado"); }, 2200);
+    });
+  }
+
+  // ---------- test ----------
+  function iniciarTest(t) {
+    const correcta = t.dataset.correcta;
+    t.querySelectorAll("ol > li").forEach((li, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.innerHTML = li.innerHTML; li.innerHTML = ""; li.appendChild(b);
+      b.addEventListener("click", () => {
+        t.querySelectorAll("ol button").forEach((x) => x.removeAttribute("data-resultado"));
+        b.dataset.resultado = String(i + 1) === correcta ? "bien" : "mal";
+        t.classList.add("respondida");
+      });
+    });
+  }
+
+  // ---------- Mi aprendizaje ----------
+  function pintarTablaProgreso(caja) {
+    const p = leer();
+    const filas = sesiones().map((s) => {
+      const c = p.competencias[s.competencia] || {};
+      return `<tr><td>${s.id}</td><td></td><td><select data-comp="${s.competencia}" aria-label="Estado de ${s.id}">
+        <option value="">Pendiente</option>${ESTADOS.map(([k, n]) => `<option value="${k}"${c.estado === k ? " selected" : ""}>${n}</option>`).join("")}
+        </select></td><td>${c.repasar ? "Sí" : ""}</td><td>${c.fecha || ""}</td></tr>`;
+    });
+    // La tabla se crea con el DOM: Quarto intenta interpretar «<table» escrito en un include.
+    const tabla = document.createElement("table");
+    tabla.className = "table tabla-progreso";
+    tabla.innerHTML = `<thead><tr><th>Sesión</th><th>Título</th><th>Estado</th><th>Repasar</th><th>Fecha</th></tr></thead><tbody>${filas.join("")}</tbody>`;
+    caja.replaceChildren(tabla);
+    caja.querySelectorAll("tbody tr").forEach((tr, i) => { tr.children[1].textContent = sesiones()[i].titulo; });
+    caja.querySelectorAll("select").forEach((sel) => sel.addEventListener("change", () => {
+      const q = leer();
+      if (sel.value) q.competencias[sel.dataset.comp] = { ...(q.competencias[sel.dataset.comp] || {}), estado: sel.value, fecha: hoyISO() };
+      else delete q.competencias[sel.dataset.comp];
+      guardar(q); pintarTablaProgreso(caja);
+    }));
+  }
+  function iniciarExportar(b) {
+    b.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(leer(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `${A.sitio}-progreso-${hoyISO()}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+  function iniciarImportar(input, aviso, alTerminar) {
+    input.addEventListener("change", async () => {
+      const f = input.files[0]; if (!f) return;
+      try {
+        const d = JSON.parse(await f.text());
+        if (!d || d.version !== 1 || typeof d.competencias !== "object") throw new Error("formato");
+        guardar(combinar(leer(), Object.assign(vacio(), d)));
+        aviso.textContent = `Importado y combinado: ${Object.keys(d.competencias).length} competencias. No se ha perdido nada de este navegador.`;
+        alTerminar();
+      } catch (e) { aviso.textContent = "Ese fichero no es una exportación válida de progreso."; }
+      input.value = "";
+    });
+  }
+
+  // ---------- arranque ----------
+  document.addEventListener("DOMContentLoaded", () => {
+    if (document.querySelector(".sesion-cabecera")) document.body.classList.add("academia-sesion");
+    if (document.querySelector(".portada-hero")) document.body.classList.add("academia-portada");
+    document.querySelectorAll("[data-mi-semana]").forEach(pintarSemana);
+    document.querySelectorAll("[data-sesion-hoy]").forEach(pintarHoy);
+    document.querySelectorAll("[data-itinerarios]").forEach(pintarItinerarios);
+    pintarListas();
+    document.querySelectorAll(".sesion-cierre").forEach(iniciarCierre);
+    document.querySelectorAll("nav.etapas").forEach(iniciarEtapas);
+    document.querySelectorAll(".academia-copiar").forEach(iniciarCopiar);
+    document.querySelectorAll(".test[data-correcta]").forEach(iniciarTest);
+    const tabla = document.querySelector("[data-tabla-progreso]");
+    if (tabla) pintarTablaProgreso(tabla);
+    document.querySelectorAll("[data-exportar]").forEach(iniciarExportar);
+    const imp = document.querySelector("[data-importar]");
+    if (imp) iniciarImportar(imp, document.querySelector("[data-importar-aviso]"), () => tabla && pintarTablaProgreso(tabla));
+  });
+})();
+</script>

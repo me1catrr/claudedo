@@ -1,0 +1,46 @@
+---
+title: "Trabajar con Claude"
+subtitle: "Bloque II · 20 sesiones de 30 minutos"
+toc: false
+---
+
+[Itinerario formativo]{.eyebrow}
+
+Del escritorio a los proyectos coordinados: aquí aprendes a **dirigir** a Claude Code, no solo a
+usarlo. Empieza por dónde se ejecuta cada sesión, sigue con Proyectos (beta) y termina dominando la
+sesión de Claude Code: explorar, planificar, autorizar y verificar.
+
+::: {.tarjeta}
+**Al terminar el bloque sabrás**
+
+- Elegir dónde trabajar (escritorio, nube o móvil) y qué ve cada sesión.
+- Organizar un proyecto con coordinador e hilos, distinguiendo lo nativo de tus convenciones.
+- Pedir un plan, revisarlo y aprobarlo antes de que se toque nada.
+- Comprobar qué ha cambiado de verdad al terminar.
+
+**Requiere:** Ecosistema Claude (bloque I).
+:::
+
+::: {.itinerario-unidad}
+## Escritorio, nube y móvil [4 sesiones]{.cuenta}
+
+```{=html}
+<ol class="lista-sesiones" data-lista-unidad="C10"></ol>
+```
+:::
+
+::: {.itinerario-unidad}
+## Proyectos (beta) [8 sesiones]{.cuenta}
+
+```{=html}
+<ol class="lista-sesiones" data-lista-unidad="C11"></ol>
+```
+:::
+
+::: {.itinerario-unidad}
+## Claude Code [8 sesiones]{.cuenta}
+
+```{=html}
+<ol class="lista-sesiones" data-lista-unidad="C4"></ol>
+```
+:::

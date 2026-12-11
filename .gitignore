@@ -34,3 +34,7 @@ c6-informes/_ejemplo/informe/*.html
 c6-informes/_ejemplo/informe/*.pdf
 c6-informes/_ejemplo/informe/*_files/
 c6-informes/_ejemplo/informe/.quarto/
+
+# Prototipo del rediseño (proyecto Quarto aparte): salidas generadas
+/prototipo/_site/
+/prototipo/.quarto/

@@ -7,6 +7,8 @@ project:
     - "*"
     - "!docs/**"
     - "!descargas/**"
+    # Prototipo del rediseño 0.4.0: proyecto Quarto aparte (cd prototipo && quarto preview).
+    - "!prototipo/**"
   resources:
     - "!docs/**"
     - descargas/*.txt

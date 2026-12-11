@@ -1,0 +1,3 @@
+/* ClaudeDo sobre la capa común «academia»: solo la marca. */
+:root { --marca: #5b34a8; --marca-fuerte: #4c2c8f; --marca-suave: #f1ecfb; }
+body.quarto-dark { --marca: #b49cf3; --marca-fuerte: #cdbcf8; --marca-suave: #2a2340; }

@@ -1,0 +1,18 @@
+/*-- scss:defaults --*/
+// Academia · capa común de ClaudeDo, ToolsDo y JuliaDo (prototipo 0.1.0).
+// Tema claro. El color de marca de cada sitio llega por CSS (--marca…), no por SCSS,
+// para que cada sitio lo declare sin tocar la extensión.
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !default;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !default;
+$font-size-root: 17px !default;
+$line-height-base: 1.65 !default;
+$headings-font-weight: 650 !default;
+$body-bg: #fbfaf8 !default;
+$body-color: #1f2328 !default;
+$primary: #5b34a8 !default;
+$link-color: #4c2c8f !default;
+$navbar-bg: #fbfaf8 !default;
+$navbar-fg: #3b4048 !default;
+$navbar-hl: #4c2c8f !default;
+$border-radius: 0.6rem !default;
+$code-color: #4c2c8f !default;

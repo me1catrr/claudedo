@@ -1,0 +1,23 @@
+title: Academia
+author: Rafael Castro Triguero
+version: 0.1.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    html:
+      theme:
+        light: [cosmo, academia.scss]
+        dark: [cosmo, academia.scss, academia-oscuro.scss]
+      respect-user-color-scheme: true
+      css: [academia.css]
+      filters: [academia.lua]
+      include-after-body: [academia-js.html]
+      toc: true
+      toc-title: "En esta página"
+      code-copy: true
+      page-navigation: true
+      grid:
+        sidebar-width: 260px
+        body-width: 760px
+        margin-width: 240px
+        gutter-width: 2rem

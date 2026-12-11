@@ -1,0 +1,177 @@
+---
+title: "Planificar antes de ejecutar"
+subtitle: "Aprende a controlar qué hará Claude Code antes de que modifique tu repositorio."
+sesion: "C4·2"
+duracion: 30
+ruta: "Trabajar con Claude / Claude Code / Planificación"
+competencia: "Ser capaz de revisar, corregir y aprobar un plan de trabajo de Claude Code."
+competencia-id: c4-plan
+toc: true
+---
+
+## Comprender {.etapa minutos="6"}
+
+Explorar, planificar y ejecutar son **tres momentos distintos**. En modo plan, Claude Code lee el
+proyecto y propone, pero no edita ficheros ni ejecuta órdenes que cambien algo. Tú decides cuándo
+se pasa del plan a la ejecución.
+
+::: {.concepto titulo="Qué tiene un buen plan"}
+Un plan que se puede aprobar dice cuatro cosas: **qué ficheros toca**, **en qué orden**, **cómo se
+comprobará** que funciona y **qué queda fuera**. Si le falta alguna, no lo apruebes todavía: pide
+que la complete.
+:::
+
+::: {#fig-plan fig-alt="Diagrama de flujo: tu petición pasa a exploración y luego a un plan. Tú lo revisas y hay tres salidas: aprobar (pasa a ejecutar), corregir (vuelve al plan) o descartar."}
+
+```{=html}
+<div class="figura-svg">
+<svg viewBox="0 0 760 230" role="img" aria-labelledby="fig-plan-t">
+  <title id="fig-plan-t">De la petición al plan aprobado</title>
+  <defs><marker id="pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="f-punta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="f-caja" x="10" y="80" width="120" height="56" rx="12"/>
+  <text class="f-texto" x="70" y="106" text-anchor="middle">Tu petición</text>
+  <text class="f-texto-suave" x="70" y="124" text-anchor="middle">qué y por qué</text>
+  <rect class="f-caja" x="170" y="80" width="120" height="56" rx="12"/>
+  <text class="f-texto" x="230" y="106" text-anchor="middle">Exploración</text>
+  <text class="f-texto-suave" x="230" y="124" text-anchor="middle">solo lectura</text>
+  <rect class="f-caja" x="330" y="80" width="120" height="56" rx="12"/>
+  <text class="f-texto" x="390" y="106" text-anchor="middle">Plan</text>
+  <text class="f-texto-suave" x="390" y="124" text-anchor="middle">ficheros · orden · prueba</text>
+  <rect class="f-marca" x="490" y="80" width="120" height="56" rx="12"/>
+  <text class="f-texto" x="550" y="106" text-anchor="middle">Tu revisión</text>
+  <text class="f-texto-suave" x="550" y="124" text-anchor="middle">tú decides</text>
+  <path class="f-flecha" d="M130 108 H166" marker-end="url(#pf)"/>
+  <path class="f-flecha" d="M290 108 H326" marker-end="url(#pf)"/>
+  <path class="f-flecha" d="M450 108 H486" marker-end="url(#pf)"/>
+  <rect class="f-ok" x="650" y="20" width="100" height="44" rx="10"/>
+  <text class="f-texto" x="700" y="47" text-anchor="middle">Aprobar</text>
+  <rect class="f-caja" x="650" y="86" width="100" height="44" rx="10"/>
+  <text class="f-texto" x="700" y="113" text-anchor="middle">Corregir</text>
+  <rect class="f-mal" x="650" y="152" width="100" height="44" rx="10"/>
+  <text class="f-texto" x="700" y="179" text-anchor="middle">Descartar</text>
+  <path class="f-flecha" d="M610 100 L646 44" marker-end="url(#pf)"/>
+  <path class="f-flecha" d="M610 108 H646" marker-end="url(#pf)"/>
+  <path class="f-flecha" d="M610 116 L646 172" marker-end="url(#pf)"/>
+  <path class="f-flecha" d="M700 130 C700 215 390 215 390 140" marker-end="url(#pf)" stroke-dasharray="4 4"/>
+  <text class="f-texto-suave" x="545" y="212" text-anchor="middle">una corrección concreta, y nuevo plan</text>
+  <text class="f-texto-suave" x="700" y="14" text-anchor="middle">pasa a ejecutar</text>
+</svg>
+</div>
+```
+
+De la petición al plan aprobado. La exploración y el plan no modifican nada; la decisión es tuya
+(aprobar, corregir o descartar). Esquema provisional en SVG; en la versión final, figura TikZ.
+:::
+
+## Observar {.etapa minutos="4"}
+
+::: {.laboratorio titulo="Ejemplo ilustrativo (no es una sesión real)"}
+**Petición:** «Añade un filtro paso banda a la función de preprocesado».
+
+**Plan devuelto:** modificar `filtrado.jl` y `preprocesado.jl`, y ejecutar el script de ejemplo.
+
+**Dos defectos que conviene ver:**
+
+1. No prevé **ninguna prueba**: «ejecutar el ejemplo» no comprueba nada.
+2. Toca `preprocesado.jl` sin explicar por qué: un fichero de más.
+
+**Corrección pedida:** «Limita el cambio a `filtrado.jl` y añade una prueba con una señal sintética de
+respuesta conocida. No modifiques nada todavía».
+:::
+
+## Practicar {.etapa minutos="12"}
+
+Trabajas sobre un repositorio de ensayo con una función Julia de filtrado de EEG **sintético**.
+
+::: {.warp titulo="① Abre Claude Code en modo plan" carpeta="~/Proyectos/ensayo-eeg" provisional="true"}
+```zsh
+claude --permission-mode plan
+```
+
+[El aviso de la parte inferior indica el modo plan.]{.esperado}
+:::
+
+Pide, con tus palabras:
+
+> Propón cómo añadir un filtro paso banda de 1 a 40 Hz, con una prueba frente a un oráculo
+> analítico. No modifiques nada.
+
+Revisa el plan con la lista de la sesión (ficheros, orden, prueba, tolerancia y qué queda fuera) y
+pide **una sola** corrección concreta.
+
+::: {.consulta modalidad="Revisión" titulo="Profundiza con ChatGPT"}
+Pega en ChatGPT el plan que te ha devuelto Claude Code, debajo de esta consulta:
+
+::: {.consulta-texto}
+Revisa críticamente este plan de modificación de código científico. Identifica posibles errores
+matemáticos, riesgos de implementación y pruebas que falten. Explícame tus observaciones antes de
+proponer instrucciones para Claude Code.
+:::
+
+Cuando lo tengas claro, vuelve a Claude Code con esta etiqueta y la respuesta de ChatGPT debajo:
+
+::: {.devolver-texto}
+Revisión externa: valórala, dime con qué estás de acuerdo y con qué no, y no ejecutes nada todavía.
+:::
+
+[Solo se copia al portapapeles: no se envía nada. No pegues datos clínicos, rutas privadas ni
+secretos.]{.consulta-privacidad}
+:::
+
+## Verificar {.etapa minutos="5"}
+
+::: {.precaucion}
+Un `git status` vacío **no basta**: no detecta un commit nuevo ni lo que haya pasado fuera del
+repositorio.
+:::
+
+::: {.warp titulo="⓪ Antes de la sesión: apunta el commit de partida" carpeta="~/Proyectos/ensayo-eeg" provisional="true"}
+```zsh
+git rev-parse HEAD > /tmp/inicio.txt
+```
+:::
+
+::: {.warp titulo="② Después: mismo commit y nada modificado" carpeta="~/Proyectos/ensayo-eeg" provisional="true"}
+```zsh
+git rev-parse HEAD | diff - /tmp/inicio.txt && git status --short
+```
+
+[Ninguna salida.]{.esperado}
+:::
+
+::: {.verificacion titulo="Efectos fuera del repositorio"}
+Repasa en la sesión las herramientas que ha usado Claude. En modo plan solo debería haber
+**lecturas y búsquedas**: ninguna orden que escriba, instale o use la red.
+:::
+
+## Consolidar {.etapa minutos="3"}
+
+::: {.autoevaluacion}
+::: {.test data-correcta="3"}
+¿Qué le falta a un plan para que lo apruebes?
+
+1. Una estimación del tiempo que tardará en ejecutarse.
+2. Una lista de todas las funciones del repositorio.
+3. Cómo se comprobará que el cambio funciona.
+4. El modelo exacto con el que se generó el plan.
+
+::: {.retro}
+Sin una comprobación prevista no sabrás si el cambio es correcto. Las otras opciones pueden ser
+útiles, pero no deciden la aprobación.
+:::
+:::
+
+::: {.test data-correcta="2"}
+Terminas en modo plan y `git status --short` no muestra nada. ¿Qué puedes afirmar?
+
+1. Que Claude no ha hecho ningún cambio de ningún tipo.
+2. Que no hay ficheros modificados ni nuevos sin commit.
+3. Que el commit actual es el mismo que al empezar.
+4. Que ninguna orden ha usado la red durante la sesión.
+
+::: {.retro}
+`git status` solo mira el árbol de trabajo. El commit se compara con `/tmp/inicio.txt`, y la red,
+repasando las herramientas usadas.
+:::
+:::
+:::

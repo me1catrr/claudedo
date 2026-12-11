@@ -1,0 +1,8 @@
+---
+title: "Prácticas"
+subtitle: "Fuera del prototipo"
+toc: false
+---
+
+Aquí irán los laboratorios largos que combinan varias sesiones (por ejemplo, un proyecto beta de
+ensayo de principio a fin). Esta página no forma parte de las cinco piezas del prototipo.

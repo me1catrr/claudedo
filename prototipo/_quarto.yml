@@ -1,0 +1,58 @@
+# Prototipo navegable del rediseño 0.4.0 (§13 del documento maestro).
+# Proyecto Quarto independiente: el sitio publicado no lo incluye.
+# Vista previa: cd prototipo && quarto preview
+project:
+  type: website
+  output-dir: _site
+
+lang: es
+
+website:
+  title: "ClaudeDo"
+  description: "Aprende Claude haciendo"
+  favicon: marca.svg
+  page-navigation: true
+  navbar:
+    logo: marca.svg
+    logo-alt: "ClaudeDo"
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: aprender/trabajar-con-claude.qmd
+        text: Aprender
+      - href: practicas.qmd
+        text: Prácticas
+      - href: mi-aprendizaje.qmd
+        text: Mi aprendizaje
+      - href: actualidad.qmd
+        text: Actualidad
+  sidebar:
+    - id: aprender
+      title: "Aprender"
+      style: floating
+      collapse-level: 1
+      contents:
+        - section: "I · Comprender la IA"
+          contents: []
+        - section: "II · Trabajar con Claude"
+          contents:
+            - href: aprender/trabajar-con-claude.qmd
+              text: "Itinerario del bloque"
+            - href: c4-claude-code/s2-plan.qmd
+              text: "Planificar antes de ejecutar"
+        - section: "III · Programar e investigar"
+          contents: []
+        - section: "IV · Personalización y agentes"
+          contents: []
+        - section: "V · Consulta profesional"
+          contents: []
+  page-footer:
+    left: "ClaudeDo · prototipo del rediseño 0.4.0 · contenido CC BY-SA 4.0, código MIT"
+    right:
+      - text: "Sobre ClaudeDo"
+        href: sobre.qmd
+
+format:
+  academia-html:
+    css: claudedo.css
+    include-in-header: catalogo.html

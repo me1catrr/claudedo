@@ -1,0 +1,8 @@
+---
+title: "Actualidad"
+subtitle: "Al día con Claude · fuera del prototipo"
+toc: false
+---
+
+Aquí irán la revisión semanal de novedades de Claude y Claude Code y el historial de ediciones
+(hoy, «Actualizaciones» del sitio publicado). Esta página no forma parte del prototipo.
