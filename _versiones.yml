@@ -15,13 +15,37 @@
 #   claude_code_instalada = binario con el que se ejecutó la última comprobación.
 versiones:
   curso:
-    version: "0.3.0"
-    actualizado: "25/11/2026"
-    claude_code_consultada: "2.1.332 (25/11/2026)"
-    claude_code_integrada: "2.1.332"
-    claude_code_comprobada: "2.1.330 (aplicación de escritorio); ninguna comprobación se declara hecha en 2.1.332"
-    modelos: "Claude Fable 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5 (documentación del 25/11/2026)"
+    version: "0.3.1"
+    actualizado: "11/12/2026"
+    claude_code_consultada: "2.1.345 (11/12/2026)"
+    claude_code_integrada: "2.1.345"
+    claude_code_comprobada: "2.1.345 (sesión en la nube) para lo marcado como ejecución en la 0.3.1; lo anterior, con 2.1.330"
+    modelos: "Claude Fable 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5 (documentación del 11/12/2026, sin cambios)"
     historial:
+      - version: "0.3.1"
+        fecha: "11/12/2026"
+        claude_code: "2.1.333 a 2.1.345 (changelog leído; texto contrastado con la documentación vigente)"
+        comprobada: "2.1.345"
+        modelos: "Fable 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5 (sin cambios)"
+        resumen: >-
+          Edición correctiva: integra las novedades de Claude Code de la 2.1.333 a la 2.1.345 que
+          importan para aprender, corrige fechas de retirada que ya habían pasado y ajusta la portada
+          (número de ejercicios y estado de las unidades).
+        cambios:
+          - {unidad: C1, seccion: c1-1, etiqueta: "C1.1", texto: "Sonnet 4.5 se retiró el 30/11/2026; aviso mínimo de 60 días antes de retirar un modelo", evidencia: "documentación"}
+          - {unidad: C4, seccion: c4-3, etiqueta: "C4.3", texto: "`acceptEdits` vuelve a preguntar antes de `mv` (2.1.340), con la discrepancia frente a la documentación de modos declarada", evidencia: "changelog (la documentación aún dice lo contrario)"}
+          - {unidad: C4, seccion: c4-5, etiqueta: "C4.5", texto: "Umbral de compactación automática hacia 400 000 tokens en los modelos de 1M (2.1.334) y `/autocompact`", evidencia: "changelog"}
+          - {unidad: C4, seccion: c4-7, etiqueta: "C4.7", texto: "El modo rápido de Opus 4.8 ya se retiró (30/11/2026); `/model` oculta los modelos retirados (2.1.336) y busca si hay más de 25 (2.1.334)", evidencia: "documentación y changelog"}
+          - {unidad: C5, seccion: c5-4, etiqueta: "C5.4", texto: "`/code-review` sigue `REVIEW.md` de la raíz (2.1.333) y de las subcarpetas (2.1.334)", evidencia: "documentación"}
+          - {unidad: C7, seccion: c7-5, etiqueta: "C7.5", texto: "Evento de hook `Interrupt` (2.1.335)", evidencia: "documentación"}
+          - {unidad: C7, seccion: c7-6, etiqueta: "C7.6", texto: "`claude mcp add --web` añade un servidor remoto como conector de claude.ai (2.1.335)", evidencia: "documentación y `--help` 2.1.345"}
+          - {unidad: C7, seccion: c7-8, etiqueta: "C7.8", texto: "`claude plugin validate` comprobado: aviso de `bin/` (2.1.336) y código 1 con `--strict`; `/plugin install` con dirección git (2.1.337)", evidencia: "ejecución (2.1.345) y changelog"}
+          - {unidad: C8, seccion: c8-1, etiqueta: "C8.1", texto: "Código 1 si el modo auto no pudo comprobar una acción (2.1.337); parada ante la sesión de otra cuenta (2.1.341); `mv` en `acceptEdits` desatendido (2.1.340)", evidencia: "changelog y `--help` 2.1.345"}
+          - {unidad: C8, seccion: c8-8, etiqueta: "C8.8", texto: "El sandbox oculta las credenciales guardadas (2.1.341); `autoAllowBashIfSandboxed` ya no aprueba en modo auto (2.1.345)", evidencia: "documentación y changelog"}
+        pendientes:
+          - "Comprobar en una sesión real que `acceptEdits` pregunta antes de `mv` (la documentación de modos aún dice que no)."
+          - "La 2.1.345 es la versión `next` del 11/12/2026; `latest` es la 2.1.341 y `stable` la 2.1.332."
+          - "Siguen vigentes los pendientes de la 0.3.0 que no se han ejecutado."
       - version: "0.3.0"
         fecha: "25/11/2026"
         claude_code: "2.1.310 a 2.1.332 (changelog leído; texto contrastado con la documentación vigente)"
@@ -90,10 +114,10 @@ versiones:
       - {version: "0.2.0", fecha: "23/10/2026", cambio: "Diez temas, historia de la IA y línea temporal"}
       - {version: "0.3.0", fecha: "23/10/2026", cambio: "Auditoría: atención causal, objetivo de entrenamiento, softmax, seudonimización, vigencia del Reglamento de IA, resolución de la FFT"}
   C1:
-    version: "0.3.0"
-    actualizado: "25/11/2026"
+    version: "0.3.1"
+    actualizado: "11/12/2026"
     verificacion: "25/11/2026"
-    claude_code_documentada: "2.1.332"
+    claude_code_documentada: "2.1.345"
     claude_code_instalada: "2.1.306"
     estado: pendiente de revisión
     nota: "Planes, límites y condiciones de datos leídos mediante resúmenes automáticos de las páginas oficiales; el código de la práctica y los ejercicios numéricos sí se han ejecutado. 25/11/2026: modelos, precios y retiradas contrastados con la documentación de la plataforma (lectura directa); la protección del correo de la cuenta, solo changelog; ninguna orden nueva ejecutada"
@@ -101,6 +125,7 @@ versiones:
       - {version: "0.1.0", fecha: "23/10/2026", cambio: "Esqueleto generado desde temario.yml"}
       - {version: "0.2.0", fecha: "23/10/2026", cambio: "Primera redacción completa: nueve temas, práctica con datos sintéticos, ejercicios y diapositivas"}
       - {version: "0.3.0", fecha: "25/11/2026", cambio: "Fable 5.2 y datos de modelos centralizados; esfuerzo y superficies; protección del correo de la cuenta; ejercicio sobre identificadores"}
+      - {version: "0.3.1", fecha: "11/12/2026", cambio: "Sonnet 4.5 ya retirada (30/11/2026); aviso mínimo de 60 días antes de retirar un modelo"}
   C2:
     version: "0.3.0"
     actualizado: "25/11/2026"
@@ -126,10 +151,10 @@ versiones:
       - {version: "0.2.0", fecha: "23/10/2026", cambio: "Primera redacción completa: diez temas, ejercicio rama-cambio-pruebas-diff-integración, worktrees"}
       - {version: "0.3.0", fecha: "25/11/2026", cambio: "Limpieza de worktrees al salir y con claude -p; worktrees y sandbox; ejercicio nuevo"}
   C4:
-    version: "0.3.0"
-    actualizado: "25/11/2026"
+    version: "0.3.1"
+    actualizado: "11/12/2026"
     verificacion: "25/11/2026"
-    claude_code_documentada: "2.1.332"
+    claude_code_documentada: "2.1.345"
     claude_code_instalada: "2.1.330"
     estado: pendiente de revisión
     nota: "Opciones y subcomandos contrastados con claude --help 2.1.306 y claude doctor; instalación en macOS/Windows y la sesión interactiva de la práctica NO se ejecutaron (requieren cuenta y red); modos y reglas de permisos según la documentación 2.1.309. 25/11/2026: --help, --permission-mode default/manual, --max-turns y el aviso de comodines comprobados con el binario 2.1.330 (sin llamadas a la red); el resto, con la documentación de 2.1.332 o el changelog"
@@ -137,11 +162,12 @@ versiones:
       - {version: "0.1.0", fecha: "23/10/2026", cambio: "Esqueleto generado desde temario.yml"}
       - {version: "0.2.0", fecha: "23/10/2026", cambio: "Primera redacción completa: nueve temas, simulación de permisos con pruebas Deno, CLAUDE.md, coste y comandos cambiados"}
       - {version: "0.3.0", fecha: "25/11/2026", cambio: "Modos de permiso vigentes y modo inicial, reglas allow seguras, ajustes que endurecen los límites, modelos y alias, esfuerzo y ultrathink, ventanas de uso y modo rápido; cinco ejercicios nuevos"}
+      - {version: "0.3.1", fecha: "11/12/2026", cambio: "acceptEdits vuelve a preguntar antes de mv (2.1.340; discrepancia con la documentación declarada); modo rápido de Opus 4.8 ya retirado; /model oculta retirados; umbral de compactación automática hacia 400K"}
   C5:
-    version: "0.3.0"
-    actualizado: "25/11/2026"
+    version: "0.3.1"
+    actualizado: "11/12/2026"
     verificacion: "25/11/2026"
-    claude_code_documentada: "2.1.332"
+    claude_code_documentada: "2.1.345"
     claude_code_instalada: "2.1.306"
     estado: pendiente de revisión
     nota: "Código de _ejemplo ejecutado: 10 pruebas pytest (Python 3.14, uv) y 10 aserciones Test (Julia 1.12.3); la migración desde MATLAB no se contrastó con MATLAB (no instalado); diálogos con Claude ilustrativos. 25/11/2026: /code-review y /security-review contrastados con la documentación vigente, no ejecutados"
@@ -149,6 +175,7 @@ versiones:
       - {version: "0.1.0", fecha: "23/10/2026", cambio: "Esqueleto generado desde temario.yml"}
       - {version: "0.2.0", fecha: "23/10/2026", cambio: "Primera redacción completa: nueve temas, ejemplo en Python y Julia con pruebas, depuración, migración MATLAB-Julia"}
       - {version: "0.3.0", fecha: "25/11/2026", cambio: "Órdenes de revisión incluidas (/code-review y /security-review) y ejercicio sobre cómo tratar sus hallazgos"}
+      - {version: "0.3.1", fecha: "11/12/2026", cambio: "/code-review sigue REVIEW.md (raíz 2.1.333; subcarpetas 2.1.334)"}
   C6:
     version: "0.2.1"
     actualizado: "25/11/2026"
@@ -162,22 +189,23 @@ versiones:
       - {version: "0.2.0", fecha: "23/10/2026", cambio: "Primera redacción completa: ocho temas, cinco casos sintéticos, Excel, informe Quarto, lotes y laboratorios"}
       - {version: "0.2.1", fecha: "25/11/2026", cambio: "Mención de Typst como alternativa para PDF en Quarto (no usada ni probada en el curso)"}
   C7:
-    version: "0.3.0"
-    actualizado: "25/11/2026"
-    verificacion: "25/11/2026"
-    claude_code_documentada: "2.1.332"
-    claude_code_instalada: "2.1.330"
+    version: "0.3.1"
+    actualizado: "11/12/2026"
+    verificacion: "11/12/2026"
+    claude_code_documentada: "2.1.345"
+    claude_code_instalada: "2.1.345"
     estado: pendiente de revisión
     nota: "Hooks, skill y servidor MCP probados FUERA de Claude Code (JSON de muestra, pytest, cliente del SDK mcp 2.3.0); PowerShell 7.6.8 sobre macOS; claude mcp add y el funcionamiento dentro de una sesión no se ejecutaron; plugins solo de la visión general. 25/11/2026: 14/14 comprobaciones de hooks (Zsh); validar-comando.sh probado con entradas de PreSkillShellCommand fuera de Claude Code; claude mcp add-json, plugin validate y --plugin-dir contrastados con --help 2.1.330, no ejecutados; PowerShell no repetido (pwsh no disponible); plugins contrastados con plugins-reference.md"
     historial:
       - {version: "0.1.0", fecha: "23/10/2026", cambio: "Esqueleto generado desde temario.yml"}
       - {version: "0.2.0", fecha: "23/10/2026", cambio: "Primera redacción completa: mapa de mecanismos, skill, hooks, subagente y servidor MCP con pruebas"}
       - {version: "0.3.0", fecha: "25/11/2026", cambio: "PreSkillShellCommand, onFailure, shell y Monitor en hooks; add-json y tareas MCP; engines y validación de plugins; diálogo de confianza; cuatro ejercicios y un ejercicio autónomo nuevos"}
+      - {version: "0.3.1", fecha: "11/12/2026", cambio: "Evento Interrupt (2.1.335); claude mcp add --web (2.1.335); plugin validate comprobado con 2.1.345 (aviso de bin/, --strict); /plugin install con dirección git (2.1.337)"}
   C8:
-    version: "0.3.0"
-    actualizado: "25/11/2026"
+    version: "0.3.1"
+    actualizado: "11/12/2026"
     verificacion: "25/11/2026"
-    claude_code_documentada: "2.1.332"
+    claude_code_documentada: "2.1.345"
     claude_code_instalada: "2.1.330"
     estado: pendiente de revisión
     nota: "Ejecutor de tareas probado con un claude falso (15 comprobaciones Zsh; PowerShell 7.6.8 en macOS); YAML de Actions y plist validados solo sintácticamente; ninguna llamada real a Claude Code no interactivo, Actions, Docker ni launchctl; GSD sin verificar en su repositorio. 25/11/2026: la prueba escribía su primer registro en registro-tarea.log (versionado); corregida para usar solo una carpeta temporal y comprobar que no cambia el repositorio: 16/16 comprobaciones Zsh (PowerShell no, pwsh no disponible); --max-turns y el código de una opción desconocida comprobados con el binario 2.1.330; códigos de salida de claude -p por versión, solo changelog"
@@ -185,6 +213,7 @@ versiones:
       - {version: "0.1.0", fecha: "23/10/2026", cambio: "Esqueleto generado desde temario.yml"}
       - {version: "0.2.0", fecha: "23/10/2026", cambio: "Primera redacción completa: modo no interactivo con límites, subagentes y equipos, worktrees, Actions, seguridad y evaluación de GSD"}
       - {version: "0.3.0", fecha: "25/11/2026", cambio: "Códigos de salida de claude -p, que nada se quede esperando, /loop y tareas de 30 días; model y effort de subagentes y /tasks; worktrees y sandbox; autoAllowBashIfSandboxed; cuatro ejercicios nuevos"}
+      - {version: "0.3.1", fecha: "11/12/2026", cambio: "Nuevos casos de código 1 en claude -p (2.1.337) y parada ante sesión de otra cuenta (2.1.341); mv en acceptEdits desatendido; el sandbox oculta credenciales (2.1.341); autoAllowBashIfSandboxed no aprueba en modo auto (2.1.345)"}
   C9:
     version: "0.3.0"
     actualizado: "25/11/2026"

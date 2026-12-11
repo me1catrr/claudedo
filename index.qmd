@@ -90,13 +90,13 @@ para comprobar lo que entrega.
 :::
 
 ::: {.pieza}
-**Ejercicios.** 100 preguntas de autoevaluación dentro del texto; las respuestas se
+**Ejercicios.** 117 preguntas de autoevaluación dentro del texto; las respuestas se
 guardan solo en tu navegador.
 :::
 
 ::: {.pieza}
 **Versión comprobada.** Bajo el título, la versión de la unidad y la de Claude Code con
-la que se contrastó; las novedades posteriores, en cajas ✦ fucsia.
+la que se contrastó; si una novedad aún no está integrada, aparece en una caja ✦ fucsia.
 :::
 
 ::: {.pieza}
@@ -108,26 +108,22 @@ en [`datos/sinteticos`](https://github.com/me1catrr/claudedo/tree/main/datos/sin
 
 ## Novedades
 
-**Edición 0.3.0 · {{< var claude-code.fecha >}}.** El curso está al día con Claude Code
-**{{< var claude-code.integrada >}}** y con los modelos {{< var modelos.fable.corto >}},
+**Edición 0.3.1 · {{< var claude-code.fecha >}}.** Edición correctiva: el curso está al día con
+Claude Code **{{< var claude-code.integrada >}}** y con los modelos {{< var modelos.fable.corto >}},
 {{< var modelos.opus.corto >}}, {{< var modelos.sonnet.corto >}} y {{< var modelos.haiku.corto >}}.
-Las novedades de la {{< var claude-code.desde >}} en adelante que importan para aprender ya forman
-parte del texto de cada unidad. Lo comprobado en ejecución se hizo con la
-{{< var claude-code.comprobada >}}; el resto se contrastó con la documentación oficial. Lo más
-destacado:
+Integra lo que importa para aprender de la {{< var claude-code.desde >}} en adelante y corrige datos
+que habían caducado. Lo más destacado:
 
 ::: {.novedades-lista}
-- [C1.1 · Modelos](c1-claude-web/index.qmd#c1-1): Fable 5.2 sustituye a Fable 5.1, más barata; datos
-  de los modelos contrastados y centralizados.
-- [C4.3 · Permisos](c4-claude-code/index.qmd#c4-3): modos de permiso vigentes, escrituras fuera de las
-  carpetas de trabajo y reglas `allow` seguras.
-- [C4.7 · Coste y modelos](c4-claude-code/index.qmd#c4-7): niveles de esfuerzo, `ultrathink` y la
-  ventana de uso de cinco horas.
-- [C7.5 · Hooks](c7-extender/index.qmd#c7-5): el evento `PreSkillShellCommand`, `onFailure` y los
-  límites de ejecución.
-- [C8.1 · Modo no interactivo](c8-automatizar/index.qmd#c8-1): códigos de salida de `claude -p`,
-  `denyInsteadOfPrompting` y tareas programadas de hasta 30 días.
-- [C9.2 · Coste](c9-api/index.qmd#c9-2): esfuerzo en la API y precios con caché y lotes.
+- [C4.3 · Permisos](c4-claude-code/index.qmd#c4-3): `acceptEdits` vuelve a preguntar antes de `mv`
+  (y una discrepancia con la documentación que conviene conocer).
+- [C4.7 · Coste y modelos](c4-claude-code/index.qmd#c4-7): el modo rápido de Opus 4.8 ya se retiró;
+  `/model` oculta los modelos retirados.
+- [C5.4 · Revisión](c5-programar/index.qmd#c5-4): `/code-review` sigue las reglas de `REVIEW.md`.
+- [C7.8 · Plugins](c7-extender/index.qmd#c7-8): `claude plugin validate` comprobado en ejecución.
+- [C8.1 · Modo no interactivo](c8-automatizar/index.qmd#c8-1): nuevos casos de código de salida 1 y
+  sesiones de otra cuenta.
+- [C8.8 · Seguridad](c8-automatizar/index.qmd#c8-8): el sandbox oculta tus credenciales guardadas.
 :::
 
 Todo el detalle (qué se cambió, dónde, cómo se comprobó y qué queda pendiente) está en
@@ -141,8 +137,8 @@ Todo el detalle (qué se cambió, dónde, cómo se comprobó y qué queda pendie
 
 | Id | Unidad | Nivel | Estado del texto |
 |---|---|---|---|
-| C0 | [Fluidez en IA, fundamentos e historia](c0-fluidez/index.qmd) | Básico | Redactada y auditada |
-| C1 | [Claude y el ecosistema Anthropic](c1-claude-web/index.qmd) | Básico | Redactada; en revisión |
+| C0 | [Fluidez en IA, fundamentos e historia](c0-fluidez/index.qmd) | Básico | Borrador auditado |
+| C1 | [Claude y el ecosistema Anthropic](c1-claude-web/index.qmd) | Básico | Borrador en revisión |
 
 :::
 
@@ -152,11 +148,11 @@ Todo el detalle (qué se cambió, dónde, cómo se comprobó y qué queda pendie
 
 | Id | Unidad | Nivel | Estado del texto |
 |---|---|---|---|
-| C2 | [Preparación del entorno y terminal](c2-terminal/index.qmd) | Básico | Redactada; en revisión |
-| C3 | [Git, GitHub y worktrees](c3-git/index.qmd) | Intermedio | Redactada; en revisión |
-| C4 | [Claude Code: fundamentos y trabajo cotidiano](c4-claude-code/index.qmd) | Intermedio | Redactada; en revisión |
-| C5 | [Programación profesional asistida por IA](c5-programar/index.qmd) | Intermedio | Redactada; en revisión |
-| C6 | [Excel, datos, Quarto e informes](c6-informes/index.qmd) | Intermedio | Redactada; en revisión |
+| C2 | [Preparación del entorno y terminal](c2-terminal/index.qmd) | Básico | Borrador en revisión |
+| C3 | [Git, GitHub y worktrees](c3-git/index.qmd) | Intermedio | Borrador en revisión |
+| C4 | [Claude Code: fundamentos y trabajo cotidiano](c4-claude-code/index.qmd) | Intermedio | Borrador en revisión |
+| C5 | [Programación profesional asistida por IA](c5-programar/index.qmd) | Intermedio | Borrador en revisión |
+| C6 | [Excel, datos, Quarto e informes](c6-informes/index.qmd) | Intermedio | Borrador en revisión |
 
 :::
 
@@ -166,9 +162,9 @@ Todo el detalle (qué se cambió, dónde, cómo se comprobó y qué queda pendie
 
 | Id | Unidad | Nivel | Estado del texto |
 |---|---|---|---|
-| C7 | [Personalización: CLAUDE.md, skills, hooks y MCP](c7-extender/index.qmd) | Avanzado | Redactada; en revisión |
-| C8 | [Automatización, agentes y entornos avanzados](c8-automatizar/index.qmd) | Avanzado | Redactada; en revisión |
-| C9 | [API, investigación y proyectos integradores](c9-api/index.qmd) *(opcional)* | Avanzado | Redactada; en revisión |
+| C7 | [Personalización: CLAUDE.md, skills, hooks y MCP](c7-extender/index.qmd) | Avanzado | Borrador en revisión |
+| C8 | [Automatización, agentes y entornos avanzados](c8-automatizar/index.qmd) | Avanzado | Borrador en revisión |
+| C9 | [API, investigación y proyectos integradores](c9-api/index.qmd) *(opcional)* | Avanzado | Borrador en revisión |
 
 :::
 

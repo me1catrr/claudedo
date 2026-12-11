@@ -30,20 +30,20 @@ creacion:
   periodo: "octubre de 2026"
   claude-code: "2.1.300 a 2.1.311"
 revision:
-  fecha: "25 de noviembre de 2026"
-  claude-code: "2.1.330"
+  fecha: "11 de diciembre de 2026"
+  claude-code: "2.1.345"
 claude-code:
-  consultada: "2.1.332"
-  integrada: "2.1.332"
-  comprobada: "2.1.330"
-  desde: "2.1.310"
-  fecha: "25 de noviembre de 2026"
+  consultada: "2.1.345"
+  integrada: "2.1.345"
+  comprobada: "2.1.345 (parcial; el resto, 2.1.330)"
+  desde: "2.1.333"
+  fecha: "11 de diciembre de 2026"
 novedades:
-  analizada: "2.1.332"
-  desde: "2.1.310"
-  fecha: "25 de noviembre de 2026"
+  analizada: "2.1.345"
+  desde: "2.1.333"
+  fecha: "11 de diciembre de 2026"
 modelos:
-  consulta: "25-11-2026"
+  consulta: "11-12-2026"
   contexto: "1 millón de tokens"
   salida: "128 000 tokens"
   fable:
