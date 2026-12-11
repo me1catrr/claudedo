@@ -1,9 +1,24 @@
-# Estado del curso de la vía C
+# Estado de ClaudeDo
 
 Documento vivo. Léelo (junto con `git log`) antes de continuar en una sesión nueva.
-Rama de trabajo: `docs/curso-claude-completo`. Plan: [PLAN.md](PLAN.md).
+GitHub (`main`) es la fuente de verdad; el `git push` lo ejecuta el responsable. Plan vigente:
+propuesta de reorganización v3, aprobada el 11/12/2026 (resumen en [DECISIONES.md](DECISIONES.md));
+[PLAN.md](PLAN.md) es el plan original, histórico. Las notas antiguas citan la «vía C» y rutas
+`claude/…`: son anteriores a la separación del repositorio.
 
 ## Última actualización
+**Edición 0.3.1 · 11/12/2026** (correctiva, en la rama `claude/project-thread-7xrkko`, sin publicar):
+changelog 2.1.333–2.1.345 leído; novedades integradas en C1, C4, C5, C7 y C8 (selección y descartes en
+[NOVEDADES.md](NOVEDADES.md)); fechas de retirada vencidas corregidas (Sonnet 4.5, modo rápido de
+Opus 4.8); portada: 117 ejercicios, estados «Borrador…» coherentes con las cabeceras, Novedades 0.3.1.
+Ejecutado con el binario 2.1.345 de una sesión en la nube, sin llamadas al modelo: `--help`,
+`claude mcp add --help` y `claude plugin validate` sobre un plugin mínimo. **No ejecutado** en esa sesión
+(no hay Quarto, Julia ni Deno): `quarto render`, pruebas web, Deno y scripts Julia; hay que pasarlos en
+un Mac antes de publicar. **Siguiente:** estructura 0.4.0 según la v3 (temario por bloques I–V,
+plantilla de sesión de 30 min, retirada de diapositivas) y prototipo (Claude + ChatGPT, modo plan,
+Proyectos beta).
+
+**Edición anterior:**
 **Edición 0.3.0 · 25/11/2026** («Actualiza ClaudeDo», procedimiento en [ACTUALIZAR.md](ACTUALIZAR.md)):
 changelog 2.1.310–2.1.332 leído; novedades integradas en C1–C9 (selección y descartes en
 [NOVEDADES.md](NOVEDADES.md)); modelos Fable 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5 en `modelos`
@@ -85,7 +100,8 @@ configuración global del responsable entregado aparte (fuera del repositorio).
 - Publicación: al cerrar cada fase, `main` local queda adelantado por avance rápido; el responsable ejecuta `git push` (el entorno aislado no llega a GitHub).
 
 ## Problemas conocidos
-- Fuera de la vía C: las 58 páginas M/J/L/R con `other-links: href: slides.qmd` enlazan a un fichero que no existe en `_site/` (debería ser `slides.html`). Sin tocar: es decisión del responsable. `generar_estructura.jl` (línea 216) sigue generando `slides.qmd` en los esqueletos nuevos.
+- Ninguno abierto en este repositorio. (La nota sobre páginas M/J/L/R se refería al repositorio de
+  origen, anterior a la separación.)
 
 ## Notas de entorno
 - uv necesita `dangerouslyDisableSandbox` (caché `~/.cache/uv` fuera del sandbox). Playwright de pip espera Chromium 1248; se usa el headless shell ya en caché (`PLAYWRIGHT_CHROMIUM` para otra ruta).

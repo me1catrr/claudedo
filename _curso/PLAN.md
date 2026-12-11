@@ -1,5 +1,9 @@
 # Plan: curso completo de Claude y Claude Code (vía C de Resonancia)
 
+> **Histórico.** Plan original de octubre de 2026, anterior a la separación de ClaudeDo. Las rutas
+> `claude/…` y las menciones a la «vía C» ya no valen. El plan vigente es la propuesta de
+> reorganización v3 aprobada el 11/12/2026 (ver `DECISIONES.md` y `ESTADO.md`).
+
 ## Contexto
 El responsable quiere convertir la vía C (`claude/`, unidades C0–C9) en un curso universitario-profesional completo, progresivo, interactivo y reproducible sobre Claude, Claude Code y programación asistida por IA, con casos de empresa (Excel, CSV, informes, mantenimiento, RR. HH., investigación), Julia + Python, Quarto como plataforma, fuentes oficiales verificadas, componentes interactivos, indicador de versión por página y diseño responsive. Encargo integral en cinco fases, con estado persistente para continuar entre sesiones.
 

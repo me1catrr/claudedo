@@ -8,6 +8,47 @@ pública `actualizaciones.qmd` muestra solo el resumen (desde `_versiones.yml`).
 fuera de Claude Code · D = contrastada con la documentación oficial vigente · C = solo
 changelog · P = pendiente de comprobación.
 
+## Actualización 0.3.1 · 11/12/2026
+
+- **Leído:** changelog de 2.1.333 a 2.1.345 (`raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`,
+  10 y 11/12/2026). npm el 11/12: `stable` 2.1.332, `latest` 2.1.341, `next` 2.1.345.
+- **Documentación vigente contrastada (10–11/12/2026):** permission-modes, hooks, code-review-local, mcp,
+  plugins-reference, sandboxing, headless, settings-reference, fast-mode; modelos, precios y retiradas
+  (sin cambios en modelos ni precios).
+- **Binario:** sesión en la nube 2.1.345 (`claude --version`). Ejecutado sin llamadas al modelo:
+  `claude --help` (`--allow-account-switch`), `claude mcp add --help` (`--web`) y
+  `claude plugin validate` sobre un plugin mínimo (con y sin `bin/`, con y sin `--strict`).
+
+### Integradas
+
+| Versión | Novedad | Unidad · sección | Evidencia |
+|---|---|---|---|
+| — | Sonnet 4.5 retirada el 30/11/2026 | C1.1 | D |
+| 2.1.340 | `acceptEdits` pregunta antes de cada `mv`; desatendido necesita `Bash(mv *)` | C4.3, C8.1 | C (permission-modes.md aún lo lista como aprobado: discrepancia declarada) |
+| 2.1.334 | Compactación automática hacia 400K en modelos de 1M; fila *Auto-compact window* en `/config` | C4.5 | C |
+| 2.1.336 | Aviso cuando la compactación automática se rinde | C4.5 | C |
+| 2.1.316 (efecto) | Modo rápido de Opus 4.8 retirado el 30/11/2026 | C4.7, C4.9 | D (fast-mode.md) |
+| 2.1.334, 2.1.336 | `/model` con buscador (> 25 modelos) y sin modelos retirados | C4.7 | C |
+| 2.1.333, 2.1.334 | `/code-review` sigue `REVIEW.md` (raíz y subcarpetas) | C5.4 | D |
+| 2.1.335 | Evento de hook `Interrupt` | C7.5 | D |
+| 2.1.335 | `claude mcp add --web` | C7.6 | D, E (`--help` 2.1.345) |
+| 2.1.336 | `plugin validate` avisa de `bin/`; `--strict` falla | C7.8 | E (2.1.345) |
+| 2.1.337 | `/plugin install <dirección git>` | C7.8 | C |
+| 2.1.337 | `claude -p` sale con 1 si el modo auto no pudo comprobar una acción | C8.1 | C |
+| 2.1.341 | `claude -p` se detiene ante la sesión de otra cuenta; `--allow-account-switch` | C8.1 | C, E (`--help` 2.1.345) |
+| 2.1.341 | El sandbox oculta las credenciales guardadas | C8.8 | D (sandboxing.md) |
+| 2.1.345 | `autoAllowBashIfSandboxed` ya no aprueba en modo `auto` | C8.8 | C (versión `next`) |
+
+### Descartadas (con motivo)
+
+| Versión | Novedad | Motivo |
+|---|---|---|
+| 2.1.333–2.1.345 | API de *mods* (`$.ui`, `$.session`, `$.fs`…) | Extensión avanzada de la interfaz; fuera del alcance del curso por ahora |
+| 2.1.335 | `/claude-api harness-audit` | La API queda como consulta profesional (C9) |
+| 2.1.339 | Remote Control y `/background` en Code Mode | Code Mode sigue siendo experimental |
+| 2.1.345 | Cambio de comportamiento del modo plan, `/release-notes` → `/changelog`, `claude login` → `claude auth login` | Se recogen en la reorganización 0.4.0 (C4 y C10), no en esta edición correctiva |
+| 2.1.333–2.1.345 | Proveedores de nube, organizaciones, OpenTelemetry y correcciones menores | Sin valor formativo para el curso |
+
 ## Actualización 0.3.0 · 25/11/2026
 
 - **Leído:** changelog de 2.1.310 a 2.1.332 (`raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md`

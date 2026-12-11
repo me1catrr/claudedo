@@ -193,7 +193,7 @@ comandos:
     sintaxis: "git init · git clone URL"
     que_hace: Crea un repositorio vacío o copia uno existente con todo su historial.
     cuando: Al empezar un proyecto o al traer uno de GitHub.
-    ejemplo: "git clone https://github.com/me1catrr/resonancia.git"
+    ejemplo: "git clone https://github.com/me1catrr/claudedo.git"
     resultado: Una carpeta con el código y la subcarpeta oculta `.git`.
     precauciones: Ninguna relevante.
     coste: local
@@ -477,7 +477,7 @@ comandos:
 
   - id: claude-mcp
     tipo: cli
-    sintaxis: "claude mcp add [--transport http|stdio] [--scope local|project|user] nombre URL|-- comando · claude mcp add-json [--scope …] nombre - · claude mcp list · claude mcp get nombre · claude mcp remove nombre"
+    sintaxis: "claude mcp add [--transport http|stdio] [--scope local|project|user] nombre URL|-- comando · claude mcp add --web nombre URL · claude mcp add-json [--scope …] nombre - · claude mcp list · claude mcp get nombre · claude mcp remove nombre"
     que_hace: Configura servidores MCP (conectores a herramientas externas).
     cuando: Para conectar Claude Code a un servicio o a un servidor local.
     ejemplo: "claude mcp add --transport stdio informes -- uv run servidor_informes.py"
@@ -488,11 +488,11 @@ comandos:
     fuente: https://code.claude.com/docs/en/mcp.md
     verificado_en: "Claude Code 2.1.330 (instalado) · 25/11/2026"
     estado: verificado
-    nota: "`add-json <nombre> -` lee el JSON del servidor por la entrada estándar (2.1.327); consta en `claude mcp add-json --help` 2.1.330, no ejecutado. Tareas MCP (trabajos largos del servidor) visibles en `/tasks`: la documentación pide 2.1.304 o posterior; el changelog las sitúa en la terminal en 2.1.319."
+    nota: "`add-json <nombre> -` lee el JSON del servidor por la entrada estándar (2.1.327); consta en `claude mcp add-json --help` 2.1.330, no ejecutado. Tareas MCP (trabajos largos del servidor) visibles en `/tasks`: la documentación pide 2.1.304 o posterior; el changelog las sitúa en la terminal en 2.1.319. `--web` (2.1.335) añade un servidor remoto como conector de claude.ai (Pro, Max o Ultra); consta en `claude mcp add --help` 2.1.345 (11/12/2026), no ejecutado."
 
   - id: claude-plugin
     tipo: cli
-    sintaxis: "claude plugin install nombre@marketplace · claude plugin validate [--strict] ruta · claude --plugin-dir ruta"
+    sintaxis: "claude plugin install nombre@marketplace · /plugin install dirección-git · claude plugin validate [--strict] [--json] ruta · claude --plugin-dir ruta"
     que_hace: Gestiona plugins (paquetes de skills, agentes, hooks y MCP). Alias `claude plugins`. `validate` comprueba el manifiesto; `--plugin-dir` carga un plugin solo para esa sesión.
     cuando: Para instalar extensiones mantenidas por terceros u oficiales, o para probar uno propio antes de distribuirlo.
     ejemplo: "claude plugin validate --strict ./mi-plugin"
@@ -501,9 +501,9 @@ comandos:
     coste: local
     unidades: [C7]
     fuente: https://code.claude.com/docs/en/plugins-reference.md
-    verificado_en: "Claude Code 2.1.330 (instalado) · 25/11/2026"
+    verificado_en: "Claude Code 2.1.345 (sesión en la nube) · 11/12/2026"
     estado: verificado
-    nota: "`plugin validate` y `--plugin-dir` constan en `claude --help` 2.1.330; la validación no se ejecutó."
+    nota: "Ejecutado con 2.1.345 sobre un plugin mínimo: `Validation passed with warnings` y código 0; con un fichero en `bin/`, aviso de que claude.ai lo rechaza (2.1.336) y código 1 con `--strict`. Las comprobaciones del directorio (README, licencia, icono) no cambian el resultado salvo con `--profile directory`. `/plugin install <git>` (2.1.337) solo por changelog."
 
   - id: claude-agents
     tipo: cli
@@ -533,7 +533,7 @@ comandos:
     fuente: https://code.claude.com/docs/en/headless.md
     verificado_en: "Claude Code 2.1.330 (instalado) · 25/11/2026"
     estado: verificado
-    nota: "Códigos de salida: la documentación solo fija 0 (éxito), distinto de 0 (fallo) y 143 (SIGTERM). Según el changelog sale con 1 al fallar el arranque (2.1.314), sin disco o cuota (2.1.317), cuando el modo auto rechaza acciones (2.1.319) y al escribir en un disco lleno (2.1.330). Comprobado con 2.1.330: una opción desconocida da `unknown option` y código 1."
+    nota: "Códigos de salida: la documentación solo fija 0 (éxito), distinto de 0 (fallo) y 143 (SIGTERM). Según el changelog sale con 1 al fallar el arranque (2.1.314), sin disco o cuota (2.1.317), cuando el modo auto rechaza acciones (2.1.319) y al escribir en un disco lleno (2.1.330). Comprobado con 2.1.330: una opción desconocida da `unknown option` y código 1. Desde 2.1.337, código 1 y `is_error: true` si el modo auto no pudo comprobar una acción; desde 2.1.341, se detiene antes de continuar la sesión de otra cuenta (`--allow-account-switch`, presente en `claude --help` 2.1.345, 11/12/2026)."
 
   - id: opt-continue-resume
     tipo: opcion_cli
