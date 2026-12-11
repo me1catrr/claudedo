@@ -12,11 +12,19 @@ changelog 2.1.333–2.1.345 leído; novedades integradas en C1, C4, C5, C7 y C8 
 [NOVEDADES.md](NOVEDADES.md)); fechas de retirada vencidas corregidas (Sonnet 4.5, modo rápido de
 Opus 4.8); portada: 117 ejercicios, estados «Borrador…» coherentes con las cabeceras, Novedades 0.3.1.
 Ejecutado con el binario 2.1.345 de una sesión en la nube, sin llamadas al modelo: `--help`,
-`claude mcp add --help` y `claude plugin validate` sobre un plugin mínimo. **No ejecutado** en esa sesión
-(no hay Quarto, Julia ni Deno): `quarto render`, pruebas web, Deno y scripts Julia; hay que pasarlos en
-un Mac antes de publicar. **Siguiente:** estructura 0.4.0 según la v3 (temario por bloques I–V,
-plantilla de sesión de 30 min, retirada de diapositivas) y prototipo (Claude + ChatGPT, modo plan,
-Proyectos beta).
+`claude mcp add --help` y `claude plugin validate` sobre un plugin mínimo. En la nube, con Quarto
+1.10.19 descargado: `quarto render` completo sin avisos y pruebas web 105 de 105 (las 3 de simulaciones
+OJS no corren allí porque la red bloquea su CDN). **No ejecutado:** Deno, scripts Julia y simulaciones
+OJS; hay que pasarlos en un Mac antes de publicar.
+
+**Prototipo del rediseño 0.4.0 · 11/12/2026** (misma rama, sin publicar): `prototipo/` es un proyecto
+Quarto aparte, excluido del sitio, con la capa común `academia` (extensión de Quarto compartible con
+ToolsDo y JuliaDo), portada «Mi sesión de hoy», itinerario del bloque II, sesión C4·2 en cinco etapas,
+consulta externa a ChatGPT y «Mi aprendizaje» (`claudedo:v1:progreso`, exportar e importar que combina).
+Vista previa: `cd prototipo && quarto preview`. Comprobado en Chromium (claro, oscuro, 390 px) y
+`node --test prototipo/pruebas/combinar.test.mjs` (3/3). **Siguiente:** revisión de Rafael en Safari;
+con su visto bueno, estructura 0.4.0 en `temario.yml` y extensión del diseño al resto. Detalle y
+decisiones pendientes (rótulos comunes, nombres de las etapas) en §13 del documento maestro.
 
 **Edición anterior:**
 **Edición 0.3.0 · 25/11/2026** («Actualiza ClaudeDo», procedimiento en [ACTUALIZAR.md](ACTUALIZAR.md)):
