@@ -444,15 +444,6 @@ body:has(.referencias-unidad) #TOC li:has(> #toc-bibliography) { display: none; 
 .content :not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
 
 /* =============================================================================
-   Barra superior clara (las variables están en marca.scss): filete inferior y
-   enlace activo en violeta y en negrita, de modo que no depende solo del color.
-   ========================================================================== */
-.navbar { border-bottom: 1px solid var(--codigo-borde); }
-.navbar .navbar-title { font-weight: 600; color: #1f2937; }
-.navbar .nav-link:hover, .navbar .nav-link:focus-visible { color: var(--sitio-acento) !important; }
-.navbar .nav-link.active { color: var(--sitio-acento) !important; font-weight: 600; }
-
-/* =============================================================================
    Código y resultados de ejecución
    Código: fondo neutro y filete violeta (acento del sitio), en cualquier lenguaje.
    Resultado: caja blanca con borde discontinuo, filete verde azulado y rótulo
@@ -499,70 +490,36 @@ details.code-fold > summary:focus-visible { outline: 2px solid var(--sitio-acent
 }
 
 /* =============================================================================
-   Portada (index.qmd). Se activa solo si la página contiene .areas.
-   Cabecera violeta oscura con una franja inferior en los colores de las tres
-   áreas; tarjetas de área con sus unidades escritas (C0–C1, C2–C6, C7–C9), así
-   que el color nunca es la única señal. Texto blanco sobre #2e1a5c: 14,8:1.
+   Modo oscuro (capa academia, 0.4.0): los mismos tokens, con fondos oscuros y
+   bordes y textos aclarados. Las páginas de consulta (unidades C0–C9) los usan.
    ========================================================================== */
-body:has(.areas) .quarto-title-banner {
-  background: #2e1a5c !important;
-  color: #ffffff;
-  border-bottom: 5px solid transparent;
-  border-image: linear-gradient(90deg, var(--area-fundamental) 0 33.34%, var(--area-aplicado) 33.34% 66.67%, var(--area-avanzado) 66.67% 100%) 1;
+body.quarto-dark {
+  --caja-def-borde: #7fb0ea;      --caja-def-fondo: #16202c;
+  --caja-thm-borde: #5cc9b6;      --caja-thm-fondo: #14231f;
+  --caja-exm-borde: #f2a35e;      --caja-exm-fondo: #2a1e12;
+  --caja-dem-borde: #9aa1ad;      --caja-dem-fondo: #1d1c25;
+  --caja-clave-borde: #b49cf3;    --caja-clave-fondo: #221d33;
+  --area-fundamental-texto: #8fbfea; --area-aplicado-texto: #6fd0c2; --area-avanzado-texto: #f2a35e;
+  --novedad-borde: #f08cbd;  --novedad-fondo: #2c1621;  --novedad-texto: #f6b3d2;
+  --sitio-acento: #b49cf3;  --sitio-acento-oscuro: #cdbcf8;  --sitio-acento-suave: #2a2340;
+  --indice-borde: #2f2d3a;  --indice-fila-par: #18171e;  --indice-texto-suave: #b3aebf;
+  --codigo-fondo: #18171e;  --codigo-borde: #2f2d3a;
+  --salida-fondo: #141319;  --salida-borde: #3a3746;
+  --indice-cabecera: #2a2340;  --indice-fila-hover: #2a2340;
 }
-body:has(.areas) .quarto-title-banner .title { color: #ffffff; letter-spacing: 0.01em; }
-body:has(.areas) .quarto-title-banner .subtitle { color: #e9e1f7; }
-body:has(.areas) .quarto-title-banner .description,
-body:has(.areas) .quarto-title-banner .description p { color: #ffffff; max-width: 46rem; font-size: 1.05rem; opacity: 1; }
-body:has(.areas) .quarto-title-banner .quarto-category {
-  background: rgba(255, 255, 255, 0.14); color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 1rem;
-  padding: 0.1rem 0.8rem; font-size: 0.85rem;
-}
-body:has(.areas) main h2 { border-bottom: 3px solid var(--sitio-acento); padding-bottom: 0.25rem; }
-
-.acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.1rem 0 1.8rem; }
-.acciones > p { display: contents; }
-.acciones .btn { font-weight: 600; }
-
-/* Tarjetas de las tres áreas */
-.areas {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
-  gap: 1rem; margin: 1rem 0 2rem;
-}
-.area {
-  display: flex; flex-direction: column;
-  padding: 1rem 1.1rem 0.9rem;
-  border: 1px solid var(--area-borde); border-top: 5px solid var(--area-color);
-  border-radius: 0.6rem; background: var(--area-fondo);
-}
-.area > p { margin: 0 0 0.6rem; }
-.area > p:first-child { display: flex; align-items: center; gap: 0.7rem; }
-.area > p:last-child { margin: auto 0 0; padding-top: 0.4rem; }
-.area-id {
-  flex: none; display: inline-flex; align-items: center; justify-content: center;
-  min-width: 2.5rem; height: 2.5rem; padding: 0 0.7rem; border-radius: 1.25rem;
-  background: var(--area-texto); color: #ffffff;
-  font-family: var(--bs-font-monospace, monospace); font-weight: 700; font-size: 0.9rem;
-  white-space: nowrap;
-}
-.area-titulo { font-weight: 700; font-size: 1.05rem; line-height: 1.25; color: var(--area-texto); }
-.area-meta { font-size: 0.85rem; color: var(--indice-texto-suave); font-variant-numeric: tabular-nums; }
-.area-fundamental { --area-color: var(--area-fundamental); --area-texto: var(--area-fundamental-texto); --area-fondo: #f0f6fb; --area-borde: #c9ddef; }
-.area-aplicado    { --area-color: var(--area-aplicado);    --area-texto: var(--area-aplicado-texto);    --area-fondo: #eef8f6; --area-borde: #c3e5df; }
-.area-avanzado    { --area-color: var(--area-avanzado);    --area-texto: var(--area-avanzado-texto);    --area-fondo: #fdf3eb; --area-borde: #f3d3b9; }
-
-/* «Cómo es cada unidad»: rejilla de piezas */
-.piezas {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 0.8rem; margin: 1rem 0 1.8rem;
-}
-.pieza { padding: 0.75rem 0.95rem; border: 1px solid var(--codigo-borde); border-radius: 0.5rem; background: #ffffff; }
-.pieza > p { margin: 0; font-size: 0.95rem; }
-.pieza strong { color: var(--sitio-acento-oscuro); }
-
-/* Colofón */
-.creditos {
-  margin: 1.5rem 0 0; padding-top: 0.8rem; border-top: 1px solid var(--indice-borde);
-  font-size: 0.85rem; line-height: 1.5; color: var(--indice-texto-suave);
-}
+/* Componentes con fondos claros fijos: su versión oscura. */
+body.quarto-dark .version-unidad, body.quarto-dark .ref-ficha, body.quarto-dark .ej-progreso,
+body.quarto-dark .ejercicio, body.quarto-dark .laboratorio:not(.caja),
+body.quarto-dark div.callout.demostracion .callout-body-container { background: var(--superficie); border-color: var(--borde); }
+body.quarto-dark .ejercicio.ej-activo[data-estado="correcto"], body.quarto-dark .ejercicio.ej-activo[data-estado="hecho"] { background: color-mix(in srgb, var(--ev-ejecutado) 10%, var(--superficie)); }
+body.quarto-dark .ej-btn, body.quarto-dark .lt-boton { background: transparent; }
+body.quarto-dark .ej-btn-principal { background: var(--sitio-acento); color: #121118; }
+body.quarto-dark .ejercicio .pista { background: #2a1e12; }
+body.quarto-dark .ejercicio .retro { background: #221d33; }
+body.quarto-dark .novedades-lista { background: #2c1621; border-color: #5a2a40; }
+body.quarto-dark div.callout.historia .callout-header { background: #2b2414 !important; color: #e8cf98; }
+body.quarto-dark div.callout.reto .callout-header { background: #2c1d10 !important; color: #f2b27a; }
+body.quarto-dark .lt-hito::before { background: var(--fondo); }
+/* Las figuras conservan su tarjeta clara (sus colores están pensados para fondo blanco). */
+body.quarto-dark .quarto-figure img.figure-img, body.quarto-dark figure.quarto-float img.img-fluid { border-color: var(--borde); }
+body.quarto-dark .ej-progreso p, body.quarto-dark .ej-progreso small { color: var(--texto-suave); }
