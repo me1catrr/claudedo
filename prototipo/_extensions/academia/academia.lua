@@ -164,11 +164,13 @@ function Pandoc(doc)
         id = b.identifier,
         nombre = pandoc.utils.stringify(b.content),
         min = b.attributes["minutos"] or "",
+        tipo = tipo,
       })
       -- Minutos junto al encabezado, para quien lee sin la barra.
       if b.attributes["minutos"] then
         b.content:insert(pandoc.Space())
-        b.content:insert(pandoc.Span(pandoc.Str(b.attributes["minutos"] .. " min"), { class = "etapa-min" }))
+        b.content:insert(pandoc.Span({ pandoc.RawInline("html", '<i class="bi bi-clock" aria-hidden="true"></i> '),
+          pandoc.Str(b.attributes["minutos"] .. " min") }, { class = "etapa-min" }))
       end
     end
   end
@@ -192,32 +194,41 @@ function Pandoc(doc)
 
   local h = {}
   table.insert(h, '<header class="sesion-cabecera">')
-  if m.ruta then
-    table.insert(h, '<p class="sesion-ruta">' .. esc(texto(m.ruta)) .. '</p>')
+  -- Miga de pan (como ToolsDo): bloque › unidad › título de la sesión.
+  local partes = {}
+  if m.ruta then for t in texto(m.ruta):gmatch("[^/]+") do table.insert(partes, (t:gsub("^%s+", ""):gsub("%s+$", ""))) end end
+  if #partes > 0 then
+    local miga = {}
+    for k = 1, math.min(2, #partes) do table.insert(miga, '<span>' .. esc(partes[k]) .. '</span>') end
+    table.insert(miga, '<span class="actual">' .. esc(texto(m.title)) .. '</span>')
+    table.insert(h, '<p class="sesion-ruta">' .. table.concat(miga, '<i class="bi bi-chevron-right" aria-hidden="true"></i>') .. '</p>')
   end
-  table.insert(h, '<p class="sesion-ficha"><span class="sesion-id">Sesión ' .. esc(sesion) .. '</span>'
-    .. '<span class="sesion-duracion"><i class="bi bi-clock" aria-hidden="true"></i> '
-    .. esc(texto(m.duracion) or "30") .. ' min</span></p>')
+  table.insert(h, '<p class="sesion-id">Sesión ' .. esc(sesion) .. (partes[2] and (' · ' .. esc(partes[2])) or '') .. '</p>')
   table.insert(h, '<h1 class="sesion-titulo">' .. esc(texto(m.title)) .. '</h1>')
   if m.subtitle then
     table.insert(h, '<p class="sesion-entradilla">' .. esc(texto(m.subtitle)) .. '</p>')
   end
   local chips = {}
-  if m.requiere then table.insert(chips, '<li>Requiere: ' .. esc(texto(m.requiere)) .. '</li>') end
-  if m.evidencia then table.insert(chips, '<li class="evidencia">' .. esc(texto(m.evidencia)) .. '</li>') end
-  if #chips > 0 then table.insert(h, '<ul class="sesion-chips">' .. table.concat(chips) .. '</ul>') end
+  table.insert(chips, '<li><i class="bi bi-clock" aria-hidden="true"></i> ' .. esc(texto(m.duracion) or "30") .. ' min</li>')
+  if m.evidencia then
+    table.insert(chips, '<li class="evidencia"><i class="bi bi-check2" aria-hidden="true"></i> ' .. esc(texto(m.evidencia)) .. '</li>')
+  end
+  if m.requiere then
+    table.insert(chips, '<li><i class="bi bi-signpost-split" aria-hidden="true"></i> ' .. esc(texto(m.requiere)) .. '</li>')
+  end
+  table.insert(h, '<ul class="sesion-chips">' .. table.concat(chips) .. '</ul>')
   if m.competencia then
-    table.insert(h, '<div class="sesion-competencia"><p class="eyebrow">Competencia que vas a adquirir</p><p>'
-      .. esc(texto(m.competencia)) .. '</p></div>')
+    table.insert(h, '<p class="sesion-competencia"><i class="bi bi-bullseye" aria-hidden="true"></i><span><strong>Competencia.</strong> '
+      .. esc(texto(m.competencia)) .. '</span></p>')
   end
   table.insert(h, '</header>')
   if #etapas > 0 then
     table.insert(h, '<nav class="etapas" aria-label="Etapas de la sesión"><ol>')
     for i, e in ipairs(etapas) do
-      table.insert(h, '<li><a href="#' .. e.id .. '" data-etapa="' .. e.id .. '">'
-        .. '<span class="etapa-num" aria-hidden="true">' .. i .. '</span>'
+      table.insert(h, '<li style="--peso:' .. (e.min ~= "" and e.min or "5") .. '"><a href="#' .. e.id .. '" data-etapa="' .. e.id .. '" data-tipo="' .. e.tipo .. '">'
+        .. '<i class="bi ' .. (ICONOS[e.tipo] or "bi-circle") .. '" aria-hidden="true"></i>'
         .. '<span class="etapa-nombre">' .. esc(e.nombre) .. '</span>'
-        .. (e.min ~= "" and ('<span class="etapa-tiempo">' .. esc(e.min) .. ' min</span>') or '')
+        .. (e.min ~= "" and ('<span class="etapa-tiempo" aria-label="' .. esc(e.min) .. ' minutos">' .. esc(e.min) .. '′</span>') or '')
         .. '</a></li>')
     end
     table.insert(h, '</ol></nav>')
